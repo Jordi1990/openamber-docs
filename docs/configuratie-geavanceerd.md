@@ -91,10 +91,24 @@ Deze instellingen worden direct gecommuniceerd met de EEPROM holding registers v
 
 ## Categorie: Defrost
 
-De ontdooiparameters regelen het gedrag van de buitenunit bij rijpvorming op de verdamper. Deze waarden corresponderen direct met de holding registers van de buitenunit.
+De ontdooiparameters regelen het gedrag van de buitenunit bij rijpvorming op de verdamper. In de app is dit onderverdeeld in de subtabbladen **Algemeen**, **Temperaturen**, **Luchtvochtigheid** en **Status**. De temperatuurwaarden corresponderen direct met de holding registers van de buitenunit.
+
+### Defrostregie (subtab Algemeen)
+
+::: warning Nog niet uitgebracht
+De OpenAmber-defrostregie en de status-/vochtigheidssubtabbladen zijn nog niet opgenomen in een officiële release; de meest recente release is 0.9.3. Deze functies zijn alleen beschikbaar in firmware die je zelf vanuit de ontwikkeltak bouwt.
+:::
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **Defrost controle** | Buitenunit / OpenAmber | Buitenunit | `select.defrost_control_select` | Bepaalt wie het moment van ontdooien bepaalt. Bij `Buitenunit` (fabrieksstandaard) doet de buitenunit dit met haar eigen logica, zoals voorheen. Bij `OpenAmber` beslist OpenAmber zelf, op basis van compressor-draaitijd, de verdamper-/watersensorwaarden en optioneel de buitenluchtvochtigheid van een gekoppelde BLE-sensor, en verzoekt het de buitenunit te ontdooien. Wijzigen vereist bevestiging in een popup; register 3274 (indeling intern: `Buitenunit`=1, `Master/OpenAmber`=0) wordt na een herstart opnieuw weggeschreven. |
+| **Defrost minimaal interval** | 30 t/m 120 min (stap 5) | 35 min | `number.custom_defrost_min_runtime` | Alleen in OpenAmber-regie: minimale compressor-draaitijd tussen twee ontdooicycli in. |
+| **Defrost drempel ijsteller** | 0 t/m 300 Pa·h (stap 5) | 90 Pa·h | `number.custom_defrost_ice_threshold` | Alleen in OpenAmber-regie: bij deze opgehoopte ijsaangroei wordt een ontdooicyclus gestart; 0 schakelt deze trigger uit. De ijsteller loopt op tijdens ijsgroei en wordt teruggezet naar 0 zodra de rijp smelt (platenwarmtewisselaar boven +1 °C buiten een ontdooicyclus). |
+
+Op het subtablad **Luchtvochtigheid** kan optioneel een gekoppelde BLE-buitensensor als vochtigheidsbron worden gekozen; de actuele buitenluchtvochtigheid wordt daar getoond en naar de OpenAmber-defrostlogica doorgegeven. Op het subtablad **Status** zijn draaitijd/interval sinds de laatste defrost, ijsteller, ijsgroei, laatste trigger en defrostduur te zien en kan een ontdooicyclus worden geforceerd (alleen tijdens verwarmen met draaiende compressor). Reageert de buitenunit niet op een verzochte defrost, dan verschijnt de foutmelding "Defrost start timeout"; deze blijft staan totdat de fout wordt gereset.
 
 ::: warning Standaard gedeactiveerd in Home Assistant
-De entiteiten in deze tabel zijn standaard gedeactiveerd in Home Assistant (`disabled_by_default`). Zet ze aan via **Instellingen → Entiteiten** (toon uitgeschakelde entiteiten) om ze te gebruiken.
+De entiteiten in de onderstaande temperatuurtabel zijn standaard gedeactiveerd in Home Assistant (`disabled_by_default`). Zet ze aan via **Instellingen → Entiteiten** (toon uitgeschakelde entiteiten) om ze te gebruiken.
 :::
 
 ![Defrost](/images/instellingen-geavanceerd-defrost-1.jpg)

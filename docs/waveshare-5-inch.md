@@ -8,13 +8,17 @@ Deze handleiding beschrijft de aansluiting, mechanische montage en uitbreidingen
 
 ## Overzicht
 
-- Productpagina: [Waveshare ESP32-S3 Touch LCD 5'' Wiki](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-5)
+- Productpagina: [Waveshare ESP32-S3 Touch LCD 5'' 1024X600 Wiki](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-5-1024X600)
 - Gebruiksscenario: aanbevolen oplossing met geïntegreerd touchscreen
 - Firmwarevariant: `openamber-esp32s3`
 
+::: warning Alleen de 1024x600 variant
+De firmware gebruikt het MIPI-RGB-paneelmodel `WAVESHARE-5-1024X600` en werkt alleen op de ESP32-S3-Touch-LCD-5 met **1024x600** scherm (productpagina hierboven). Het oudere ESP32-S3-Touch-LCD-5 model met 800x480 paneel wordt niet ondersteund.
+:::
+
 ## Benodigdheden
 
-- Waveshare ESP32-S3 Touch LCD 5''
+- Waveshare ESP32-S3 Touch LCD 5'' 1024X600
 - 3D geprinte bracketdelen:
   - [OpenAmber Screen Bracket Part 1 v2.0 (STL)](https://github.com/Jordi1990/openamber/blob/main/docs/OpenAmber_Screen_Bracket_Part1-v2.0.stl)
   - [OpenAmber Screen Bracket Part 2 v2.0 (STL)](https://github.com/Jordi1990/openamber/blob/main/docs/OpenAmber_Screen_Bracket_Part2-v2.0.stl)
