@@ -4,7 +4,7 @@ title: Problemen & FAQ
 
 # Problemen & FAQ
 
-Veelvoorkomende problemen en oplossingen, inclusief P/F/E foutcodes, WiFi- en Modbus-problemen.
+Veelvoorkomende problemen en oplossingen, inclusief P/F/E-foutcodes, WiFi- en Modbus-problemen.
 
 ## Veelgestelde vragen
 

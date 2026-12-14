@@ -1,8 +1,8 @@
 ---
-title: Initiele setup
+title: Initiële setup
 ---
 
-# Initiele setup
+# Initiële setup
 
 De inhoud van deze pagina is verplaatst en opgesplitst.
 

@@ -28,17 +28,17 @@ Deze pagina beschrijft de hardware-aansluiting voor de Itho Daalderop Amber Cont
 2. Verwijder de Modbus-draden A en B van de originele WinCE-controller.
 3. Sluit deze draden aan op de RS485-aansluitingen van de Amber Control Module met dezelfde polariteit (A naar A, B naar B).
 4. Zorg voor een gedeelde GND-referentie tussen warmtepomp-interface en controller.
-5. Sluit voeding aan volgens de pin-aanduiding van de module en controleer polariteit vóór inschakelen.
+5. Sluit voeding aan volgens de pinaanduiding van de module en controleer polariteit vóór inschakelen.
 6. Start op en verifieer dat Modbus-communicatie stabiel binnenkomt in de logs.
 
-## Installatie stappen
+## Installatiestappen
 
 1. Plaats de module in de beschikbare ruimte van de regelkast.
 2. Zorg dat kabels spanningsvrij en zonder knikken naar de aansluitklemmen lopen.
 3. Bevestig de module mechanisch zodat deze niet kan trillen of verschuiven.
 4. Controleer na montage nogmaals alle klemverbindingen.
 
-## Bekabeling checklist
+## Checklist bekabeling
 
 - RS485 A/B niet omgewisseld
 - GND-referentie aanwezig

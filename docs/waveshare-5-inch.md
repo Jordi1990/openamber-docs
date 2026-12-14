@@ -4,7 +4,7 @@ title: Waveshare ESP32-S3 Touch LCD 5''
 
 # Waveshare ESP32-S3 Touch LCD 5'' installatie en mods
 
-Deze handleiding beschrijft de aansluiting, mechanische montage en uitbreidingen voor de Waveshare ESP32-S3 Touch LCD 5'' in de Itho Daalderop Amber module.
+Deze handleiding beschrijft de aansluiting, mechanische montage en uitbreidingen voor de Waveshare ESP32-S3 Touch LCD 5'' in de regelmodule van de Itho Daalderop Amber.
 
 ## Overzicht
 
@@ -12,21 +12,21 @@ Deze handleiding beschrijft de aansluiting, mechanische montage en uitbreidingen
 - Gebruiksscenario: aanbevolen oplossing met geïntegreerd touchscreen
 - Firmwarevariant: `openamber-esp32s3`
 
-::: warning Alleen de 1024x600 variant
-De firmware gebruikt het MIPI-RGB-paneelmodel `WAVESHARE-5-1024X600` en werkt alleen op de ESP32-S3-Touch-LCD-5 met **1024x600** scherm (productpagina hierboven). Het oudere ESP32-S3-Touch-LCD-5 model met 800x480 paneel wordt niet ondersteund.
+::: warning Alleen de 1024x600-variant
+De firmware gebruikt het MIPI-RGB-paneelmodel `WAVESHARE-5-1024X600` en werkt alleen op de ESP32-S3-Touch-LCD-5 met **1024x600**-scherm (productpagina hierboven). Het oudere ESP32-S3-Touch-LCD-5-model met 800x480-paneel wordt niet ondersteund.
 :::
 
 ## Benodigdheden
 
 - Waveshare ESP32-S3 Touch LCD 5'' 1024X600
-- 3D geprinte bracketdelen:
+- 3D-geprinte bracketdelen:
   - [OpenAmber Screen Bracket Part 1 v2.0 (STL)](https://github.com/Jordi1990/openamber/blob/main/docs/OpenAmber_Screen_Bracket_Part1-v2.0.stl)
   - [OpenAmber Screen Bracket Part 2 v2.0 (STL)](https://github.com/Jordi1990/openamber/blob/main/docs/OpenAmber_Screen_Bracket_Part2-v2.0.stl)
-- 4x originele Amber schermklemmen (tighteners)
+- 4x originele Amber-schermklemmen (tighteners)
 - Optioneel: 4x M2.5x10 mm schroeven
 - Optioneel: flowsensor (bijv. YF-DN50-S) en een weerstand van 4,7 kΩ, zie [Flowsensor aansluiten](#flowsensor-aansluiten-optioneel)
 
-Tip: De STL-modellen zijn ontworpen voor printen zonder support en geoptimaliseerd voor 0.2 mm laaghoogte.
+Tip: de STL-modellen zijn ontworpen voor printen zonder support en geoptimaliseerd voor 0.2 mm laaghoogte.
 
 ## Impressie
 
@@ -89,7 +89,7 @@ Zet daarnaast een **weerstand van 4,7 kΩ tussen `CAN_L` (pin 7) en `DI_COM` (pi
 
 **Waarom die weerstand?** De datadraad van een hall-flowsensor geeft zelf geen spanning af. De sensor trekt de lijn bij elke puls alleen naar GND (open collector). Zonder pull-up-weerstand blijft de lijn tussen de pulsen "zweven" en telt de ingang geen betrouwbare pulsen. De 4,7 kΩ trekt de lijn naar de 5V terug zodra de sensor loslaat. Zo ontstaat een net blokgolfsignaal: één puls per hoeveelheid water die door de sensor stroomt.
 
-Na het aansluiten zet je in de instellingen de **Debietbron** op `Externe flowsensor (GPIO)` (in de stabiele release 0.9.3: zet *Flow sensor aanwezig* aan). Stel daar ook bij **Flow sensor kalibratie** het juiste aantal pulsen per liter in. De standaardwaarde van 476 p/l hoort bij een ander type sensor. Voor de YF-DN50-S uit de tekening is het **12 pulsen per liter**. Voor de andere YF-sensoren staan de waarden in de tabel [Pulsen per liter van YF-flowsensoren](./configuratie-algemeen.html#pulsen-per-liter-van-yf-flowsensoren).
+Na het aansluiten zet je in de instellingen de **Debietbron** op `Externe flowsensor (GPIO)` (in de stabiele release 0.9.3: zet *Flow sensor aanwezig* aan). Stel daar ook bij **Kalibratie externe flowsensor** (in 0.9.3: *Flow sensor kalibratie*) het juiste aantal pulsen per liter in. De standaardwaarde van 476 p/l hoort bij een ander type sensor. Voor de YF-DN50-S uit de tekening is het **12 pulsen per liter**. Voor de andere YF-sensoren staan de waarden in de tabel [Pulsen per liter van YF-flowsensoren](./configuratie-algemeen.html#pulsen-per-liter-van-yf-flowsensoren).
 
 ### Backlight-draad (optioneel)
 
@@ -99,19 +99,19 @@ De paarse draad in de tekening is de backlight-mod: een draadje van het PWM-sold
 
 Start op en controleer in de logs of de Modbus-communicatie werkt voordat je de module definitief dichtmaakt. Heb je een flowsensor aangesloten, kijk dan of het debiet oploopt zodra de circulatiepomp draait. Leid de bekabeling zo dat die niet tegen de ventilator of andere bewegende delen komt.
 
-## Waveshare 5 inch scherm installatie
+## Scherm installeren
 
-Deze handleiding beschrijft de mechanische montage van de Waveshare ESP32-S3 Touch LCD 5'' in de Amber module.
+Hieronder staat de mechanische montage van de Waveshare ESP32-S3 Touch LCD 5'' in de regelmodule van de Amber.
 
 ### Stap 1: Achterbeugel monteren
 
-Verwijder eerst de beschermfolie van de 3M tape op de Waveshare-module. Plaats daarna bracketdeel 2 op de achterkant van het scherm en lijn de uitsparing uit met de terminalconnector.
+Verwijder eerst de beschermfolie van de 3M-tape op de Waveshare-module. Plaats daarna bracketdeel 2 op de achterkant van het scherm en lijn de uitsparing uit met de terminalconnector.
 
 ![Stap 1 montage](/images/Bracket-Assembly-Step1.jpeg)
 
 ### Stap 2: Voorste bracketdeel plaatsen
 
-Lijn bracketdeel 1 vanaf de achterzijde uit met het scherm en de achterbeugel. Let op de uitsparingen voor USB-poort en schakelaar. Schuif deel 1 over de achterbeugel en druk dit op de vrijgekomen 3M tape.
+Lijn bracketdeel 1 vanaf de achterzijde uit met het scherm en de achterbeugel. Let op de uitsparingen voor USB-poort en schakelaar. Schuif deel 1 over de achterbeugel en druk dit op de vrijgekomen 3M-tape.
 
 Het glas van het Waveshare-scherm moet netjes in dit deel vallen. Als dat niet goed past, hecht de bracket ook minder goed. Deze stap borgt de achterbeugel mechanisch.
 
@@ -119,9 +119,9 @@ Het glas van het Waveshare-scherm moet netjes in dit deel vallen. Als dat niet g
 
 ### Stap 3: Plaatsen in de regelmodule
 
-Monteer de Waveshare-module met bracket in de Amber regelmodule. Gebruik de originele schermklemmen om de module vast te zetten. Niet te hard aandraaien, de beugel is 3D geprint.
+Monteer de Waveshare-module met bracket in de regelmodule van de Amber. Gebruik de originele schermklemmen om de module vast te zetten. Niet te hard aandraaien, de beugel is 3D-geprint.
 
-Optioneel kun je 4 schroeven toevoegen voor extra zekerheid, voor het geval de 3M tape na lange tijd minder goed hecht.
+Optioneel kun je 4 schroeven toevoegen voor extra zekerheid, voor het geval de 3M-tape na lange tijd minder goed hecht.
 
 ![Stap 3 montage](/images/Bracket-Assembly-Step3.jpeg)
 
@@ -129,7 +129,7 @@ Optioneel kun je 4 schroeven toevoegen voor extra zekerheid, voor het geval de 3
 
 ![Eindresultaat bracket](/images/Bracket-Assembly-Front.jpeg)
 
-## Bekabeling checklist
+## Checklist bekabeling
 
 - +24V op `VIN` (pin 1) en GND op `GND` (pin 2), polariteit gecontroleerd
 - Modbus A op `485_A` (pin 10) en B op `485_B` (pin 9), niet omgewisseld
@@ -141,7 +141,7 @@ Optioneel kun je 4 schroeven toevoegen voor extra zekerheid, voor het geval de 3
 
 ## Mods
 
-### Optioneel: backlight mod via PWM-soldeerpunt
+### Optioneel: backlight-mod via PWM-soldeerpunt
 
 Zonder aanpassing kan de firmware de backlight van het scherm niet goed uitschakelen. Met deze mod gaat de backlight echt uit wanneer het scherm uitgaat.
 
