@@ -89,7 +89,7 @@ Zet daarnaast een **weerstand van 4,7 kΩ tussen `CAN_L` (pin 7) en `DI_COM` (pi
 
 **Waarom die weerstand?** De datadraad van een hall-flowsensor geeft zelf geen spanning af. De sensor trekt de lijn bij elke puls alleen naar GND (open collector). Zonder pull-up-weerstand blijft de lijn tussen de pulsen "zweven" en telt de ingang geen betrouwbare pulsen. De 4,7 kΩ trekt de lijn naar de 5V terug zodra de sensor loslaat. Zo ontstaat een net blokgolfsignaal: één puls per hoeveelheid water die door de sensor stroomt.
 
-Na het aansluiten zet je in de instellingen de **Debietbron** op `Externe flowsensor (GPIO)` (in de stabiele release 0.9.3: zet *Flow sensor aanwezig* aan). Stel daar ook het juiste aantal pulsen per liter in, zie [Debietbron en Flow sensor kalibratie](./configuratie-algemeen.html#categorie-opties). De standaardwaarde van 476 p/l hoort bij een ander type sensor. Voor de YF-DN50-S geeft het datablad `F = 0,2 × Q` (Q in l/min). Dat is **12 pulsen per liter**. Vergelijk het gemeten debiet na de eerste draaiuren met een bekende waarde en stel de kalibratie zo nodig bij.
+Na het aansluiten zet je in de instellingen de **Debietbron** op `Externe flowsensor (GPIO)` (in de stabiele release 0.9.3: zet *Flow sensor aanwezig* aan). Stel daar ook bij **Flow sensor kalibratie** het juiste aantal pulsen per liter in. De standaardwaarde van 476 p/l hoort bij een ander type sensor. Voor de YF-DN50-S uit de tekening is het **12 pulsen per liter**. Voor de andere YF-sensoren staan de waarden in de tabel [Pulsen per liter van YF-flowsensoren](./configuratie-algemeen.html#pulsen-per-liter-van-yf-flowsensoren).
 
 ### Backlight-draad (optioneel)
 
