@@ -78,3 +78,46 @@ Reken op ruim een half uur. De kalibratie stopt vanzelf als de aanvoertemperatuu
 - Zorg dat de vloerverwarming of radiatoren open staan, zoals bij normaal bedrijf. Het gemeten debiet geldt voor de stand van de kranen en groepen tijdens de meting.
 - De kalibratie gebruikt het interne backup-element. Zonder werkend element kan ze niet meten.
 :::
+
+:::: details De formule achter de flowkalibratie
+
+Het backup-element zet een bekend vermogen om in warmte, en al die warmte gaat in het water dat langs het element stroomt. Hoe meer water er per minuut langskomt, hoe minder het opwarmt. Daaruit volgt het debiet:
+
+```
+              P
+Q = ─────────────────────
+      ρ · c · ΔT / 60000
+```
+
+| Symbool | Betekenis | Waarde |
+| :-- | :-- | :-- |
+| **Q** | Debiet | in l/min |
+| **P** | Vermogen van het backup-element | 2600 W (vaste waarde in de firmware) |
+| **ρ** | Dichtheid van water | 998 kg/m³ |
+| **c** | Soortelijke warmte van water | 4190 J/(kg·K) |
+| **ΔT** | Temperatuurstijging door het element | in K |
+| **60000** | Omrekening van m³/s naar l/min | |
+
+Samen geven `ρ · c / 60000` een constante van ongeveer **69,7 W per (l/min · K)**. Dat is dezelfde constante die OpenAmber gebruikt voor het thermisch vermogen. De formule wordt dan:
+
+```
+Q = 2600 / (69,7 · ΔT)
+```
+
+De temperatuurstijging ΔT is het verschil tussen de twee metingen per pompstand. Zo valt de afwijking tussen de sensoren Tuo en Tui weg, samen met het kleine beetje warmte dat het water zonder element al opneemt of verliest:
+
+```
+ΔT = (Tuo − Tui met element aan) − (Tuo − Tui met alleen de pomp)
+```
+
+**Rekenvoorbeeld:** met het element aan is Tuo − Tui 3,9 K, met alleen de pomp 0,1 K. Dan is ΔT = 3,8 K en het debiet Q = 2600 / (69,7 × 3,8) ≈ **9,8 l/min**.
+
+Is ΔT kleiner dan 0,3 K, dan is het debiet te hoog om betrouwbaar te meten en slaat OpenAmber die pompstand over. Daarom haalt de kalibratie bij een hoge pompstand soms geen waarde.
+
+**Tussen de pompstanden:** in bedrijf rekent OpenAmber met de actuele pomp-PWM. Tussen twee gemeten pompstanden wordt lineair geïnterpoleerd. Boven de hoogste gemeten stand geldt het debiet van die stand. Onder de laagste gemeten stand extrapoleert OpenAmber langs de twee laagste standen.
+
+::: tip Nauwkeurigheid
+Het element-vermogen is een vaste waarde van 2600 W. Het werkelijke vermogen hangt af van de netspanning: bij een lagere spanning levert het element minder, en dan schat de kalibratie het debiet iets te hoog. Bij 220 V in plaats van 230 V is dat ongeveer 9 %.
+:::
+
+::::
