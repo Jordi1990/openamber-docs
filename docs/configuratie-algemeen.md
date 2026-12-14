@@ -72,6 +72,14 @@ Met de stille modus beperk je het maximale compressorvermogen gedurende een inge
 
 ---
 
+## Categorie: Beeldscherm
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **Display taal** | Nederlands / Deutsch / English | Nederlands | `select.display_language_select` | Taal van het display en de web-UI. Onvertaalde teksten vallen terug op het Nederlands. Instelbaar via het dropdown-menu op het tabblad Algemeen → Beeldscherm. Nog niet in een officiële release opgenomen (meest recente release: 0.9.3). |
+
+---
+
 ## Categorie: Opties
 
 ![Opties](/images/instellingen-algemeen-opties.jpg)

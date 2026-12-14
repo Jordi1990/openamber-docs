@@ -52,6 +52,7 @@ Bij lage buitentemperaturen duurt het opwarmen van tapwater langer. De wintermod
 | :-- | :-- | :-- | :-- | :-- |
 | **Wintervermogen** | Gemiddeld / Verhoogd / Hoog / Maximaal | Gemiddeld | `select.dhw_compressor_mode_max` | Verhoogde compressorvermogenslimiet tijdens de wintermodus om de opwarmtijd bij vriesweer binnen de perken te houden. |
 | **Wintertemperatuurdrempel** | -20 t/m 10 °C (stap 1) | 5 °C | `number.dhw_temperature_threshold_max_compressor_mode` | Buitentemperatuur waaronder de wintermodus voor tapwater actief wordt. Pas in kleine stappen aan en monitor de opwarmduur. |
+| **Ontdooien via tapwatervat** | Aan / Uit | Uit | `switch.defrost_from_dhw_tank_switch` | Laat een ontdooicyclus tijdens verwarmen plaatsvinden op water uit het tapwatervat in plaats van op het cv-circuit, wanneer de cv-aanvoer te koud is om effectief te ontdooien (Tuo ≤ 22,5 °C) en het vat tussen 30 en 60 °C is. Het vat levert dan de warmte voor de ontdooiing en koelt daarvoor enigszins af; de 3-wegklep gaat daarvoor naar de tapwaterstand. Na 90 s controleert OpenAmber of het vat daadwerkelijk warmte levert (Tui boven de startwaarde); zo niet, dan gaat de defrost alsnog op het cv-circuit en wordt het vat pas weer gebruikt nadat een tapwatercyclus het heeft opgewarmd. Vereist ingeschakeld tapwater. Nog niet in een officiële release opgenomen (meest recente release: 0.9.3). |
 
 ---
 

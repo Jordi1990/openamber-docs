@@ -39,6 +39,8 @@ Verlaag de stooklijn geleidelijk bij zacht weer (+10°C / +15°C) als het binnen
 | **+5°C** | 15 t/m 45 °C (stap 1) | 28 °C | `number.heat_curve_p5` | Gewenste cv-aanvoertemperatuur bij +5°C buitentemperatuur. |
 | **+10°C** | 15 t/m 45 °C (stap 1) | 27 °C | `number.heat_curve_p10` | Gewenste cv-aanvoertemperatuur bij +10°C buitentemperatuur. |
 | **+15°C** | 15 t/m 45 °C (stap 1) | 25 °C | `number.heat_curve_p15` | Gewenste cv-aanvoertemperatuur bij +15°C buitentemperatuur. |
+| **Stooklijn verschuiving zone 1** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `number.heat_curve_shift` | Tijdelijke op- of neerwaartse bijstelling van het setpoint voor zone 1, bovenop de waarde uit de stooklijn of het handmatige setpoint; het resultaat blijft beperkt tot 15–45 °C. |
+| **Stooklijn verschuiving zone 2** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `number.heat_curve_z2_shift` | Dezelfde bijstelling voor zone 2. |
 
 ---
 
@@ -52,6 +54,19 @@ De start- en stopdelta bepalen de hysterese rond het actieve stooklijn- of handm
 | :-- | :-- | :-- | :-- | :-- |
 | **Start delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 3.0 °C | `number.compressor_start_delta_heating` | Aantal graden dat de watertemperatuur onder het berekende setpoint moet dalen voordat de compressor mag inschakelen. Een kleinere waarde start sneller; een grotere waarde zorgt voor langere rustpauzes en minder starts. |
 | **Stop delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 5.0 °C | `number.compressor_stop_delta_heating` | Aantal graden dat de watertemperatuur boven het setpoint mag oplopen voordat de compressor stopt. Voorkomt vroegtijdige afschakeling tijdens opwarmen. Te laag veroorzaakt korte cycli; te hoog kan leiden tot oververhitting. |
+
+---
+
+## Categorie: Beveiliging
+
+::: warning Nog niet uitgebracht
+De maximum aanvoertemperatuur-limieten en de stooklijn-verschuiving zijn nog niet opgenomen in een officiële release; de meest recente release is 0.9.3. Deze functies zijn alleen beschikbaar in firmware die je zelf vanuit de ontwikkeltak bouwt.
+:::
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **Maximale aanvoertemperatuur zone 1** | 30 t/m 75 °C (stap 1) | 50 °C | `number.max_supply_temperature_zone1` | Veiligheidslimiet voor de watertemperatuur in zone 1. Blijft de aanvoertemperatuur (met mengventiel: Tv1) tijdens verwarmen boven dit limiet, dan stopt OpenAmber en verschijnt foutmelding "Aanvoertemperatuur zone te hoog". Vervangt de eerdere 3-wegklep-controle via temperatuur. |
+| **Maximale aanvoertemperatuur zone 2** | 30 t/m 75 °C (stap 1) | 50 °C | `number.max_supply_temperature_zone2` | Dezelfde limiet voor zone 2. |
 
 ---
 
