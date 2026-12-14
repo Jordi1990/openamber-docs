@@ -76,7 +76,7 @@ Met de stille modus beperk je het maximale compressorvermogen gedurende een inge
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Display taal** | Nederlands / Deutsch / English | Nederlands | `select.display_language_select` | Taal van het display en de web-UI. Onvertaalde teksten vallen terug op het Nederlands. Instelbaar via het dropdown-menu op het tabblad Algemeen → Beeldscherm. Beschikbaar vanaf 1.0.0-beta.1 ([bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal)). |
+| **Display taal** | Nederlands / Deutsch / English | Nederlands | `select.display_language_select` | Taal van het display en de web-UI. Onvertaalde teksten vallen terug op het Nederlands. Instelbaar via het dropdown-menu op het tabblad Algemeen → Beeldscherm. Beschikbaar in de bètaversie ([bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal)). |
 
 ---
 
@@ -92,7 +92,7 @@ Met de stille modus beperk je het maximale compressorvermogen gedurende een inge
 ### Debietbron kiezen
 
 ::: tip Beschikbaarheid
-De keuze *Debietbron* en de flowkalibratie zitten in firmware vanaf **1.0.0-beta.5**, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 heet deze instelling nog *Flow sensor aanwezig* (aan/uit).
+De keuze *Debietbron* en de flowkalibratie zitten in de **bètaversie** van de firmware, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 heet deze instelling nog *Flow sensor aanwezig* (aan/uit).
 :::
 
 | Bron | Wat je nodig hebt | Hoe het werkt |

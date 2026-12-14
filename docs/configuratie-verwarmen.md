@@ -80,7 +80,7 @@ De start- en stopdelta bepalen de hysterese rond het actieve stooklijn- of handm
 ## Categorie: Beveiliging
 
 ::: tip Beschikbaarheid
-De maximum aanvoertemperatuur-limieten en de stooklijn-verschuiving zitten in firmware vanaf **1.0.0-beta.2**, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten ze nog niet.
+De maximum aanvoertemperatuur-limieten en de stooklijn-verschuiving zitten in de **bètaversie** van de firmware, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten ze nog niet.
 :::
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |

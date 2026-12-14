@@ -7,7 +7,7 @@ title: Onderhoud
 Voor werk aan de installatie heeft OpenAmber een aantal functies die bij elkaar horen: de warmtepomp gecontroleerd stoppen, de onderhoudsmodus en de routines die alleen in de onderhoudsmodus draaien (ontluchten en flowkalibratie).
 
 ::: tip Beschikbaarheid
-Deze functies zitten in firmware vanaf **1.0.0-beta.1**, de flowkalibratie vanaf **1.0.0-beta.5**. Je krijgt ze via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal).
+Deze functies zitten in de **bètaversie** van de firmware. Je krijgt ze via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal).
 :::
 
 De volgorde is altijd:

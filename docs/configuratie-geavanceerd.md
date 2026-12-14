@@ -96,7 +96,7 @@ De ontdooiparameters regelen het gedrag van de buitenunit bij rijpvorming op de 
 ### Defrostregie (subtab Algemeen)
 
 ::: tip Beschikbaarheid
-De OpenAmber-defrostregie en de status-/vochtigheidssubtabbladen zitten in firmware vanaf **1.0.0-beta.1**, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). De ijstellergrens Tp en de externe vochtigheidsbron zijn er vanaf **1.0.0-beta.5**. In de stabiele release 0.9.3 zitten deze functies nog niet.
+De OpenAmber-defrostregie en de status-/vochtigheidssubtabbladen zitten in de **bètaversie** van de firmware, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten deze functies nog niet.
 :::
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |

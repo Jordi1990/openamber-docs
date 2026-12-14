@@ -56,7 +56,7 @@ Op display-builds kan OpenAmber Bluetooth LE temperatuur-/vochtigheidssensoren g
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Bluetooth** | Aan / Uit | Uit | `switch.ble_enabled_switch` | Zet de Bluetooth-ontvanger aan op Connectiviteit > Bluetooth. Sensorkoppeling en gevonden sensoren beheer je op dezelfde pagina. |
-| **Ruimtetemperatuur bron** | Tr / BLE 1 / BLE 2 / BLE 3 / Extern | Tr | `select.room_temperature_source_select` | Kiest welke sensor de ruimtetemperatuur voor de interne thermostaat levert: de bedrade Tr-sensor van het display, een van de drie gekoppelde BLE-sensoren, of `Extern`: een waarde die Home Assistant aanlevert (zie hieronder). `Extern` is beschikbaar vanaf 1.0.0-beta.5. |
+| **Ruimtetemperatuur bron** | Tr / BLE 1 / BLE 2 / BLE 3 / Extern | Tr | `select.room_temperature_source_select` | Kiest welke sensor de ruimtetemperatuur voor de interne thermostaat levert: de bedrade Tr-sensor van het display, een van de drie gekoppelde BLE-sensoren, of `Extern`: een waarde die Home Assistant aanlevert (zie hieronder). `Extern` is beschikbaar in de bètaversie. |
 | **Ruimtetemperatuur extern** | -40 t/m 80 °C (stap 0.1) | leeg | `number.external_room_temperature` | De waarde voor de bron `Extern`. Vul deze vanuit Home Assistant met een automatisering. Wordt niet opgeslagen: na een herstart is hij leeg tot Home Assistant een nieuwe waarde stuurt. |
 | **BLE sensor MAC** | MAC-adres | leeg | `text.ble_device_mac` / `text.ble_device_mac_2` / `text.ble_device_mac_3` | Het MAC-adres van de sensor in koppel-slot 1 t/m 3. Sensoren die langer dan de timeout niets hebben uitgezonden worden als onbetrouwbaar gemarkeerd. |
 
