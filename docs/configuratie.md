@@ -17,11 +17,11 @@ Klik op een categorie om direct naar de gedetailleerde instellingenpagina met to
 <div class="config-grid">
   <a class="config-card" href="./configuratie-algemeen.html">
     <h3>⚙️ Algemeen</h3>
-    <p>Systeemparameters, regeltemperatuurbron, mengventielen zone 1 & 2, sensorkalibratie en flowsensor instellingen.</p>
+    <p>Systeemparameters, regeltemperatuurbron, mengventielen zone 1 & 2, sensorkalibratie en debietbron (flowsensor of pompcurve).</p>
   </a>
   <a class="config-card" href="./configuratie-verwarmen.html">
     <h3>🔥 Verwarmen</h3>
-    <p>Verwarmingsmodus, weersafhankelijke stooklijn (5 meetpunten), compressorvermogen, start/stop delta's en noodbedrijf.</p>
+    <p>Verwarmingsmodus, weersafhankelijke stooklijn per zone (5 meetpunten), compressorvermogen, start/stop delta's en noodbedrijf.</p>
   </a>
   <a class="config-card" href="./configuratie-koelen.html">
     <h3>❄️ Koelen</h3>
@@ -33,7 +33,7 @@ Klik op een categorie om direct naar de gedetailleerde instellingenpagina met to
   </a>
   <a class="config-card" href="./configuratie-pomp.html">
     <h3>🔄 Pomp</h3>
-    <p>Circulatiepomp P0 & P1, spoelintervallen, vaste toerentallen, dynamische delta-T PID en tweetraps vorstbeveiliging.</p>
+    <p>Circulatiepomp P0, P1 & P2, spoelintervallen, vaste toerentallen, dynamische delta-T PID en tweetraps vorstbeveiliging.</p>
   </a>
   <a class="config-card" href="./configuratie-bijverwarmen.html">
     <h3>⚡ Bijverwarmen</h3>
@@ -50,6 +50,10 @@ Klik op een categorie om direct naar de gedetailleerde instellingenpagina met to
   <a class="config-card" href="./configuratie-geavanceerd.html">
     <h3>🔧 Geavanceerd</h3>
     <p>PID-parameters voor compressor en circulatiepomp, bodemplaatverwarming en lage-temperatuur defrost registers.</p>
+  </a>
+  <a class="config-card" href="./onderhoud.html">
+    <h3>🛠️ Onderhoud</h3>
+    <p>Gecontroleerd stoppen, onderhoudsmodus, ontluchtingsroutine en flowkalibratie met het backup-element.</p>
   </a>
 </div>
 

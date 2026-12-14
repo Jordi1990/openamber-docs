@@ -49,15 +49,41 @@ Deze parameters bepalen de hysterese en schakelgrenzen van de interne thermostaa
 
 ---
 
-## Categorie: Ruimtetemperatuur bron (BLE sensoren)
+## Categorie: Ruimtetemperatuur bron (BLE sensoren of Home Assistant)
 
 Op display-builds kan OpenAmber Bluetooth LE temperatuur-/vochtigheidssensoren gebruiken (ATC, BTHome en SwitchBot uitzendingen). Koppel sensoren via **Connectiviteit > Bluetooth** (schakel Bluetooth in en maak de sensoren zichtbaar met zoeken); ze verschijnen daarna als bron bij de ruimtetemperatuur.
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Bluetooth** | Aan / Uit | Uit | `switch.ble_enabled_switch` | Zet de Bluetooth-ontvanger aan op Connectiviteit > Bluetooth. Sensorkoppeling en gevonden sensoren beheer je op dezelfde pagina. |
-| **Ruimtetemperatuur bron** | Tr / BLE 1 / BLE 2 / BLE 3 | Tr | `select.room_temperature_source_select` | Kieta welke sensor de ruimtetemperatuur voor de interne thermostaat levert: de bedrade Tr-sensor van het display of een van de drie gekoppelde BLE-sensoren. |
+| **Ruimtetemperatuur bron** | Tr / BLE 1 / BLE 2 / BLE 3 / Extern | Tr | `select.room_temperature_source_select` | Kiest welke sensor de ruimtetemperatuur voor de interne thermostaat levert: de bedrade Tr-sensor van het display, een van de drie gekoppelde BLE-sensoren, of `Extern`: een waarde die Home Assistant aanlevert (zie hieronder). `Extern` is beschikbaar vanaf 1.0.0-beta.5. |
+| **Ruimtetemperatuur extern** | -40 t/m 80 °C (stap 0.1) | leeg | `number.external_room_temperature` | De waarde voor de bron `Extern`. Vul deze vanuit Home Assistant met een automatisering. Wordt niet opgeslagen: na een herstart is hij leeg tot Home Assistant een nieuwe waarde stuurt. |
 | **BLE sensor MAC** | MAC-adres | leeg | `text.ble_device_mac` / `text.ble_device_mac_2` / `text.ble_device_mac_3` | Het MAC-adres van de sensor in koppel-slot 1 t/m 3. Sensoren die langer dan de timeout niets hebben uitgezonden worden als onbetrouwbaar gemarkeerd. |
+
+### Ruimtetemperatuur uit Home Assistant
+
+Heb je al een temperatuursensor in Home Assistant (bijvoorbeeld een Zigbee-sensor), dan kun je die als ruimtetemperatuur gebruiken. Zet **Ruimtetemperatuur bron** op `Extern` en stuur de waarde met een automatisering naar OpenAmber bij elke verandering:
+
+```yaml
+automation:
+  - alias: "OpenAmber: ruimtetemperatuur doorsturen"
+    trigger:
+      - platform: state
+        entity_id: sensor.woonkamer_temperatuur
+      - platform: homeassistant
+        event: start
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.woonkamer_temperatuur') | is_number }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.external_room_temperature
+        data:
+          value: "{{ states('sensor.woonkamer_temperatuur') | float }}"
+```
+
+Vervang `sensor.woonkamer_temperatuur` door je eigen sensor. Na een herstart van OpenAmber is de waarde leeg tot de sensor weer verandert; zonder waarde regelt de interne thermostaat niet.
 
 ---
 

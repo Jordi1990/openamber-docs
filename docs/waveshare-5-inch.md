@@ -89,7 +89,7 @@ Zet daarnaast een **weerstand van 4,7 kΩ tussen `CAN_L` (pin 7) en `DI_COM` (pi
 
 **Waarom die weerstand?** De datadraad van een hall-flowsensor geeft zelf geen spanning af. De sensor trekt de lijn bij elke puls alleen naar GND (open collector). Zonder pull-up-weerstand blijft de lijn tussen de pulsen "zweven" en telt de ingang geen betrouwbare pulsen. De 4,7 kΩ trekt de lijn naar de 5V terug zodra de sensor loslaat. Zo ontstaat een net blokgolfsignaal: één puls per hoeveelheid water die door de sensor stroomt.
 
-Na het aansluiten zet je de flowsensor aan in de instellingen. Stel daar ook het juiste aantal pulsen per liter in, zie [Flow sensor aanwezig en Flow sensor kalibratie](./configuratie-algemeen.html). De standaardwaarde van 476 p/l hoort bij een ander type sensor. Voor de YF-DN50-S geeft het datablad `F = 0,2 × Q` (Q in l/min). Dat is **12 pulsen per liter**. Vergelijk het gemeten debiet na de eerste draaiuren met een bekende waarde en stel de kalibratie zo nodig bij.
+Na het aansluiten zet je in de instellingen de **Debietbron** op `Externe flowsensor (GPIO)` (in de stabiele release 0.9.3: zet *Flow sensor aanwezig* aan). Stel daar ook het juiste aantal pulsen per liter in, zie [Debietbron en Flow sensor kalibratie](./configuratie-algemeen.html#categorie-opties). De standaardwaarde van 476 p/l hoort bij een ander type sensor. Voor de YF-DN50-S geeft het datablad `F = 0,2 × Q` (Q in l/min). Dat is **12 pulsen per liter**. Vergelijk het gemeten debiet na de eerste draaiuren met een bekende waarde en stel de kalibratie zo nodig bij.
 
 ### Backlight-draad (optioneel)
 
@@ -148,7 +148,7 @@ Zonder aanpassing kan de firmware de backlight van het scherm niet goed uitschak
 Zo voer je de mod uit (de paarse draad in de [bedradingstekening](#overzicht-bedrading)):
 
 1. Zoek op de print de opdruk **PWM GND**, net boven de linkerkant van de witte 40-polige schermconnector. Het ronde soldeerpunt links is PWM. Het punt rechts daarvan is GND, dat gebruik je niet.
-2. Soldeer een dun draadje (bijv. kynar/wire-wrap draad) op het PWM-soldeerpunt.
+2. Soldeer een dun draadje op het PWM-soldeerpunt.
 3. Leid het draadje naar de schroefklem en soldeer het andere uiteinde aan de achterzijde van de `CAN_H`-klem (pin 8). Aan de voorkant van die klem komt verder niets.
 4. Leg het draadje plat en zet het eventueel vast met een druppel lijm of een stukje kapton-tape, zodat het niet kan losscheuren bij het monteren van de bracket.
 

@@ -70,6 +70,7 @@ export default defineUserConfig({
             '/configuratie-geavanceerd.html',
             '/configuratie-smartgrid.html',
             '/configuratie-thermostaat.html',
+            '/onderhoud.html',
           ],
         },
         {

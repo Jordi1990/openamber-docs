@@ -42,6 +42,26 @@ Verlaag de stooklijn geleidelijk bij zacht weer (+10°C / +15°C) als het binnen
 | **Stooklijn verschuiving zone 1** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `number.heat_curve_shift` | Tijdelijke op- of neerwaartse bijstelling van het setpoint voor zone 1, bovenop de waarde uit de stooklijn of het handmatige setpoint; het resultaat blijft beperkt tot 15–45 °C. |
 | **Stooklijn verschuiving zone 2** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `number.heat_curve_z2_shift` | Dezelfde bijstelling voor zone 2. |
 
+### Stooklijn zone 2
+
+Heb je een tweede afgiftegroep (zone 2), dan heeft die een eigen stooklijn. Op het display staat die onder **Verwarmen > Stooklijn Zone 2**; de tabel hierboven geldt voor **Stooklijn Zone 1**.
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **-10°C** | 15 t/m 45 °C (stap 1) | 30 °C | `number.heat_curve_z2_m10` | Gewenste aanvoertemperatuur voor zone 2 bij -10°C buitentemperatuur of lager. |
+| **0°C** | 15 t/m 45 °C (stap 1) | 28 °C | `number.heat_curve_z2_0` | Gewenste aanvoertemperatuur voor zone 2 bij 0°C. |
+| **+5°C** | 15 t/m 45 °C (stap 1) | 26 °C | `number.heat_curve_z2_p5` | Gewenste aanvoertemperatuur voor zone 2 bij +5°C. |
+| **+10°C** | 15 t/m 45 °C (stap 1) | 24 °C | `number.heat_curve_z2_p10` | Gewenste aanvoertemperatuur voor zone 2 bij +10°C. |
+| **+15°C** | 15 t/m 45 °C (stap 1) | 22 °C | `number.heat_curve_z2_p15` | Gewenste aanvoertemperatuur voor zone 2 bij +15°C. |
+
+Zo gebruikt OpenAmber de twee stooklijnen:
+
+- Heeft alleen zone 1 of alleen zone 2 warmtevraag, dan stookt de warmtepomp op de stooklijn van die zone.
+- Hebben beide zones vraag, dan stookt de warmtepomp op de **hoogste** van de twee. Een zone met een [mengventiel](./configuratie-algemeen.html#categorie-mengventielen) mengt dan terug naar haar eigen stooklijn.
+- Met **Mengventiel zone 2 aanwezig** aan regelt het mengventiel van zone 2 altijd naar de stooklijn van zone 2.
+
+Ook voor zone 2 geldt de [maximale aanvoertemperatuur](#categorie-beveiliging) als harde grens.
+
 ---
 
 ## Categorie: Start/Stop
@@ -59,8 +79,8 @@ De start- en stopdelta bepalen de hysterese rond het actieve stooklijn- of handm
 
 ## Categorie: Beveiliging
 
-::: warning Nog niet uitgebracht
-De maximum aanvoertemperatuur-limieten en de stooklijn-verschuiving zijn nog niet opgenomen in een officiële release; de meest recente release is 0.9.3. Deze functies zijn alleen beschikbaar in firmware die je zelf vanuit de ontwikkeltak bouwt.
+::: tip Beschikbaarheid
+De maximum aanvoertemperatuur-limieten en de stooklijn-verschuiving zitten in firmware vanaf **1.0.0-beta.2**, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten ze nog niet.
 :::
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |

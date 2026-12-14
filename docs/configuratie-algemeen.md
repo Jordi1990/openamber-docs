@@ -4,7 +4,7 @@ title: Algemeen
 
 # Algemeen
 
-De algemene instellingen beheren de systeemopzet van de warmtepomp, zoals de aanwezigheid van een tapwatervat, sensorkalibraties, mengventielen voor meerdere groepen en optionele hardware zoals de flowsensor.
+De algemene instellingen beheren de systeemopzet van de warmtepomp, zoals de aanwezigheid van een tapwatervat, sensorkalibraties, mengventielen voor meerdere groepen en optionele hardware zoals de debietmeting (flowsensor of pompcurve).
 
 ::: tip Home Assistant synchronisatie
 Alle onderstaande instellingen zijn via het touchscreen en via Home Assistant aanpasbaar. Wijzigingen worden direct doorgevoerd en opgeslagen.
@@ -76,7 +76,7 @@ Met de stille modus beperk je het maximale compressorvermogen gedurende een inge
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Display taal** | Nederlands / Deutsch / English | Nederlands | `select.display_language_select` | Taal van het display en de web-UI. Onvertaalde teksten vallen terug op het Nederlands. Instelbaar via het dropdown-menu op het tabblad Algemeen → Beeldscherm. Nog niet in een officiële release opgenomen (meest recente release: 0.9.3). |
+| **Display taal** | Nederlands / Deutsch / English | Nederlands | `select.display_language_select` | Taal van het display en de web-UI. Onvertaalde teksten vallen terug op het Nederlands. Instelbaar via het dropdown-menu op het tabblad Algemeen → Beeldscherm. Beschikbaar vanaf 1.0.0-beta.1 ([bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal)). |
 
 ---
 
@@ -86,5 +86,20 @@ Met de stille modus beperk je het maximale compressorvermogen gedurende een inge
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Flow sensor aanwezig** | Aan / Uit | Uit | `switch.flow_sensor_enabled` | Schakelt de digitale flowmeter in. Hiermee berekent OpenAmber het actuele debiet (l/min), thermisch afgiftelig vermogen (kW) en realtime COP. Vereist een aangesloten flowpulssensor. |
-| **Flow sensor kalibratie** | 1 t/m 1000 p/l (stap 1) | 476 p/l | `number.flow_sensor_calibration` | Aantal pulsen per liter van de gemonteerde debietmeter. De standaardwaarde van 476 p/l is nauwkeurig afgestemd op de veeltoegepaste Grundfos VFS / Sika vortex sensoren. Raadpleeg het datablad van je sensor bij een afwijkend type; voor de YF-DN50-S is dit 12 p/l. Aansluiten: zie [Flowsensor aansluiten](./waveshare-5-inch.html#flowsensor-aansluiten-optioneel). |
+| **Debietbron** | Geen / Externe flowsensor (GPIO) / Pompcurve (flowkalibratie) / Pompfeedback | Geen | `select.flow_source_select` | Waar OpenAmber het debiet vandaan haalt. Daarmee berekent het het actuele debiet (l/min), het afgegeven thermisch vermogen (kW) en de realtime COP. Zie [Debietbron kiezen](#debietbron-kiezen) hieronder. Vervangt de oude schakelaar *Flow sensor aanwezig*: stond die aan, dan zet de firmware de bron bij de eerste start eenmalig op `Externe flowsensor (GPIO)`. |
+| **Flow sensor kalibratie** | 1 t/m 1000 p/l (stap 1) | 476 p/l | `number.flow_sensor_calibration` | Alleen voor de bron `Externe flowsensor (GPIO)`: aantal pulsen per liter van de gemonteerde debietmeter. De standaardwaarde van 476 p/l hoort bij de Grundfos VFS / Sika vortex sensoren. Raadpleeg het datablad van je sensor bij een afwijkend type; voor de YF-DN50-S is dit 12 p/l. Aansluiten: zie [Flowsensor aansluiten](./waveshare-5-inch.html#flowsensor-aansluiten-optioneel). |
+
+### Debietbron kiezen
+
+::: tip Beschikbaarheid
+De keuze *Debietbron* en de flowkalibratie zitten in firmware vanaf **1.0.0-beta.5**, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 heet deze instelling nog *Flow sensor aanwezig* (aan/uit).
+:::
+
+| Bron | Wat je nodig hebt | Hoe het werkt |
+| :-- | :-- | :-- |
+| **Geen** | Niets | Er wordt geen debiet, thermisch vermogen of COP berekend. |
+| **Externe flowsensor (GPIO)** | Een flowsensor met pulsuitgang op de flowsensoringang van het board | OpenAmber telt de pulsen en rekent ze met *Flow sensor kalibratie* om naar liters per minuut. Dit is de nauwkeurigste bron. |
+| **Pompcurve (flowkalibratie)** | Eén keer een geslaagde [flowkalibratie](./onderhoud.html#flowkalibratie) | Tijdens de kalibratie meet OpenAmber het debiet bij vijf pompstanden (100, 85, 70, 55 en 40 %). Daarna leidt het het debiet af uit de actuele pomp-PWM. Zolang er nog geen geslaagde kalibratie is, gedraagt deze bron zich als `Geen`. |
+| **Pompfeedback** | Niets extra | Een schatting op basis van de PWM-terugmelding van pomp P0. Experimenteel en grof; gebruik deze bron alleen als je geen flowsensor hebt en geen kalibratie wilt draaien. |
+
+Het debiet van de gekozen bron staat in de sensor **Debiet** (`sensor.active_water_flow`). Met de pomp uit geven de pompbronnen 0 l/min.
