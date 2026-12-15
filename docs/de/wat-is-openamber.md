@@ -8,10 +8,6 @@ OpenAmber ist eine Ersatzsteuerung für die Itho Daalderop Amber-Wärmepumpe. Si
 
 ![OpenAmber-Startbildschirm](/images/home.jpg)
 
-::: tip Sprache
-Die Einstiegsseiten gibt es auf Deutsch. Die ausführlichen Installations- und Einstellungsseiten sind vorerst auf Niederländisch; dein Browser kann sie übersetzen.
-:::
-
 ## Für welche Wärmepumpen?
 
 OpenAmber ist für die **Itho Daalderop Amber 65, 95 und 120** gemacht. Die Firmware erkennt das Modell selbst über die Außeneinheit.
@@ -21,12 +17,12 @@ OpenAmber ist für die **Itho Daalderop Amber 65, 95 und 120** gemacht. Die Firm
 | Thema | Was OpenAmber macht |
 | :-- | :-- |
 | **Bedienung** | Ein flotter 5-Zoll-Touchscreen im originalen Regelmodul, auf Niederländisch, Deutsch oder Englisch. Oder ein Board ohne Bildschirm, wenn du alles über Home Assistant machst. |
-| **Effizienz und Komfort** | Der Verdichter moduliert mit einem PID-Regler auf die Vorlauftemperatur und kann weiter herunter modulieren (bis 20 Hz) als die originale Software. In Frühjahr und Herbst läuft die Wärmepumpe dadurch länger durch, statt ständig ein- und auszuschalten. Siehe [Leistung und Effizienz](../vermogen-en-rendement.html) (Niederländisch). |
+| **Effizienz und Komfort** | Der Verdichter moduliert mit einem PID-Regler auf die Vorlauftemperatur und kann weiter herunter modulieren (bis 20 Hz) als die originale Software. In Frühjahr und Herbst läuft die Wärmepumpe dadurch länger durch, statt ständig ein- und auszuschalten. Siehe [Leistung und Effizienz](./vermogen-en-rendement.html). |
 | **Heizen** | Witterungsgeführte Heizkurve oder ein externer Sollwert, zwei Zonen mit eigener Heizkurve und optionalen Mischventilen sowie eine maximale Vorlauftemperatur pro Zone als Schutz. |
 | **Warmwasser** | Wochenplan (zum Beispiel Laden mit Solarstrom), Winterleistung und Legionellenschutz. |
 | **Kühlen** | Kühlen auf einen internen oder externen Sollwert, mit Taupunktregelung aus Home Assistant. |
-| **Abtauen** | Ein eigener Abtau-Algorithmus, der entscheidet, wann die Außeneinheit abtaut. Mit einem optionalen Außen-Feuchtesensor berechnet er, wie viel Eis auf dem Verdampfer wächst. Siehe [Abtauen](../defrost.html) (Niederländisch). |
-| **Energiemanagement** | SG Ready (Kontakte oder Software) und EEBUS, sodass ein Energiemanagementsystem die Wärmepumpe bei Solarüberschuss oder günstigem Strom Wärme puffern lassen und sie drosseln kann, wenn das Netz voll ist. Siehe [Energiemanagement](../configuratie-smartgrid.html) (Niederländisch). |
+| **Abtauen** | Ein eigener Abtau-Algorithmus, der entscheidet, wann die Außeneinheit abtaut. Mit einem optionalen Außen-Feuchtesensor berechnet er, wie viel Eis auf dem Verdampfer wächst. Siehe [Abtauen](./defrost.html). |
+| **Energiemanagement** | SG Ready (Kontakte oder Software) und EEBUS, sodass ein Energiemanagementsystem die Wärmepumpe bei Solarüberschuss oder günstigem Strom Wärme puffern lassen und sie drosseln kann, wenn das Netz voll ist. Siehe [Energiemanagement](./configuratie-smartgrid.html). |
 | **Home Assistant** | Alle Einstellungen und Messwerte sind direkt über die ESPHome-Integration verfügbar. Du kannst alles verfolgen und automatisieren. Home Assistant ist optional. |
 | **Einblick** | Durchfluss, thermische Leistung und COP (mit einem Durchflusssensor oder einer Pumpenkurve aus der Durchflusskalibrierung) und optional anonyme Statistiken auf dem [Community-Dashboard](https://openamber.nl/devices). |
 | **Updates** | Neue Versionen installierst du über das Display. Du wählst zwischen dem stabilen und dem Beta-Kanal. |
@@ -39,7 +35,7 @@ OpenAmber ist für die **Itho Daalderop Amber 65, 95 und 120** gemacht. Die Firm
 
 ## Stabil und Beta
 
-OpenAmber hat eine stabile und eine Beta-Version. Neue Funktionen kommen zuerst in die Beta. Steht in dieser Dokumentation bei einer Funktion, dass sie in der Beta ist, brauchst du den [Beta-Kanal](../installatie/firmware-flashen.html#updaten-en-updatekanaal) (Niederländisch).
+OpenAmber hat eine stabile und eine Beta-Version. Neue Funktionen kommen zuerst in die Beta. Steht in dieser Dokumentation bei einer Funktion, dass sie in der Beta ist, brauchst du den [Beta-Kanal](./installatie/firmware-flashen.html#updates-und-update-kanal).
 
 ## Ist das etwas für mich?
 

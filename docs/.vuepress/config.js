@@ -2,6 +2,20 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 
+// The default VuePress slugify, but with ß written as ss, so German headings
+// get plain ASCII anchors (umlauts already lose their dots in the default).
+const slugify = (str) =>
+  str
+    .replace(/ß/g, 'ss')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036F]/g, '')
+    .replace(/[\u0000-\u001f]/g, '')
+    .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase()
+
 export default defineUserConfig({
   base: '/',
 
@@ -130,20 +144,26 @@ export default defineUserConfig({
         editLinkText: 'Edit this page on GitHub',
         lastUpdatedText: 'Last updated',
         contributorsText: 'Contributors',
+        prev: 'Previous',
+        next: 'Next',
         backToHome: 'Back to home',
+        notFound: ['This page does not exist.'],
         navbar: [
           { text: 'Home', link: '/en/' },
           { text: 'What is OpenAmber?', link: '/en/wat-is-openamber.html' },
           { text: 'Getting started', link: '/en/aan-de-slag.html' },
-          { text: 'What you need', link: '/en/benodigdheden.html' },
+          { text: 'Installation', link: '/en/installatie.html' },
+          { text: 'Configuration', link: '/en/configuratie.html' },
+          { text: 'Home Assistant', link: '/en/home-assistant.html' },
           {
-            text: 'Detailed docs (Dutch)',
+            text: 'More',
             children: [
-              { text: 'Installation', link: '/installatie.html' },
-              { text: 'Configuration', link: '/configuratie.html' },
-              { text: 'Defrost', link: '/defrost.html' },
-              { text: 'Home Assistant', link: '/home-assistant.html' },
-              { text: 'Troubleshooting & FAQ', link: '/troubleshooting.html' },
+              { text: 'Hardware', link: '/en/hardware.html' },
+              { text: 'Defrost', link: '/en/defrost.html' },
+              { text: 'Power and efficiency', link: '/en/vermogen-en-rendement.html' },
+              { text: 'Troubleshooting & FAQ', link: '/en/troubleshooting.html' },
+              { text: 'API reference (Modbus)', link: '/en/api.html' },
+              { text: 'Contributing & support', link: '/en/contributing.html' },
             ],
           },
         ],
@@ -152,21 +172,54 @@ export default defineUserConfig({
           {
             text: 'Getting started',
             link: '/en/aan-de-slag.html',
-            children: ['/en/benodigdheden.html', '/en/hardware.html'],
-          },
-          {
-            text: 'Detailed docs (Dutch)',
             children: [
-              { text: 'Installation', link: '/installatie.html' },
-              { text: 'Configuration & settings', link: '/configuratie.html' },
-              { text: 'Defrost', link: '/defrost.html' },
-              { text: 'Power and efficiency', link: '/vermogen-en-rendement.html' },
-              { text: 'Home Assistant integration', link: '/home-assistant.html' },
-              { text: 'Troubleshooting & FAQ', link: '/troubleshooting.html' },
-              { text: 'API reference (Modbus)', link: '/api.html' },
-              { text: 'Contributing & support', link: '/contributing.html' },
+              '/en/benodigdheden.html',
+              {
+                text: 'Hardware',
+                link: '/en/hardware.html',
+                children: ['/en/waveshare-5-inch.html', '/en/leejoow.html'],
+              },
             ],
           },
+          {
+            text: 'Installation',
+            link: '/en/installatie.html',
+            children: [
+              '/en/installatie/firmware-flashen.html',
+              '/en/installatie/hardware-aansluiten.html',
+              '/en/installatie/eerste-opstart.html',
+              '/en/installatie/basiscontrole.html',
+              '/en/installatie/verwarmen.html',
+              '/en/installatie/tapwater.html',
+              '/en/installatie/koelen.html',
+              '/en/installatie/smartgrid.html',
+              '/en/installatie/controle-na-eerste-week.html',
+            ],
+          },
+          {
+            text: 'Configuration & settings',
+            link: '/en/configuratie.html',
+            children: [
+              '/en/configuratie-algemeen.html',
+              '/en/configuratie-thermostaat.html',
+              '/en/configuratie-pomp.html',
+              '/en/configuratie-verwarmen.html',
+              '/en/configuratie-koelen.html',
+              '/en/configuratie-tapwater.html',
+              '/en/configuratie-bijverwarmen.html',
+              '/en/configuratie-smartgrid.html',
+              '/en/configuratie-geavanceerd.html',
+              '/en/onderhoud.html',
+            ],
+          },
+          {
+            text: 'Background',
+            children: ['/en/defrost.html', '/en/vermogen-en-rendement.html'],
+          },
+          { text: 'Home Assistant integration', link: '/en/home-assistant.html' },
+          { text: 'Troubleshooting & FAQ', link: '/en/troubleshooting.html' },
+          { text: 'API reference (Modbus)', link: '/en/api.html' },
+          { text: 'Contributing & support', link: '/en/contributing.html' },
         ],
       },
 
@@ -185,15 +238,18 @@ export default defineUserConfig({
           { text: 'Start', link: '/de/' },
           { text: 'Was ist OpenAmber?', link: '/de/wat-is-openamber.html' },
           { text: 'Erste Schritte', link: '/de/aan-de-slag.html' },
-          { text: 'Was du brauchst', link: '/de/benodigdheden.html' },
+          { text: 'Installation', link: '/de/installatie.html' },
+          { text: 'Konfiguration', link: '/de/configuratie.html' },
+          { text: 'Home Assistant', link: '/de/home-assistant.html' },
           {
-            text: 'Ausführliche Doku (Niederländisch)',
+            text: 'Mehr',
             children: [
-              { text: 'Installation', link: '/installatie.html' },
-              { text: 'Konfiguration', link: '/configuratie.html' },
-              { text: 'Abtauen', link: '/defrost.html' },
-              { text: 'Home Assistant', link: '/home-assistant.html' },
-              { text: 'Probleme & FAQ', link: '/troubleshooting.html' },
+              { text: 'Hardware', link: '/de/hardware.html' },
+              { text: 'Abtauen (Defrost)', link: '/de/defrost.html' },
+              { text: 'Leistung und Effizienz', link: '/de/vermogen-en-rendement.html' },
+              { text: 'Probleme & FAQ', link: '/de/troubleshooting.html' },
+              { text: 'API-Referenz (Modbus)', link: '/de/api.html' },
+              { text: 'Mitwirken & Support', link: '/de/contributing.html' },
             ],
           },
         ],
@@ -202,25 +258,64 @@ export default defineUserConfig({
           {
             text: 'Erste Schritte',
             link: '/de/aan-de-slag.html',
-            children: ['/de/benodigdheden.html', '/de/hardware.html'],
-          },
-          {
-            text: 'Ausführliche Doku (Niederländisch)',
             children: [
-              { text: 'Installation', link: '/installatie.html' },
-              { text: 'Konfiguration & Einstellungen', link: '/configuratie.html' },
-              { text: 'Abtauen', link: '/defrost.html' },
-              { text: 'Leistung und Effizienz', link: '/vermogen-en-rendement.html' },
-              { text: 'Home-Assistant-Integration', link: '/home-assistant.html' },
-              { text: 'Probleme & FAQ', link: '/troubleshooting.html' },
-              { text: 'API-Referenz (Modbus)', link: '/api.html' },
-              { text: 'Mitwirken & Support', link: '/contributing.html' },
+              '/de/benodigdheden.html',
+              {
+                text: 'Hardware',
+                link: '/de/hardware.html',
+                children: ['/de/waveshare-5-inch.html', '/de/leejoow.html'],
+              },
             ],
           },
+          {
+            text: 'Installation',
+            link: '/de/installatie.html',
+            children: [
+              '/de/installatie/firmware-flashen.html',
+              '/de/installatie/hardware-aansluiten.html',
+              '/de/installatie/eerste-opstart.html',
+              '/de/installatie/basiscontrole.html',
+              '/de/installatie/verwarmen.html',
+              '/de/installatie/tapwater.html',
+              '/de/installatie/koelen.html',
+              '/de/installatie/smartgrid.html',
+              '/de/installatie/controle-na-eerste-week.html',
+            ],
+          },
+          {
+            text: 'Konfiguration & Einstellungen',
+            link: '/de/configuratie.html',
+            children: [
+              '/de/configuratie-algemeen.html',
+              '/de/configuratie-thermostaat.html',
+              '/de/configuratie-pomp.html',
+              '/de/configuratie-verwarmen.html',
+              '/de/configuratie-koelen.html',
+              '/de/configuratie-tapwater.html',
+              '/de/configuratie-bijverwarmen.html',
+              '/de/configuratie-smartgrid.html',
+              '/de/configuratie-geavanceerd.html',
+              '/de/onderhoud.html',
+            ],
+          },
+          {
+            text: 'Hintergrund',
+            children: ['/de/defrost.html', '/de/vermogen-en-rendement.html'],
+          },
+          { text: 'Home-Assistant-Integration', link: '/de/home-assistant.html' },
+          { text: 'Probleme & FAQ', link: '/de/troubleshooting.html' },
+          { text: 'API-Referenz (Modbus)', link: '/de/api.html' },
+          { text: 'Mitwirken & Support', link: '/de/contributing.html' },
         ],
       },
     },
   }),
+
+  markdown: {
+    anchor: { slugify },
+    headers: { slugify },
+    toc: { slugify },
+  },
 
   bundler: viteBundler(),
 })

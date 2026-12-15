@@ -47,15 +47,15 @@ footerHtml: true
     <h3>What do I buy?</h3>
     <p>Choose your board and see which parts and optional sensors you need.</p>
   </a>
-  <a class="start-step" href="../installatie.html">
+  <a class="start-step" href="./installatie.html">
     <span class="start-step-nr">3</span>
     <h3>Install</h3>
-    <p>Flash the firmware, connect the board in the control module and start it up (in Dutch for now).</p>
+    <p>Flash the firmware, connect the board in the control module and start it up.</p>
   </a>
-  <a class="start-step" href="../configuratie.html">
+  <a class="start-step" href="./configuratie.html">
     <span class="start-step-nr">4</span>
     <h3>Configure</h3>
-    <p>Set up heating, hot water and the options that fit your installation (in Dutch for now).</p>
+    <p>Set up heating, hot water and the options that fit your installation.</p>
   </a>
 </div>
 

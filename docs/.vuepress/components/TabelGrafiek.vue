@@ -20,6 +20,7 @@
 -->
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { usePageLang } from 'vuepress/client'
 
 const props = defineProps({
   titel: { type: String, default: '' },
@@ -29,6 +30,13 @@ const props = defineProps({
   streep: { type: String, default: '' },
   vlak: { type: String, default: '' },
 })
+
+const lang = usePageLang()
+const tabelTekst = computed(() =>
+  lang.value.startsWith('en') ? 'Show the values as a table'
+    : lang.value.startsWith('de') ? 'Werte als Tabelle anzeigen'
+      : 'Toon de waarden als tabel',
+)
 
 const bron = ref(null)
 const data = ref(null)
@@ -112,7 +120,10 @@ const vlakken = computed(() => {
   }).filter(Boolean)
 })
 
-const fmt = (v) => (Math.round(v * 100) / 100).toString().replace('.', ',')
+const fmt = (v) => {
+  const t = (Math.round(v * 100) / 100).toString()
+  return lang.value.startsWith('en') ? t : t.replace('.', ',')
+}
 
 function beweeg(e) {
   if (!data.value) return
@@ -194,7 +205,7 @@ const tooltip = computed(() => {
       </g>
     </svg>
     <details class="tg-data">
-      <summary>Toon de waarden als tabel</summary>
+      <summary>{{ tabelTekst }}</summary>
       <div ref="bron"><slot /></div>
     </details>
   </figure>

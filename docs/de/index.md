@@ -47,15 +47,15 @@ footerHtml: true
     <h3>Was brauche ich?</h3>
     <p>Wähle dein Board und sieh, welche Teile und optionalen Sensoren du brauchst.</p>
   </a>
-  <a class="start-step" href="../installatie.html">
+  <a class="start-step" href="./installatie.html">
     <span class="start-step-nr">3</span>
     <h3>Installieren</h3>
-    <p>Firmware flashen, das Board im Regelmodul anschließen und starten (vorerst auf Niederländisch).</p>
+    <p>Firmware flashen, das Board im Regelmodul anschließen und starten.</p>
   </a>
-  <a class="start-step" href="../configuratie.html">
+  <a class="start-step" href="./configuratie.html">
     <span class="start-step-nr">4</span>
     <h3>Konfigurieren</h3>
-    <p>Heizen, Warmwasser und die Optionen für deine Anlage einstellen (vorerst auf Niederländisch).</p>
+    <p>Heizen, Warmwasser und die Optionen für deine Anlage einstellen.</p>
   </a>
 </div>
 

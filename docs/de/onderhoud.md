@@ -1,0 +1,123 @@
+---
+title: Wartung
+---
+
+# Wartung: Stoppen, Wartungsmodus, Entlüften und Durchflusskalibrierung
+
+Für Arbeiten an der Anlage hat OpenAmber einige zusammengehörige Funktionen: das kontrollierte Stoppen der Wärmepumpe, den Wartungsmodus und die Routinen, die nur im Wartungsmodus laufen (Entlüften und Durchflusskalibrierung).
+
+::: tip Verfügbarkeit
+Diese Funktionen sind in der **Beta**-Firmware enthalten. Du bekommst sie über den [Beta-Kanal](./installatie/firmware-flashen.html#updates-und-update-kanal).
+:::
+
+Die Reihenfolge ist immer:
+
+1. **Kontrolliert stoppen**: Die Wärmepumpe stoppt sauber und geht in Standby.
+2. **Wartungsmodus ein**: nur im Standby möglich.
+3. Routine ausführen oder manuell arbeiten.
+4. **Wartungsmodus aus**: Die Wärmepumpe bleibt danach gestoppt.
+5. **Fortsetzen**: Die Regelung startet wieder.
+
+## Kontrolliert stoppen und fortsetzen
+
+Tippe am Display in der Navigationsleiste auf **System**, dann auf die Kachel **Wärmepumpe stoppen** und bestätige mit **Erst stoppen**. OpenAmber stoppt dann den Kompressor mit dem normalen Nachlauf, wartet, bis alles stillsteht, und geht in Standby. Die Kachel wechselt danach zu **Wärmepumpe fortsetzen**.
+
+| Funktion | Home-Assistant-Entität | Beschreibung |
+| :-- | :-- | :-- |
+| **Kontrolliert stoppen** | `Gecontroleerd stoppen` | Stoppt die Wärmepumpe sauber und versetzt sie in Standby. |
+| **Fortsetzen nach kontrolliertem Stopp** | `Hervatten na gecontroleerd stoppen` | Startet die Regelung wieder. Funktioniert erst, wenn die Wärmepumpe ganz gestoppt ist, und nicht, solange der Wartungsmodus an ist: Schalte ihn zuerst aus. |
+
+::: warning Kein Frostschutz während eines Stopps
+Während eines kontrollierten Stopps läuft kein Frostschutz. Ein vergessener Stopp wird daher nach **30 Minuten** automatisch fortgesetzt, außer der Wartungsmodus ist an.
+:::
+
+## Wartungsmodus
+
+Im Wartungsmodus regelt OpenAmber nichts mehr selbst. Du kannst dann Relais, Pumpen, das 3-Wege-Ventil und die Außeneinheit von Hand bedienen und die Routinen unten starten. Am Display schaltest du ihn unter **Service** (Navigationsleiste) **> Allgemein > Wartungsmodus** ein.
+
+| Einstellung | Optionen | Standard | Home-Assistant-Entität | Beschreibung |
+| :-- | :-- | :-- | :-- | :-- |
+| **Wartungsmodus** | Ein / Aus | Aus | `Onderhoudsmodus` | Geht nur an, wenn die Wärmepumpe kontrolliert gestoppt ist (Standby); sonst lehnt OpenAmber ab, und der Schalter springt zurück. Nach einem Neustart immer aus. In Home Assistant standardmäßig deaktiviert (`disabled_by_default`). |
+
+Schaltest du den Wartungsmodus aus, bleibt die Wärmepumpe gestoppt. Setze sie danach mit **Wärmepumpe fortsetzen** oder *Hervatten na gecontroleerd stoppen* fort.
+
+## Entlüften
+
+Nach dem Füllen oder Nachfüllen der Anlage ist oft Luft im System. Die Entlüftungsroutine lässt die Umwälzpumpe abwechselnd mit hoher und niedriger Drehzahl laufen, damit sich die Luft löst und zu den Entlüftern wandert. Starte sie am Display unter **Service > Wartung > Entlüften**.
+
+| Routine | Dauer | Was passiert |
+| :-- | :-- | :-- |
+| **Kurz** | ca. 10 min | Pro Kreis 3 Zyklen von 1 Minute bei 100 % und 30 Sekunden bei 30 % Pumpendrehzahl. |
+| **Ausführlich** | ca. 31 min | Pro Kreis 5 Zyklen von 2 Minuten bei 100 % und 1 Minute bei 30 % Pumpendrehzahl. |
+
+Zuerst wird der Heizkreis (Heizen/Kühlen) entlüftet. Ist ein Warmwasserspeicher vorhanden, stellt OpenAmber danach das 3-Wege-Ventil um und wiederholt die Zyklen für den Warmwasserkreis. Die Zonenpumpen P1 und P2 laufen nur im Heizkreis mit, damit kein heißes Warmwasser in die Fußbodenheizung gelangt.
+
+| Funktion | Home-Assistant-Entität | Beschreibung |
+| :-- | :-- | :-- |
+| **Entlüften kurz** | `Ontluchting kort` | Startet oder stoppt die kurze Routine. Nur im Wartungsmodus. In Home Assistant standardmäßig deaktiviert. |
+| **Entlüften ausführlich** | `Ontluchting uitgebreid` | Startet oder stoppt die ausführliche Routine. Nur im Wartungsmodus. In Home Assistant standardmäßig deaktiviert. |
+
+## Durchflusskalibrierung
+
+Auch ohne Durchflusssensor kann OpenAmber den Durchfluss bestimmen. Die Durchflusskalibrierung misst den Durchfluss bei mehreren Pumpenstufen und nutzt dabei den internen Heizstab als bekannte Wärmequelle. Das Ergebnis ist eine Pumpenkennlinie, die du danach als [Durchflussquelle](./configuratie-algemeen.html#durchflussquelle-wahlen) wählen kannst (`Pumpenkennlinie (Durchflusskalibrierung)`).
+
+Starte die Kalibrierung am Display unter **Service > Wartung > Durchflusskalibrierung > Starten**. Das Display zeigt die Restzeit und am Ende das **Letzte Ergebnis**.
+
+So funktioniert es:
+
+1. Der Kompressor bleibt aus. Die Pumpe läuft zuerst ein paar Minuten, um das Wasser zu mischen.
+2. **Minimale Pumpenstufe:** OpenAmber erhöht die Pumpenstufe ab 40 % in Schritten von 5 %, bis der Strömungsschalter Durchfluss meldet (höchstens 70 %). Dieser Wert plus 5 % (mindestens 20 %) wird die neue **Minimale Pumpendrehzahl** von Pumpe P0 (*Pomp P0 PID minimum PWM*), damit die Pumpe nicht mehr ohne Durchfluss startet.
+3. **Nur Pumpe:** Bei fünf Pumpenstufen (100, 85, 70, 55 und 40 %) misst OpenAmber die Temperaturdifferenz zwischen Tuo und Tui. Das ist die Abweichung der Fühler ohne Heizung.
+4. **Mit Heizstab:** dieselben fünf Pumpenstufen mit eingeschaltetem Heizstab. Der Heizstab sitzt zwischen Tui und Tuo. Aus dem zusätzlichen Temperaturanstieg und der Leistung des Heizstabs ergibt sich der Durchfluss je Pumpenstufe.
+5. Der Heizstab geht aus, und die Pumpe läuft noch kurz nach, um die Wärme abzuführen.
+
+Rechne mit gut einer halben Stunde. Die Kalibrierung stoppt von selbst, wenn die Vorlauftemperatur Tuo über 55 °C steigt; bei zu kleiner Temperaturdifferenz (Durchfluss zu hoch zum Messen) wird die Pumpenstufe übersprungen. Scheitert oder stoppt die Kalibrierung, steht der Grund unter **Letztes Ergebnis**. Die Ergebnisse werden sofort gespeichert und bleiben nach einem Neustart erhalten.
+
+::: tip Tipps für eine gute Messung
+- Kalibriere, wenn die Anlage gut entlüftet ist.
+- Sorge dafür, dass Fußbodenheizung oder Heizkörper offen sind, wie im Normalbetrieb. Der gemessene Durchfluss gilt für die Stellung der Ventile und Heizkreise während der Messung.
+- Die Kalibrierung nutzt den internen Heizstab. Ohne funktionierenden Heizstab kann sie nicht messen.
+:::
+
+:::: details Die Formel hinter der Durchflusskalibrierung
+
+Der Heizstab wandelt eine bekannte Leistung in Wärme um, und diese Wärme geht vollständig in das Wasser, das am Heizstab vorbeiströmt. Je mehr Wasser pro Minute vorbeikommt, desto weniger erwärmt es sich. Daraus folgt der Durchfluss:
+
+```
+              P
+Q = ─────────────────────
+      ρ · c · ΔT / 60000
+```
+
+| Symbol | Bedeutung | Wert |
+| :-- | :-- | :-- |
+| **Q** | Durchfluss | in l/min |
+| **P** | Leistung des Heizstabs | 2600 W (fester Wert in der Firmware) |
+| **ρ** | Dichte von Wasser | 998 kg/m³ |
+| **c** | Spezifische Wärmekapazität von Wasser | 4190 J/(kg·K) |
+| **ΔT** | Temperaturanstieg durch den Heizstab | in K |
+| **60000** | Umrechnung von m³/s in l/min | |
+
+Zusammen ergeben `ρ · c / 60000` eine Konstante von etwa **69,7 W pro (l/min · K)**. Das ist dieselbe Konstante, die OpenAmber für die Wärmeleistung verwendet. Die Formel wird damit:
+
+```
+Q = 2600 / (69,7 · ΔT)
+```
+
+Der Temperaturanstieg ΔT ist die Differenz der beiden Messungen je Pumpenstufe. So fällt die Abweichung zwischen den Fühlern Tuo und Tui weg, zusammen mit der kleinen Wärmemenge, die das Wasser ohne Heizstab schon aufnimmt oder verliert:
+
+```
+ΔT = (Tuo − Tui mit Heizstab) − (Tuo − Tui nur mit Pumpe)
+```
+
+**Rechenbeispiel:** Mit Heizstab ist Tuo − Tui 3,9 K, nur mit Pumpe 0,1 K. Dann ist ΔT = 3,8 K und der Durchfluss Q = 2600 / (69,7 × 3,8) ≈ **9,8 l/min**.
+
+Ist ΔT kleiner als 0,3 K, ist der Durchfluss zu hoch für eine zuverlässige Messung, und OpenAmber überspringt diese Pumpenstufe. Deshalb erhält die Kalibrierung bei hoher Pumpenstufe manchmal keinen Wert.
+
+**Zwischen den Pumpenstufen:** Im Betrieb rechnet OpenAmber mit der aktuellen Pumpen-PWM. Zwischen zwei gemessenen Pumpenstufen wird linear interpoliert. Über der höchsten gemessenen Stufe gilt deren Durchfluss. Unter der niedrigsten gemessenen Stufe extrapoliert OpenAmber entlang der beiden niedrigsten Stufen.
+
+::: tip Genauigkeit
+Die Leistung des Heizstabs ist ein fester Wert von 2600 W. Die tatsächliche Leistung hängt von der Netzspannung ab: Bei niedrigerer Spannung liefert der Heizstab weniger, und die Kalibrierung schätzt den Durchfluss dann etwas zu hoch. Bei 220 V statt 230 V sind das etwa 9 %.
+:::
+
+::::
