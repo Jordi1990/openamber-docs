@@ -1,0 +1,14 @@
+---
+title: Cooling
+---
+
+# Cooling (optional)
+
+Open [Settings - Cooling](../configuratie-koelen.html).
+
+1. Choose the **Cooling mode**.
+2. Use **Setpoint** with an internal setpoint.
+3. Use **External setpoint** with an external setpoint.
+4. Use dew point protection in Home Assistant for safe control.
+
+Next step: [Energy management (optional)](./smartgrid.html).

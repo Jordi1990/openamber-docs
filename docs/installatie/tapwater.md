@@ -19,7 +19,7 @@ Open [Instellingen - Tapwater](../configuratie-tapwater.html).
 ## Schema instellen
 
 1. *Tapwater schema actief* aan of uit.
-2. Dagen selecteren (`switch.dhw_schedule_*_enabled_switch`).
+2. De dagen aanzetten waarop het schema geldt (*Tapwater schema Maandag* t/m *Tapwater schema Zondag*). Alle dagen staan standaard uit.
 3. Venster kiezen met *Tapwater starttijd* en *Tapwater eindtijd*.
 
 ## Legionella
