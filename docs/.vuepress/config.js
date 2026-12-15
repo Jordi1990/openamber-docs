@@ -55,6 +55,7 @@ export default defineUserConfig({
             '/installatie/koelen.html',
             '/installatie/smartgrid.html',
             '/installatie/controle-na-eerste-week.html',
+            '/vermogen-en-rendement.html',
           ],
         },
         {

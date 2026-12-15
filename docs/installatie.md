@@ -18,3 +18,7 @@ De benodigdheden vind je op [Aan de slag - Benodigdheden](./benodigdheden.html).
 7. [Koelen (optioneel)](./installatie/koelen.html)
 8. [SmartGrid (optioneel)](./installatie/smartgrid.html)
 9. [Controle na de eerste week](./installatie/controle-na-eerste-week.html)
+
+## Achtergrond
+
+- [Vermogen en rendement](./vermogen-en-rendement.html): minimaal en maximaal vermogen, COP en EER per model, en het lagere minimumvermogen met OpenAmber.
