@@ -25,7 +25,7 @@ Gebruik deze checklist na het flashen en aansluiten van je controller.
 Controleer op [Instellingen - Algemeen](./configuratie-algemeen.html):
 
 1. `switch.dhw_enabled_switch` staat goed voor jouw installatie.
-2. Sensor offsets zijn alleen aangepast als daar een duidelijke reden voor is.
+2. Sensoroffsets zijn alleen aangepast als daar een duidelijke reden voor is.
 3. `switch.emergency_mode_enabled` staat uit.
 
 ## Vervolg

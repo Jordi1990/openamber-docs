@@ -16,9 +16,9 @@ Ga naar [Instellingen - Thermostaat](./configuratie-thermostaat.html) en kies:
 ## Verwarmingsmodus kiezen
 
 1. `select.heat_mode_select` = `Stooklijn` voor klassieke weersafhankelijke regeling.
-2. `select.heat_mode_select` = `Extern setpoint` voor Home Assistant gestuurde regeling.
+2. `select.heat_mode_select` = `Extern setpoint` voor een door Home Assistant gestuurde regeling.
 
-## Start en stop delta
+## Start- en stopdelta
 
 Stel in op [Instellingen - Verwarmen](./configuratie-verwarmen.html):
 
@@ -27,9 +27,9 @@ Stel in op [Instellingen - Verwarmen](./configuratie-verwarmen.html):
 
 Richtlijn:
 
-1. Te veel starts: start delta iets verhogen.
-2. Te trage reactie: start delta iets verlagen.
-3. Te veel doorschieten: stop delta iets verlagen.
+1. Te veel starts: startdelta iets verhogen.
+2. Te trage reactie: startdelta iets verlagen.
+3. Te veel doorschieten: stopdelta iets verlagen.
 
 ## Stooklijn of extern setpoint
 

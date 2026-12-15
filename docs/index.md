@@ -17,19 +17,19 @@ actions:
 
 features:
   - title: ⚙️ Moderne controller
-    details: OpenAmber vervangt de verouderde WinCE controller met een moderne ESP32, gebaseerd op ESPHome.
+    details: OpenAmber vervangt de verouderde WinCE-controller met een moderne ESP32, gebaseerd op ESPHome.
   - title: 🏠 Integratie
     details: Directe integratie met Home Assistant.
   - title: 🔓 Open Source
-    details: OpenAmber is open source met GNU v3 licentie
+    details: OpenAmber is open source met een GNU v3-licentie
   - title: 📈 Vergroot Modulatiebereik
-    details: Breder compressor frequentiebereik voor stabieler moduleren, meer comfort en betere efficiëntie in deellast
-  - title: 📊 PID Compressor Modulatie
-    details: Geavanceerde compressor modulatie op basis van PID controller voor optimaal rendement
-  - title: ❄️ Intelligente defrost herstel
-    details: Verbeterde logica voor temperatuurherstel na ontdooien, met optionele boost functie voor sneller comfort
+    details: Breder compressorfrequentiebereik voor stabieler moduleren, meer comfort en betere efficiëntie in deellast
+  - title: 📊 PID-compressormodulatie
+    details: Geavanceerde compressormodulatie op basis van een PID-regelaar voor optimaal rendement
+  - title: ❄️ Intelligent defrostherstel
+    details: Verbeterde logica voor temperatuurherstel na ontdooien, met optionele boostfunctie voor sneller comfort
 
 ---
 
-![OpenAmber home scherm](/images/home.jpg)
+![OpenAmber-homescherm](/images/home.jpg)
 

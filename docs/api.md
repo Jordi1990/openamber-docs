@@ -1,8 +1,8 @@
 ---
-title: API Referentie (Modbus)
+title: API-referentie (Modbus)
 ---
 
-# API Referentie (Modbus)
+# API-referentie (Modbus)
 
 Documentatie van beschikbare registers, bitmasken en voorbeelden voor lezen/schrijven.
 

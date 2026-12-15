@@ -55,6 +55,7 @@ export default defineUserConfig({
             '/installatie/koelen.html',
             '/installatie/smartgrid.html',
             '/installatie/controle-na-eerste-week.html',
+            '/vermogen-en-rendement.html',
           ],
         },
         {
@@ -70,6 +71,7 @@ export default defineUserConfig({
             '/configuratie-geavanceerd.html',
             '/configuratie-smartgrid.html',
             '/configuratie-thermostaat.html',
+            '/onderhoud.html',
           ],
         },
         {
@@ -78,7 +80,7 @@ export default defineUserConfig({
           children: ['/waveshare-5-inch.html', '/leejoow.html'],
         },
         { text: 'Integratie met Home Assistant', link: '/home-assistant.html' },
-        { text: 'API Referentie (Modbus)', link: '/api.html' },
+        { text: 'API-referentie (Modbus)', link: '/api.html' },
         { text: 'Problemen & FAQ', link: '/troubleshooting.html' },
         { text: 'Geavanceerd / Tuning', link: '/advanced.md' },
         { text: 'Bijdragen & Support', link: '/contributing.html' },
