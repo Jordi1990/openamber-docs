@@ -4,7 +4,7 @@ title: Geavanceerd
 
 # Geavanceerd
 
-De geavanceerde instellingenpagina bevat parameters voor het fijnslijpen van de PID-modulatielussen, de bodemplaatverwarming van de buitenunit en de ontdooicyclus (defrost).
+De geavanceerde instellingenpagina bevat parameters voor het fijnslijpen van de PID-regelaars (compressor, pomp en mengventielen), de bodemplaatverwarming, de ontdooicyclus (defrost), de compressor, de ventilator van de buitenunit en de flowbewaking.
 
 ::: tip Zichtbaarheid
 Deze pagina en bijbehorende tabbladen worden zichtbaar zodra **Geavanceerde instellingen** is ingeschakeld op de [pagina Algemeen](./configuratie-algemeen.html).
@@ -71,6 +71,21 @@ Regelt de automatische toerentalmodulatie van de primaire circulatiepomp (P0) op
 
 ---
 
+## Categorie: PID mengventielen
+
+Regelt de PID-regelaars van de mengventielen van zone 1 en zone 2 (alleen zichtbaar als het [mengventiel aanwezig](./configuratie-algemeen.html#categorie-mengventielen) is). De regelaar stuurt het ventiel naar de stooklijn van die zone.
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **Mengventiel zone 1 PID Kp** | 0.00 t/m 5.00 (stap 0.01) | 1.00 | `number.pid_mixing_valve_zone1_kp` | Proportionele versterking: hoe sterk het ventiel reageert op een afwijking van de zone-aanvoertemperatuur. |
+| **Mengventiel zone 1 PID Ki** | 0.0000 t/m 0.0500 (stap 0.0001) | 0.0050 | `number.pid_mixing_valve_zone1_ki` | Integrale term: haalt een blijvende kleine afwijking weg. |
+| **Mengventiel zone 1 PID Kd** | 0.00 t/m 25.00 (stap 0.01) | 0.00 | `number.pid_mixing_valve_zone1_kd` | Derivatieve term: dempt snelle veranderingen. |
+| **Mengventiel zone 1 PID deadband** | 0.0 t/m 5.0 °C (stap 0.1) | 1.0 °C | `number.pid_mixing_valve_zone1_deadband` | Binnen deze afstand van het setpoint blijft het ventiel staan. |
+
+Voor zone 2 zijn er dezelfde vier instellingen, met `zone2` in de naam (`number.pid_mixing_valve_zone2_kp` enzovoort).
+
+---
+
 ## Categorie: Bodemplaat
 
 Deze instellingen sturen het elektrische verwarmingselement in de lekbak van de buitenunit aan om ijsafzetting bij vrieskou en condensafvoer te voorkomen.
@@ -91,27 +106,41 @@ Deze instellingen worden direct gecommuniceerd met de EEPROM-holdingregisters va
 
 ## Categorie: Defrost
 
-De ontdooiparameters regelen het gedrag van de buitenunit bij rijpvorming op de verdamper. In de app is dit onderverdeeld in de subtabbladen **Algemeen**, **Temperaturen**, **Luchtvochtigheid** en **Status**. De temperatuurwaarden corresponderen direct met de holdingregisters van de buitenunit.
+De ontdooiinstellingen staan op het display onder **Geavanceerd > Defrost**, verdeeld over vijf subtabbladen. Welke je ziet, hangt af van de **Defrost controle**:
 
-### Defrostregie (subtab Algemeen)
+| Subtabblad | Inhoud | Zichtbaar |
+| :-- | :-- | :-- |
+| **Algemeen** | Defrost controle; bij OpenAmber ook het minimale interval en de bron van de buitenluchtvochtigheid | altijd |
+| **Luchtvochtigheid** | Drempel en grens Tp van de ijsteller, actuele vochtigheid en ijsteller | bij OpenAmber |
+| **Starttemperaturen unit** | De starttemperaturen van de buitenunit zelf | bij Buitenunit |
+| **Einde defrost** | Stoptemperatuur en maximale ontdooitijd van de buitenunit | bij Buitenunit |
+| **Status** | Draaitijd en interval sinds de laatste defrost, ijsteller, laatste trigger en defrostduur, plus een knop om een ontdooicyclus te forceren | bij OpenAmber |
+
+Hoe de OpenAmber-defrost werkt en wanneer een vochtigheidssensor helpt, staat op [Ontdooien (defrost)](./defrost.html).
+
+### OpenAmber-defrost (subtabbladen Algemeen en Luchtvochtigheid)
 
 ::: tip Beschikbaarheid
-De OpenAmber-defrostregie en de status-/vochtigheidssubtabbladen zitten in de **bètaversie** van de firmware, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten deze functies nog niet.
+De OpenAmber-defrost en de subtabbladen Luchtvochtigheid en Status zitten in de **bètaversie** van de firmware, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten ze nog niet.
 :::
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Defrost controle** | Buitenunit / OpenAmber | Buitenunit | `select.defrost_control_select` | Bepaalt wie het moment van ontdooien bepaalt. Bij `Buitenunit` (fabrieksstandaard) doet de buitenunit dit met haar eigen logica, zoals voorheen. Bij `OpenAmber` beslist OpenAmber zelf, op basis van de compressordraaitijd, de verdamper-/watersensorwaarden en optioneel de buitenluchtvochtigheid van een gekoppelde BLE-sensor, en verzoekt het de buitenunit te ontdooien. Wijzigen vereist bevestiging in een pop-up; register 3274 (indeling intern: `Buitenunit`=1, `Master/OpenAmber`=0) wordt na een herstart opnieuw weggeschreven. |
-| **Defrost minimaal interval** | 30 t/m 120 min (stap 5) | 35 min | `number.custom_defrost_min_runtime` | Alleen in OpenAmber-regie: minimale compressordraaitijd tussen twee ontdooicycli in. |
-| **Defrost drempel ijsteller** | 0 t/m 300 Pa·h (stap 5) | 90 Pa·h | `number.custom_defrost_ice_threshold` | Alleen in OpenAmber-regie: bij deze opgehoopte ijsaangroei wordt een ontdooicyclus gestart; 0 schakelt deze trigger uit. De ijsteller loopt op tijdens ijsgroei en wordt teruggezet naar 0 zodra de rijp smelt (platenwarmtewisselaar boven +1 °C buiten een ontdooicyclus). |
-| **Defrost ijsteller grens Tp** | -3.0 t/m 0.0 °C (stap 0.5) | -1.0 °C | `number.custom_defrost_ice_max_tp` | Alleen in OpenAmber-regie: de ijsteller telt alleen zolang de verdampertemperatuur Tp onder deze grens ligt. Tp wordt op het koudste punt van de verdamper gemeten; net onder 0 °C is een groot deel van de lamellen nog boven het vriespunt en loopt condens als water weg. Zonder deze grens zou een verzadigde vochtsensor ijs tellen dat niet ontstaat. Lager = alleen koudere verdampers tellen mee. Staat op het subtablad **Luchtvochtigheid**. |
-| **Luchtvochtigheid buiten bron** | Geen / BLE 1 / BLE 2 / BLE 3 / Extern | Geen | `select.outdoor_humidity_source_select` | Bron van de buitenluchtvochtigheid voor de OpenAmber-defrostlogica: een gekoppelde BLE-sensor, of `Extern` voor een waarde uit Home Assistant. Staat op het subtablad **Luchtvochtigheid**. |
-| **Luchtvochtigheid buiten extern** | 0 t/m 100 % (stap 1) | leeg | `number.external_outdoor_humidity` | De waarde voor de bron `Extern`. Vul deze vanuit Home Assistant met een automatisering, op dezelfde manier als [Ruimtetemperatuur extern](./configuratie-thermostaat.html#ruimtetemperatuur-uit-home-assistant). Wordt niet opgeslagen: na een herstart leeg tot Home Assistant een nieuwe waarde stuurt. |
+| **Defrost controle** | Buitenunit / OpenAmber | Buitenunit | `select.defrost_control_select` | Wie het moment van ontdooien bepaalt. Bij `Buitenunit` (fabrieksstandaard) doet de buitenunit dit met haar eigen logica, zoals voorheen. Bij `OpenAmber` beslist OpenAmber zelf en vraagt het de buitenunit te ontdooien. Wijzigen vraagt op het display om bevestiging. OpenAmber zet register 3274 bij elke wijziging en na elke herstart opnieuw. |
+| **Minimaal interval** | 30 t/m 120 min (stap 5) | 35 min | `number.custom_defrost_min_runtime` | Alleen bij OpenAmber: compressordraaitijd waarmee het adaptieve interval begint, en de minimale draaitijd tussen twee ontdooicycli. |
+| **Bron buitenvochtigheid** | Geen / BLE 1 / BLE 2 / BLE 3 / Extern | Geen | `select.outdoor_humidity_source_select` | Alleen bij OpenAmber: bron van de buitenluchtvochtigheid voor de ijsteller. Een gekoppelde Bluetooth-sensor, of `Extern` voor een waarde uit Home Assistant. Staat op het subtabblad **Algemeen**. Alleen op de schermboards. |
+| **Luchtvochtigheid buiten extern** | 0 t/m 100 % (stap 1) | leeg | `number.external_outdoor_humidity` | De waarde voor de bron `Extern`. Vul deze vanuit Home Assistant met een automatisering, zie [Sensor uit Home Assistant](./defrost.html#sensor-uit-home-assistant). Wordt niet opgeslagen: na een herstart leeg tot Home Assistant een nieuwe waarde stuurt. |
+| **Drempel ijsteller** | 0 t/m 300 Pa·h (stap 5) | 90 Pa·h | `number.custom_defrost_ice_threshold` | Alleen met een geldige vochtigheid: bij deze opgetelde ijsgroei start een ontdooicyclus; 0 schakelt de ijsteller uit. OpenAmber past de drempel zelf aan na korte of lange ontdooicycli (tussen −30 en +60 Pa·h rond deze waarde); de sensor *Defrost drempel ijsteller actueel* toont de drempel die nu geldt. |
+| **Grens Tp ijsteller** | -3.0 t/m 0.0 °C (stap 0.5) | -1.0 °C | `number.custom_defrost_ice_max_tp` | De ijsteller telt alleen zolang de verdampertemperatuur Tp onder deze grens ligt. Tp wordt op het koudste punt van de verdamper gemeten; net onder 0 °C is een groot deel van de lamellen nog boven het vriespunt en loopt condens als water weg. Lager = alleen koudere verdampers tellen mee. |
 
-Op het subtablad **Luchtvochtigheid** kies je de vochtigheidsbron (een gekoppelde BLE-buitensensor of `Extern` uit Home Assistant); de actuele buitenluchtvochtigheid wordt daar getoond en naar de OpenAmber-defrostlogica doorgegeven. Op het subtablad **Status** zijn draaitijd/interval sinds de laatste defrost, ijsteller, ijsgroei, laatste trigger en defrostduur te zien en kan een ontdooicyclus worden geforceerd (alleen tijdens verwarmen met draaiende compressor). Reageert de buitenunit niet op een verzochte defrost, dan verschijnt de foutmelding "Defrost start timeout"; deze blijft staan totdat de fout wordt gereset.
+Op het subtabblad **Status** kun je een ontdooicyclus forceren. Dat werkt alleen tijdens verwarmen met draaiende compressor en niet binnen 30 minuten draaitijd na de vorige ontdooicyclus. Reageert de buitenunit niet op een verzochte defrost, dan stopt de regeling met de fout **TO10 - Defrost start timeout**; die blijft staan totdat je de fout reset.
 
-::: warning Standaard gedeactiveerd in Home Assistant
-De entiteiten in de onderstaande temperatuurtabel zijn standaard gedeactiveerd in Home Assistant (`disabled_by_default`). Zet ze aan via **Instellingen → Entiteiten** (toon uitgeschakelde entiteiten) om ze te gebruiken.
+### Defrost van de buitenunit (subtabbladen Starttemperaturen unit en Einde defrost)
+
+Deze waarden gebruikt de buitenunit als die zelf het moment van ontdooien bepaalt (Defrost controle = `Buitenunit`). Ze worden direct naar de holdingregisters van de buitenunit geschreven.
+
+::: warning Experimenteel en niet blijvend
+Wijzigingen worden niet in de buitenunit opgeslagen: na een stroomonderbreking van de buitenunit staan ze weer op de standaardwaarde. De entiteiten zijn standaard gedeactiveerd in Home Assistant (`disabled_by_default`). Zet ze aan via **Instellingen → Entiteiten** (toon uitgeschakelde entiteiten) om ze te gebruiken.
 :::
 
 ![Defrost](/images/instellingen-geavanceerd-defrost-1.jpg)
@@ -119,12 +148,12 @@ De entiteiten in de onderstaande temperatuurtabel zijn standaard gedeactiveerd i
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
+| **Defrost starttemperatuur 1** | -15 t/m 5 °C (stap 1) | -3 °C *(27 raw)* | `number.enter_defrost_temperature` | Verdampertemperatuur waaronder de buitenunit gaat ontdooien bij een buitentemperatuur vanaf 3 °C (register 3276, ruwe waarde = T + 30). |
+| **Defrost starttemperatuur 2** | -15 t/m 0 °C (stap 1) | -3 °C *(27 raw)* | `number.enter_defrost_temperature_2` | Idem bij een buitentemperatuur van -3 tot 3 °C (register 3336). |
+| **Defrost starttemperatuur 3** | -15 t/m 0 °C (stap 1) | -5 °C *(25 raw)* | `number.enter_defrost_temperature_3` | Idem bij een buitentemperatuur van -10 tot -3 °C (register 3337). |
+| **Defrost starttemperatuur 4** | -15 t/m 0 °C (stap 1) | -12 °C *(18 raw)* | `number.enter_defrost_temperature_4` | Idem bij een buitentemperatuur onder -10 °C (register 3338). |
 | **Exit defrost temperatuur** | 0 t/m 25 °C (stap 1) | 17 °C *(47 raw)* | `number.exit_defrost_temperature` | Temperatuur van de buitenwarmtewisselaar waarop de ontdooicyclus als voltooid wordt beschouwd en de vierwegklep terugschakelt naar verwarmen (register 3277, ruwe waarde = T + 30). |
-| **Maximale ontdooitijd** | 1 t/m 30 min (stap 1) | 8 min | `number.max_defrost_time` | Maximale tijdsduur van een ontdooicyclus ter beveiliging tegen vastlopende defrostcycli (register 3278). |
-| **Defrost starttemperatuur 1** | -15 t/m 5 °C (stap 1) | -3 °C *(27 raw)* | `number.enter_defrost_temperature` | Primaire temperatuurdrempel van de verdamper om de automatische ontdooiprocedure te starten (register 3276, ruwe waarde = T + 30). |
-| **Defrost starttemperatuur 2** | -15 t/m 0 °C (stap 1) | -3 °C *(27 raw)* | `number.enter_defrost_temperature_2` | Secundaire ontdooitemperatuurdrempel van de verdamper, geldend bij buitentemperaturen tussen -3 en 3 °C (register 3336, ruwe waarde = T + 30). |
-| **Defrost starttemperatuur 3** | -15 t/m 0 °C (stap 1) | -5 °C *(25 raw)* | `number.enter_defrost_temperature_3` | Derde ontdooitemperatuurdrempel, geldend bij buitentemperaturen tussen -10 en -3 °C (register 3337, ruwe waarde = T + 30). |
-| **Defrost starttemperatuur 4** | -15 t/m 0 °C (stap 1) | -12 °C *(18 raw)* | `number.enter_defrost_temperature_4` | Vierde ontdooitemperatuurdrempel voor strenge vorst (Ta < -10 °C) (register 3338, ruwe waarde = T + 30). |
+| **Maximale ontdooitijd** | 1 t/m 30 min (stap 1) | 8 min | `number.max_defrost_time` | Maximale duur van een ontdooicyclus (register 3278). |
 
 ---
 
@@ -133,8 +162,39 @@ De entiteiten in de onderstaande temperatuurtabel zijn standaard gedeactiveerd i
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Compressor hysterese** | 0.1 t/m 2.0 °C (stap 0.1) | 1.0 °C | `number.compressor_hysteresis` | Zolang de regeltemperatuur binnen deze afstand van het setpoint blijft, wordt de huidige compressorstand vastgehouden. Voorkomt dat de PID-uitgang binnen de deadband de compressor tussen twee aangrenzende vermogensstanden laat schakelen. |
-| **Buitenunit optimalisaties** | Aan / Uit | Uit | `switch.outdoor_unit_optimizations_enabled` | Schrijft bij het starten de OpenAmber-frequentietabel naar het RAM van de buitenunit (stand 1 t/m 10: verwarmen 20/28/36/43/55/63/72/79/85/90 Hz, koelen 20/26/30/36/43/48/55/69/74/82 Hz) en schakelt de eigen begrenzing van de unit per buitentemperatuur uit; OpenAmber past die begrenzing dan zelf toe. De lagere frequenties in de lage standen geven meer regelruimte bij licht belaste systemen. Wat dat betekent voor het minimumvermogen per model staat bij [Vermogen en rendement](./vermogen-en-rendement.html). Wordt overgeslagen bij HPS-buitenunits. |
+| **Buitenunit optimalisaties** | Aan / Uit | Aan | `switch.outdoor_unit_optimizations_enabled` | Schrijft bij het starten de OpenAmber-frequentietabel naar het RAM van de buitenunit (stand 1 t/m 10: verwarmen 20/28/36/43/55/63/72/79/85/90 Hz, koelen 20/26/30/36/43/48/55/69/74/82 Hz) en schakelt de eigen begrenzing van de unit per buitentemperatuur uit; OpenAmber past die begrenzing dan zelf toe. De lagere frequenties in de lage standen geven meer regelruimte bij licht belaste systemen. Wat dat betekent voor het minimumvermogen per model staat bij [Vermogen en rendement](./vermogen-en-rendement.html). Wordt overgeslagen bij HPS-buitenunits. |
 
 ::: tip Standaard frequentietabel
-Staat **Buitenunit optimalisaties** uit (fabrieksstandaard), dan blijft de standaard frequentietabel van de buitenunit actief; de Hz-waarden per vermogensstand hangen dan af van de firmware van de buitenunit. De vermogensstanden begrenzen altijd alleen het maximum; de PID regelt daarbinnen.
+Staat **Buitenunit optimalisaties** uit, dan blijft de standaard frequentietabel van de buitenunit actief; de Hz-waarden per vermogensstand hangen dan af van de firmware van de buitenunit. De vermogensstanden begrenzen altijd alleen het maximum; de PID regelt daarbinnen.
 :::
+
+---
+
+## Categorie: Ventilator
+
+Met deze instellingen pas je het toerental van de ventilator van de buitenunit aan. De buitenunit kiest het laagste van twee plafonds: een plafond op basis van de buitentemperatuur en een op basis van de compressorstand (F1 t/m F10). Op het display staan ze onder **Geavanceerd > Ventilator**, verdeeld over vier subtabbladen (verwarmen en koelen, elk op buitentemperatuur en op compressorstand).
+
+::: warning Experimenteel en niet blijvend
+De waarden worden direct naar de buitenunit geschreven (registers 3301 t/m 3328), maar niet opgeslagen: na een stroomonderbreking van de buitenunit staan ze weer op de standaardwaarde. In Home Assistant zijn deze entiteiten standaard gedeactiveerd.
+:::
+
+| Instelling | Bereik | Register | Home Assistant-entiteit |
+| :-- | :-- | :-- | :-- |
+| **Verwarmen: Ta vanaf 17 °C** | 300 t/m 900 rpm (stap 10) | 3301 | `number.outdoor_unit_fan_param_3301` |
+| **Verwarmen: Ta 11-17 °C** | 300 t/m 900 rpm (stap 10) | 3304 | `number.outdoor_unit_fan_param_3304` |
+| **Verwarmen: Ta onder 11 °C, of compressor vanaf F7** | 300 t/m 900 rpm (stap 10) | 3306 | `number.outdoor_unit_fan_param_3306` |
+| **Verwarmen: compressor onder F4** | 300 t/m 900 rpm (stap 10) | 3303 | `number.outdoor_unit_fan_param_3303` |
+| **Verwarmen: compressor F4 tot F7** | 300 t/m 900 rpm (stap 10) | 3305 | `number.outdoor_unit_fan_param_3305` |
+| **Koelen: Ta onder 14 °C** | 300 t/m 900 rpm (stap 10) | 3323 | `number.outdoor_unit_fan_param_3323` |
+| **Koelen: Ta 14-25 °C** | 300 t/m 900 rpm (stap 10) | 3326 | `number.outdoor_unit_fan_param_3326` |
+| **Koelen: Ta vanaf 25 °C, of compressor vanaf F7** | 300 t/m 900 rpm (stap 10) | 3328 | `number.outdoor_unit_fan_param_3328` |
+| **Koelen: compressor onder F4** | 300 t/m 900 rpm (stap 10) | 3325 | `number.outdoor_unit_fan_param_3325` |
+| **Koelen: compressor F4 tot F7** | 300 t/m 900 rpm (stap 10) | 3327 | `number.outdoor_unit_fan_param_3327` |
+
+---
+
+## Categorie: Pomp
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **Flow switch uitvalvertraging (min)** | 0 t/m 10 min (stap 1) | 0 min | `number.flow_switch_safety_delay_minutes` | Hoe lang de flowschakelaar geen doorstroming mag melden terwijl de compressor draait, voordat de regeling stopt met fout **TO09 - Geen flow bij draaiende compressor**. |

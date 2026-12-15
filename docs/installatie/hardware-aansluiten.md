@@ -10,9 +10,9 @@ Volg de aansluitinstructies van het board dat je gekozen hebt:
    - [Aansluiten (RS485 en voeding)](../waveshare-5-inch.html#waveshare-aansluiten-rs485-en-voeding), met bedradingstekening en pinbezetting van de schroefklem
    - [Flowsensor aansluiten (optioneel)](../waveshare-5-inch.html#flowsensor-aansluiten-optioneel)
    - [Scherm- en bracketmontage](../waveshare-5-inch.html#scherm-installeren)
-   - [Optionele mods](./waveshare-5-inch.html#mods)
+   - [Optionele mods](../waveshare-5-inch.html#mods)
 2. Amber Control Module:
-   - [Aansluiten (RS485 en voeding)](./leejoow.html#amber-control-module-aansluiten-rs485-en-voeding)
+   - [Aansluiten (RS485 en voeding)](../leejoow.html#amber-control-module-aansluiten-rs485-en-voeding)
    - [Installatiestappen](../leejoow.html#installatiestappen)
 
 Algemene aandachtspunten bij aansluiten:

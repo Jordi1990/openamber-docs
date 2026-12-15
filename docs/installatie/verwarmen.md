@@ -4,11 +4,11 @@ title: Verwarmen instellen
 
 # Verwarmen instellen
 
-Open [Instellingen - Verwarmen](./configuratie-verwarmen.html).
+Open [Instellingen - Verwarmen](../configuratie-verwarmen.html).
 
 ## Thermostaatstrategie kiezen
 
-Ga naar [Instellingen - Thermostaat](./configuratie-thermostaat.html) en kies:
+Ga naar [Instellingen - Thermostaat](../configuratie-thermostaat.html) en kies:
 
 1. `select.thermostat_mode_select` = `Intern` als OpenAmber de vraag bepaalt.
 2. `select.thermostat_mode_select` = `Extern` als externe vraag leidend moet zijn.
@@ -20,7 +20,7 @@ Ga naar [Instellingen - Thermostaat](./configuratie-thermostaat.html) en kies:
 
 ## Start- en stopdelta
 
-Stel in op [Instellingen - Verwarmen](./configuratie-verwarmen.html):
+Stel in op [Instellingen - Verwarmen](../configuratie-verwarmen.html):
 
 1. `number.compressor_start_delta_heating`.
 2. `number.compressor_stop_delta_heating`.

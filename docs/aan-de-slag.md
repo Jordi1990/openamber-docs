@@ -1,32 +1,41 @@
 ---
 title: Aan de slag
+next: /benodigdheden.md
 ---
 
 # Aan de slag met OpenAmber
 
-Deze pagina helpt je snel naar de juiste handleiding, van voorbereiding tot werkende basisconfiguratie.
+Deze pagina is het stappenplan van nul tot een werkende warmtepomp met OpenAmber. Volg de stappen in deze volgorde. Weet je nog niet precies wat OpenAmber is, lees dan eerst [Wat is OpenAmber?](./wat-is-openamber.html).
 
-Gebruik onderstaande volgorde:
+## Stap 1: Aanschaffen
 
-1. Start met [Benodigdheden](./benodigdheden.html).
-2. Volg daarna [Installatie](./installatie.html).
-3. Rond af met [Eerste configuratie](./eerste-configuratie.html).
-4. Verdiep je daarna per onderwerp via [Configuratie](./configuratie.html) en [Integratie met Home Assistant](./home-assistant.html).
+Kies je board en verzamel de onderdelen. Voor de meeste mensen is dat de **Waveshare ESP32-S3 Touch LCD 5 inch (1024x600)** met een 3D-geprinte beugel, zodat het scherm op de plek van het originele scherm komt.
 
-## Snelle links
+Zie [Benodigdheden](./benodigdheden.html) voor de boodschappenlijst, de keuze tussen de boards en de optionele sensoren.
 
-1. [Benodigdheden](./benodigdheden.html)
-2. [Installatie](./installatie.html)
-3. [Eerste configuratie](./eerste-configuratie.html)
-4. [Hardware-overzicht](./hardware.html)
-5. [Configuratie-overzicht](./configuratie.html)
-6. [Integratie met Home Assistant](./home-assistant.html)
+## Stap 2: Installeren
 
-## Welke pagina waarvoor?
+1. [Firmware flashen](./installatie/firmware-flashen.html): zet de OpenAmber-firmware op het board, het liefst voordat je het inbouwt.
+2. [Hardware aansluiten](./installatie/hardware-aansluiten.html): verplaats de 24 V-voeding en de Modbus-draden van de originele controller naar het nieuwe board.
+3. [Eerste opstart en netwerk](./installatie/eerste-opstart.html): verbind met WiFi en koppel eventueel Home Assistant.
+4. [Basiscontrole](./installatie/basiscontrole.html): controleer dat de communicatie met de warmtepomp werkt en de sensoren kloppen.
 
-1. [Benodigdheden](./benodigdheden.html): wat je vooraf nodig hebt qua hardware, software en netwerk.
-2. [Installatie](./installatie.html): complete procedure van flashen en aansluiten tot eerste afstelling.
-3. [Eerste configuratie](./eerste-configuratie.html): korte checklist voor de eerste werkende basis.
-4. [Hardware](./hardware.html): overzicht met board-specifieke pagina's.
-5. [Configuratie](./configuratie.html): alle instellingen per tabblad.
-6. [Integratie met Home Assistant](./home-assistant.html): automatiseringen en externe aansturing.
+## Stap 3: Basisinstellingen
+
+Stel daarna in wat elke installatie nodig heeft:
+
+1. [Verwarmen](./installatie/verwarmen.html): thermostaat, stooklijn en start-/stopdelta.
+2. [Tapwater](./installatie/tapwater.html): alleen als je een boilervat hebt.
+3. [Koelen](./installatie/koelen.html): optioneel.
+4. [Energiebeheer](./installatie/smartgrid.html): optioneel, voor SG Ready, EEBUS of dynamische tarieven.
+
+## Stap 4: Na een week
+
+Kijk na ongeveer een week met de [controlelijst na de eerste week](./installatie/controle-na-eerste-week.html) of comfort, aantal starts en tapwater kloppen, en stel bij waar nodig.
+
+## Verder verdiepen
+
+- [Configuratie](./configuratie.html): alle instellingen per tabblad op het display, met standaardwaarden en advies.
+- [Ontdooien (defrost)](./defrost.html): hoe de OpenAmber-defrost werkt en wanneer een vochtigheidssensor helpt.
+- [Integratie met Home Assistant](./home-assistant.html): voorbeelden voor een dynamische stooklijn, koelen op dauwpunt en dynamische tarieven.
+- [Problemen & FAQ](./troubleshooting.html): foutcodes en veelvoorkomende problemen.

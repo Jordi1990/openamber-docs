@@ -4,7 +4,7 @@ title: Tapwater instellen
 
 # Tapwater instellen
 
-Open [Instellingen - Tapwater](./configuratie-tapwater.html).
+Open [Instellingen - Tapwater](../configuratie-tapwater.html).
 
 ## Basiscomfort
 

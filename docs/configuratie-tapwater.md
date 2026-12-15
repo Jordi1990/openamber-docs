@@ -36,7 +36,7 @@ Met het weekschema kun je tapwaterverwarming beperken tot specifieke tijden en d
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Tapwater schema** | Aan / Uit | Uit | `switch.dhw_schedule_enabled_switch` | Schakelt de schemabewaking in. Indien uitgeschakeld mag de boiler op elk moment van de dag laden zodra de temperatuur onder `setpoint - herstart delta` daalt. |
-| **Ma t/m Zo** | Aan / Uit | Aan (per dag) | `switch.dhw_schedule_monday_enabled_switch` t/m `...sunday_enabled_switch` | Bepaalt per weekdag of het tijdschema actief is. Zet een dag uit om op die dag geen geplande tapwaterproductie toe te staan. |
+| **Ma t/m Zo** | Aan / Uit | Uit (per dag) | `switch.dhw_schedule_monday_enabled_switch` t/m `...sunday_enabled_switch` | Bepaalt op welke dagen de boiler binnen het tijdvenster mag laden. Op een dag die uit staat, laadt de boiler helemaal niet zolang het schema aan staat. **Let op:** alle dagen staan standaard uit. Zet dus eerst de dagen aan voordat je het schema inschakelt, anders wordt er geen tapwater meer gemaakt. |
 | **Starttijd** | 00:00 t/m 23:30 (stap 30 min) | 10:00 | `datetime.dhw_start_time` | Begintijd van het toegestane laadvenster (bijv. 10:00 uur wanneer zonnepanelen beginnen te leveren). |
 | **Eindtijd** | 00:00 t/m 23:30 (stap 30 min) | 17:00 | `datetime.dhw_end_time` | Eindtijd van het laadvenster. Ook vensters die over middernacht lopen worden volledig ondersteund (bijv. 22:00 tot 06:00). |
 
@@ -52,6 +52,12 @@ Bij lage buitentemperaturen duurt het opwarmen van tapwater langer. De wintermod
 | :-- | :-- | :-- | :-- | :-- |
 | **Wintervermogen** | Gemiddeld / Verhoogd / Hoog / Maximaal | Gemiddeld | `select.dhw_compressor_mode_max` | Verhoogde compressorvermogenslimiet tijdens de wintermodus om de opwarmtijd bij vriesweer binnen de perken te houden. |
 | **Wintertemperatuurdrempel** | -20 t/m 10 °C (stap 1) | 5 °C | `number.dhw_temperature_threshold_max_compressor_mode` | Buitentemperatuur waaronder de wintermodus voor tapwater actief wordt. Pas in kleine stappen aan en monitor de opwarmduur. |
+---
+
+## Categorie: Ontdooien
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
 | **Ontdooien via tapwatervat** | Aan / Uit | Uit | `switch.defrost_from_dhw_tank_switch` | Laat een ontdooicyclus tijdens verwarmen plaatsvinden op water uit het tapwatervat in plaats van op het cv-circuit, wanneer de cv-aanvoer te koud is om effectief te ontdooien (Tuo ≤ 22,5 °C) en het vat tussen 30 en 60 °C is. Het vat levert dan de warmte voor de ontdooiing en koelt daarvoor enigszins af; de 3-wegklep gaat daarvoor naar de tapwaterstand. Na 90 s controleert OpenAmber of het vat daadwerkelijk warmte levert (Tui boven de startwaarde); zo niet, dan gaat de defrost alsnog op het cv-circuit en wordt het vat pas weer gebruikt nadat een tapwatercyclus het heeft opgewarmd. Vereist ingeschakeld tapwater. Beschikbaar in de bètaversie ([bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal)). |
 
 ---

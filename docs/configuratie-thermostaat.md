@@ -19,7 +19,19 @@ Alle onderstaande instellingen zijn via het touchscreen en via Home Assistant aa
 | **Thermostaat bron** | Intern / Extern | Extern | `select.thermostat_mode_select` | Bepaalt welke thermostaat leidend is voor de warmte- en koelvraag. Kies `Intern` als het touchscreen van OpenAmber als kamerthermostaat in de woonkamer hangt. Kies `Extern` wanneer een bestaande kamerthermostaat (potentiaalvrij contact) of Home Assistant de warmtevraag stuurt. |
 | **Standaard setpoint verwarmen** | 10.0 t/m 30.0 °C (stap 0.1) | 20.5 °C | `number.thermostat_default_heat_setpoint` | Gewenste kamertemperatuur voor verwarmen na een herstart van het systeem of bij terugkeer naar de standaardinstellingen. |
 | **Standaard setpoint koelen** | 18.0 t/m 30.0 °C (stap 0.1) | 24.0 °C | `number.thermostat_default_cool_setpoint` | Gewenste kamertemperatuur voor koelen na een herstart van het systeem. |
-| **Uitschakelvertraging (extern signaal)** | 0 t/m 60 min (stap 5) | 0 min | `number.thermostat_off_delay` | Vertraging waarmee de warmte-/koelvraag van een extern thermostaatsignaal wordt gereset nadat het signaal wegvalt. Voorkomt schakelingen bij een thermostaat die het contact kort laat vallen. |
+
+---
+
+## Categorie: Externe thermostaat
+
+Staat **Thermostaat bron** op `Extern`, dan komt de warmte- of koelvraag van buiten OpenAmber: van een bedrade kamerthermostaat op de ingangen van de binnenunit, of van Home Assistant via de schakelaars hieronder. Een vraag van het contact óf van de schakelaar is genoeg.
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **Uitschakelvertraging (extern signaal)** | 0 t/m 60 min (stap 5) | 0 min | `number.thermostat_off_delay` | Vertraging waarmee de warmte-/koelvraag van een bedrade thermostaat wordt gereset nadat het signaal wegvalt. Voorkomt schakelingen bij een thermostaat die het contact kort laat vallen. Staat op het subtabblad **Externe thermostaat**. |
+| **Externe warmtevraag** | Aan / Uit | Uit | `switch.heat_demand_switch` | Warmtevraag vanuit Home Assistant of een andere externe regeling, voor zone 1. Alleen in Home Assistant, niet op het display. Blijft na een herstart in dezelfde stand staan. |
+| **Externe warmtevraag Zone 2** | Aan / Uit | Uit | `switch.heat_demand_zone_2_switch` | Hetzelfde voor zone 2. |
+| **Externe koudevraag** | Aan / Uit | Uit | `switch.cool_demand_switch` | Koelvraag vanuit Home Assistant. Koelen gebeurt alleen als [Koelen toegestaan](./configuratie-koelen.html#categorie-algemeen) aan staat. |
 
 ---
 
@@ -92,11 +104,11 @@ Vervang `sensor.woonkamer_temperatuur` door je eigen sensor. Na een herstart van
 Naast de bedrade aansluiting kan OpenAmber via ESP-NOW draadloos met een OpenAmber-thermostaat communiceren: temperaturen, setpoints en modus worden gedeeld en setpoint-/moduscommando's van de thermostaat worden uitgevoerd. Verkeer is versleuteld en voorzien van rollende codes tegen herhaling (replay).
 
 ::: warning Standaard gedeactiveerd in Home Assistant
-De onderstaande entiteiten zijn standaard gedeactiveerd in Home Assistant (`disabled_by_default`). Zet ze aan via **Instellingen → Entiteiten** (toon uitgeschakelde entiteiten), of gebruik de schakelaar op het display bij **Thermostaat > Algemeen** (pagina 2).
+De onderstaande entiteiten zijn standaard gedeactiveerd in Home Assistant (`disabled_by_default`). Zet ze aan via **Instellingen → Entiteiten** (toon uitgeschakelde entiteiten), of gebruik de schakelaar op het display bij **Thermostaat > Externe thermostaat**.
 :::
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Draadloze thermostaat** | Aan / Uit | Uit | `switch.thermostat_link_enabled` | Zet de ESP-NOW-thermostaatlink aan (Algemeen, pagina 2). Bij de eerste inschakeling genereert OpenAmber een 6-cijferige koppelcode die op de thermostaat moet worden ingevoerd. Werkt alleen wanneer **Thermostaat bron** op `Intern` staat. |
+| **Draadloze thermostaat** | Aan / Uit | Uit | `switch.thermostat_link_enabled` | Zet de ESP-NOW-thermostaatlink aan (subtabblad Externe thermostaat). Bij de eerste inschakeling genereert OpenAmber een 6-cijferige koppelcode die op de thermostaat moet worden ingevoerd. Werkt alleen wanneer **Thermostaat bron** op `Intern` staat. |
 | **Koppelcode** | - | - | `text_sensor.thermostat_link_code_text` | De gegenereerde koppelcode, zichtbaar onder de schakelaar op het display en als tekstsensor. |
 | **Nieuwe koppelcode** | Knop | - | `button.thermostat_link_new_code` | Genereert een nieuwe koppelcode; de thermostaat moet daarna opnieuw gekoppeld worden. |
