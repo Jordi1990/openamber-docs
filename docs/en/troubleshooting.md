@@ -95,7 +95,7 @@ Choose the network again on the display under **Settings > Connectivity > WiFi**
 
 ### TO05: no connection with the indoor or outdoor unit
 
-Check the Modbus wires: A to A and B to B, not swapped, and firmly in the terminal. On the Waveshare 5 inch the RS485 termination resistor (dip switch) must be on. See [Connect the hardware](./installatie/hardware-aansluiten.html).
+Check the Modbus wires: A to A and B to B, not swapped, and firmly in the terminal. On the Waveshare 5 inch the RS485 termination resistor (dip switch) must be on. See [Connect the hardware](./installation/connect-hardware.html).
 
 ### The compressor does not start and P07 is shown
 
@@ -103,7 +103,7 @@ That is not a fault: the outdoor unit preheats the compressor after a long stand
 
 ### I want to go back to the stable version
 
-Set the **Update channel** to `Stable`. The display then offers **Install stable**. See [Updating and update channel](./installatie/firmware-flashen.html#updating-and-update-channel).
+Set the **Update channel** to `Stable`. The display then offers **Install stable**. See [Updating and update channel](./installation/flash-firmware.html#updating-and-update-channel).
 
 ### My question is not listed
 

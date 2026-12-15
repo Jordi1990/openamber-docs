@@ -9,7 +9,7 @@ When heating below an outside temperature of about 7 °C, ice can grow on the ev
 OpenAmber has its own defrost algorithm for this. It decides itself when the outdoor unit defrosts, instead of the outdoor unit's fixed logic.
 
 ::: tip Availability
-OpenAmber defrost is in the **beta** firmware, via the [beta channel](./installatie/firmware-flashen.html#updating-and-update-channel). It is not yet in the stable release 0.9.3; there the outdoor unit always defrosts on its own.
+OpenAmber defrost is in the **beta** firmware, via the [beta channel](./installation/flash-firmware.html#updating-and-update-channel). It is not yet in the stable release 0.9.3; there the outdoor unit always defrosts on its own.
 :::
 
 ## Who decides: outdoor unit or OpenAmber
@@ -99,8 +99,8 @@ Replace `sensor.outdoor_humidity` with your own sensor, and check OpenAmber's en
 
 ## Settings
 
-All defrost settings are in the table under [Advanced > Defrost](./configuratie-geavanceerd.html#category-defrost). Only what decides the moment of defrosting can be set: defrost control, the minimum interval, the ice counter threshold and the Tp limit.
+All defrost settings are in the table under [Advanced > Defrost](./settings-advanced.html#category-defrost). Only what decides the moment of defrosting can be set: defrost control, the minimum interval, the ice counter threshold and the Tp limit.
 
 ## Defrosting from the hot water tank
 
-If the heating water is too cold to defrost well, OpenAmber can take the heat for the defrost from the hot water tank. That is separate from who picks the moment. See [Defrost from DHW tank](./configuratie-tapwater.html#category-defrosting).
+If the heating water is too cold to defrost well, OpenAmber can take the heat for the defrost from the hot water tank. That is separate from who picks the moment. See [Defrost from DHW tank](./settings-hot-water.html#category-defrosting).

@@ -5,11 +5,11 @@ heroImage: /images/logo-512x512.png
 tagline: Eine moderne, offene Steuerung für deine Itho Daalderop Amber-Wärmepumpe. OpenAmber ersetzt den WinCE-Controller durch einen ESP32 mit Touchscreen, Home-Assistant-Anbindung und intelligenter Energiesteuerung.
 actions:
   - text: Was ist OpenAmber?
-    link: /de/wat-is-openamber.html
+    link: /de/was-ist-openamber.html
     type: primary
 
   - text: Erste Schritte
-    link: /de/aan-de-slag.html
+    link: /de/erste-schritte.html
     type: primary
 
   - text: Dashboard
@@ -37,22 +37,22 @@ footerHtml: true
 ## So startest du mit OpenAmber
 
 <div class="start-steps">
-  <a class="start-step" href="./wat-is-openamber.html">
+  <a class="start-step" href="./was-ist-openamber.html">
     <span class="start-step-nr">1</span>
     <h3>Was ist das?</h3>
     <p>Was OpenAmber macht, für welche Wärmepumpen es gedacht ist und was es dir bringt.</p>
   </a>
-  <a class="start-step" href="./benodigdheden.html">
+  <a class="start-step" href="./was-du-brauchst.html">
     <span class="start-step-nr">2</span>
     <h3>Was brauche ich?</h3>
     <p>Wähle dein Board und sieh, welche Teile und optionalen Sensoren du brauchst.</p>
   </a>
-  <a class="start-step" href="./installatie.html">
+  <a class="start-step" href="./installation.html">
     <span class="start-step-nr">3</span>
     <h3>Installieren</h3>
     <p>Firmware flashen, das Board im Regelmodul anschließen und starten.</p>
   </a>
-  <a class="start-step" href="./configuratie.html">
+  <a class="start-step" href="./konfiguration.html">
     <span class="start-step-nr">4</span>
     <h3>Konfigurieren</h3>
     <p>Heizen, Warmwasser und die Optionen für deine Anlage einstellen.</p>

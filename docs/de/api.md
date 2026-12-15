@@ -16,11 +16,11 @@ OpenAmber spricht per Modbus RTU (RS485) mit der Inneneinheit (Adresse 11) und d
 
 | Register | Einheit | Bedeutung | Siehe |
 | :-- | :-- | :-- | :-- |
-| 1108, 1109, 1110 | Inneneinheit | Relais Speicherheizstab (nicht mehr genutzt), Heizstab und Heizsignal (Com/CV) | [Zusatzheizung](./configuratie-bijverwarmen.html) |
-| 1211, 1220 | Inneneinheit | SG-Ready-Kontakte A und B | [Energiemanagement](./configuratie-smartgrid.html) |
-| 3236–3238 | Außeneinheit | Bodenwannenheizung | [Erweitert > Bodenwanne](./configuratie-geavanceerd.html#kategorie-bodenwanne) |
-| 3274 | Außeneinheit | Wer das Abtauen bestimmt (Außeneinheit oder OpenAmber) | [Abtauen](./defrost.html) |
-| 3276–3278, 3336–3338 | Außeneinheit | Start- und Stopptemperaturen und maximale Dauer des Abtauens | [Erweitert > Abtauen](./configuratie-geavanceerd.html#abtauen-durch-die-ausseneinheit-unterreiter-starttemperaturen-einheit-und-abtauende) |
-| 3301–3328 | Außeneinheit | Lüfterdrehzahlen | [Erweitert > Lüfter](./configuratie-geavanceerd.html#kategorie-lufter) |
+| 1108, 1109, 1110 | Inneneinheit | Relais Speicherheizstab (nicht mehr genutzt), Heizstab und Heizsignal (Com/CV) | [Zusatzheizung](./einstellungen-zusatzheizung.html) |
+| 1211, 1220 | Inneneinheit | SG-Ready-Kontakte A und B | [Energiemanagement](./einstellungen-energiemanagement.html) |
+| 3236–3238 | Außeneinheit | Bodenwannenheizung | [Erweitert > Bodenwanne](./einstellungen-erweitert.html#kategorie-bodenwanne) |
+| 3274 | Außeneinheit | Wer das Abtauen bestimmt (Außeneinheit oder OpenAmber) | [Abtauen](./abtauen.html) |
+| 3276–3278, 3336–3338 | Außeneinheit | Start- und Stopptemperaturen und maximale Dauer des Abtauens | [Erweitert > Abtauen](./einstellungen-erweitert.html#abtauen-durch-die-ausseneinheit-unterreiter-starttemperaturen-einheit-und-abtauende) |
+| 3301–3328 | Außeneinheit | Lüfterdrehzahlen | [Erweitert > Lüfter](./einstellungen-erweitert.html#kategorie-lufter) |
 
 Am Display kannst du unter **Service > EEPROM** die EEPROM-Parameter der Außeneinheit auslesen und speichern (auch mit der Taste *Dump EEPROM parameters* in Home Assistant).

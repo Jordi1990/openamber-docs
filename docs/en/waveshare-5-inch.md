@@ -89,7 +89,7 @@ Also fit a **4.7 kΩ resistor between `CAN_L` (pin 7) and `DI_COM` (pin 13)**. C
 
 **Why that resistor?** The data wire of a hall flow sensor does not output a voltage itself. On each pulse the sensor only pulls the line to GND (open collector). Without a pull-up resistor the line "floats" between pulses and the input does not count reliable pulses. The 4.7 kΩ pulls the line back to 5V as soon as the sensor lets go. That gives a clean square wave: one pulse per amount of water flowing through the sensor.
 
-After connecting, set the **Flow source** in the settings to `External flow sensor (GPIO)` (in the stable release 0.9.3: turn on *Flow sensor aanwezig*). Also set the right number of pulses per litre under **External flow sensor calibration** (in 0.9.3: *Flow sensor kalibratie*). The default of 476 p/l belongs to another sensor type. For the YF-DN50-S in the drawing it is **12 pulses per litre**. The values for the other YF sensors are in the table [Pulses per litre of YF flow sensors](./configuratie-algemeen.html#pulses-per-litre-of-yf-flow-sensors).
+After connecting, set the **Flow source** in the settings to `External flow sensor (GPIO)` (in the stable release 0.9.3: turn on *Flow sensor aanwezig*). Also set the right number of pulses per litre under **External flow sensor calibration** (in 0.9.3: *Flow sensor kalibratie*). The default of 476 p/l belongs to another sensor type. For the YF-DN50-S in the drawing it is **12 pulses per litre**. The values for the other YF sensors are in the table [Pulses per litre of YF flow sensors](./settings-general.html#pulses-per-litre-of-yf-flow-sensors).
 
 ### Backlight wire (optional)
 

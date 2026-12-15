@@ -16,11 +16,11 @@ OpenAmber talks Modbus RTU (RS485) with the indoor unit (address 11) and the out
 
 | Register | Unit | Meaning | See |
 | :-- | :-- | :-- | :-- |
-| 1108, 1109, 1110 | Indoor unit | Relays for tank element (no longer used), backup heater and heating signal (Com/CV) | [Auxiliary heating](./configuratie-bijverwarmen.html) |
-| 1211, 1220 | Indoor unit | SG Ready contacts A and B | [Energy management](./configuratie-smartgrid.html) |
-| 3236–3238 | Outdoor unit | Base plate heater | [Advanced > Base plate](./configuratie-geavanceerd.html#category-base-plate) |
+| 1108, 1109, 1110 | Indoor unit | Relays for tank element (no longer used), backup heater and heating signal (Com/CV) | [Auxiliary heating](./settings-auxiliary-heating.html) |
+| 1211, 1220 | Indoor unit | SG Ready contacts A and B | [Energy management](./settings-energy-management.html) |
+| 3236–3238 | Outdoor unit | Base plate heater | [Advanced > Base plate](./settings-advanced.html#category-base-plate) |
 | 3274 | Outdoor unit | Who decides when to defrost (outdoor unit or OpenAmber) | [Defrost](./defrost.html) |
-| 3276–3278, 3336–3338 | Outdoor unit | Defrost start and stop temperatures and maximum duration | [Advanced > Defrost](./configuratie-geavanceerd.html#outdoor-unit-defrost-subtabs-unit-start-temperatures-and-end-of-defrost) |
-| 3301–3328 | Outdoor unit | Fan speeds | [Advanced > Fan](./configuratie-geavanceerd.html#category-fan) |
+| 3276–3278, 3336–3338 | Outdoor unit | Defrost start and stop temperatures and maximum duration | [Advanced > Defrost](./settings-advanced.html#outdoor-unit-defrost-subtabs-unit-start-temperatures-and-end-of-defrost) |
+| 3301–3328 | Outdoor unit | Fan speeds | [Advanced > Fan](./settings-advanced.html#category-fan) |
 
 On the display you can read and dump the outdoor unit's EEPROM parameters under **Service > EEPROM** (also with the button *Dump EEPROM parameters* in Home Assistant).
