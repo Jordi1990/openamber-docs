@@ -10,7 +10,7 @@ Actieve fouten en waarschuwingen staan op het display onder **Service > Foutmeld
 
 ### Een fout resetten
 
-Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorzaak weg is. Los eerst de oorzaak op en reset dan de fout met de knop **Reset timeout-fouten** bij de foutmeldingen op het display, of met de schakelaar *Reset systeem timeout fouten* (`switch.reset_start_timeout_errors_switch`) in Home Assistant.
+Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorzaak weg is. Los eerst de oorzaak op en reset dan de fout met de knop **Reset timeout-fouten** bij de foutmeldingen op het display, of met de schakelaar *Reset systeem timeout fouten* (*Reset systeem timeout fouten*) in Home Assistant.
 
 ## Foutcodes van OpenAmber
 

@@ -10,20 +10,20 @@ Open [Instellingen - Verwarmen](../configuratie-verwarmen.html).
 
 Ga naar [Instellingen - Thermostaat](../configuratie-thermostaat.html) en kies:
 
-1. `select.thermostat_mode_select` = `Intern` als OpenAmber de vraag bepaalt.
-2. `select.thermostat_mode_select` = `Extern` als externe vraag leidend moet zijn.
+1. *Thermostaat keuze* = `Intern` als OpenAmber de vraag bepaalt.
+2. *Thermostaat keuze* = `Extern` als externe vraag leidend moet zijn.
 
 ## Verwarmingsmodus kiezen
 
-1. `select.heat_mode_select` = `Stooklijn` voor klassieke weersafhankelijke regeling.
-2. `select.heat_mode_select` = `Extern setpoint` voor een door Home Assistant gestuurde regeling.
+1. *Verwarmingsmodus* = `Stooklijn` voor klassieke weersafhankelijke regeling.
+2. *Verwarmingsmodus* = `Extern setpoint` voor een door Home Assistant gestuurde regeling.
 
 ## Start- en stopdelta
 
 Stel in op [Instellingen - Verwarmen](../configuratie-verwarmen.html):
 
-1. `number.compressor_start_delta_heating`.
-2. `number.compressor_stop_delta_heating`.
+1. *Compressor start delta*.
+2. *Compressor stop delta*.
 
 Richtlijn:
 
@@ -35,12 +35,12 @@ Richtlijn:
 
 Bij stooklijn:
 
-1. Stel alle punten in: `number.heat_curve_m10`, `number.heat_curve_0`, `number.heat_curve_p5`, `number.heat_curve_p10`, `number.heat_curve_p15`.
+1. Stel alle punten in: *Stooklijn Tc @ -10°C*, *Stooklijn Tc @ 0°C*, *Stooklijn Tc @ +5°C*, *Stooklijn @ +10°C*, *Stooklijn @ +15°C*.
 2. Houd de lijn vloeiend en dalend.
 
 Bij extern setpoint:
 
-1. Zet een veilige beginwaarde op `number.manual_setpoint`.
+1. Zet een veilige beginwaarde op *Handmatig setpoint Cv-aanvoertemperatuur*.
 2. Laat daarna eventueel Home Assistant dynamisch sturen.
 
 Volgende stap: [Tapwater instellen](./tapwater.html).

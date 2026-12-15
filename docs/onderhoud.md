@@ -24,8 +24,8 @@ Op het display tik je in de navigatiebalk op **Systeem** en dan op de tegel **St
 
 | Functie | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- |
-| **Gecontroleerd stoppen** | `button.controlled_stop_button` | Stopt de warmtepomp netjes en zet hem in stand-by. |
-| **Hervatten na gecontroleerd stoppen** | `button.controlled_stop_resume_button` | Start de regeling weer. Werkt pas als de warmtepomp helemaal gestopt is, en niet zolang de onderhoudsmodus aan staat: zet die eerst uit. |
+| **Gecontroleerd stoppen** | `Gecontroleerd stoppen` | Stopt de warmtepomp netjes en zet hem in stand-by. |
+| **Hervatten na gecontroleerd stoppen** | `Hervatten na gecontroleerd stoppen` | Start de regeling weer. Werkt pas als de warmtepomp helemaal gestopt is, en niet zolang de onderhoudsmodus aan staat: zet die eerst uit. |
 
 ::: warning Geen vorstbeveiliging tijdens een stop
 Tijdens een gecontroleerde stop draait er geen vorstbeveiliging. Een vergeten stop hervat daarom vanzelf na **30 minuten**, tenzij de onderhoudsmodus aan staat.
@@ -37,9 +37,9 @@ In de onderhoudsmodus regelt OpenAmber niets meer zelf. Je kunt dan relais, pomp
 
 | Instelling | Opties | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Onderhoudsmodus** | Aan / Uit | Uit | `switch.service_mode_enabled` | Gaat alleen aan als de warmtepomp gecontroleerd gestopt is (stand-by); anders weigert OpenAmber en springt de schakelaar terug. Staat na een herstart altijd uit. In Home Assistant standaard uitgeschakeld (`disabled_by_default`). |
+| **Onderhoudsmodus** | Aan / Uit | Uit | `Onderhoudsmodus` | Gaat alleen aan als de warmtepomp gecontroleerd gestopt is (stand-by); anders weigert OpenAmber en springt de schakelaar terug. Staat na een herstart altijd uit. In Home Assistant standaard uitgeschakeld (`disabled_by_default`). |
 
-Zet je de onderhoudsmodus uit, dan blijft de warmtepomp gestopt. Hervat hem daarna met **Hervat warmtepomp** of `button.controlled_stop_resume_button`.
+Zet je de onderhoudsmodus uit, dan blijft de warmtepomp gestopt. Hervat hem daarna met **Hervat warmtepomp** of *Hervatten na gecontroleerd stoppen*.
 
 ## Ontluchten
 
@@ -54,8 +54,8 @@ Eerst wordt het cv-circuit (verwarmen/koelen) ontlucht. Is er een tapwatervat aa
 
 | Functie | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- |
-| **Ontluchting kort** | `switch.deaeration_short_switch` | Start of stopt de korte routine. Alleen in de onderhoudsmodus. In Home Assistant standaard uitgeschakeld. |
-| **Ontluchting uitgebreid** | `switch.deaeration_extended_switch` | Start of stopt de uitgebreide routine. Alleen in de onderhoudsmodus. In Home Assistant standaard uitgeschakeld. |
+| **Ontluchting kort** | `Ontluchting kort` | Start of stopt de korte routine. Alleen in de onderhoudsmodus. In Home Assistant standaard uitgeschakeld. |
+| **Ontluchting uitgebreid** | `Ontluchting uitgebreid` | Start of stopt de uitgebreide routine. Alleen in de onderhoudsmodus. In Home Assistant standaard uitgeschakeld. |
 
 ## Flowkalibratie
 
@@ -66,7 +66,7 @@ Start de kalibratie op het display via **Service > Onderhoud > Flowkalibratie > 
 Zo werkt het:
 
 1. De compressor blijft uit. De pomp draait eerst een paar minuten om het water te mengen.
-2. **Minimale pompstand:** OpenAmber verhoogt de pompstand vanaf 40 % in stappen van 5 % tot de flowschakelaar doorstroming meldt (uiterlijk 70 %). Die waarde plus 5 % (minimaal 20 %) wordt de nieuwe **Minimale pomp snelheid** van pomp P0 (`number.pump_p0_pid_min_pwm`), zodat de pomp niet meer start zonder doorstroming.
+2. **Minimale pompstand:** OpenAmber verhoogt de pompstand vanaf 40 % in stappen van 5 % tot de flowschakelaar doorstroming meldt (uiterlijk 70 %). Die waarde plus 5 % (minimaal 20 %) wordt de nieuwe **Minimale pomp snelheid** van pomp P0 (*Pomp P0 PID minimum PWM*), zodat de pomp niet meer start zonder doorstroming.
 3. **Alleen pomp:** bij vijf pompstanden (100, 85, 70, 55 en 40 %) meet OpenAmber het temperatuurverschil tussen Tuo en Tui. Dat is de afwijking van de sensoren zonder verwarming.
 4. **Met element:** dezelfde vijf pompstanden met het backup-element aan. Het element zit tussen Tui en Tuo. Uit de extra temperatuurstijging en het vermogen van het element volgt het debiet per pompstand.
 5. Het element gaat uit en de pomp draait nog even na om de warmte af te voeren.

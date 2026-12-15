@@ -37,9 +37,9 @@ Een stand is actief als de contacten óf de select hem vragen.
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Verwarmingsboost (°C)** | 0 t/m 10 °C (stap 1) | 5 °C | `number.sg_ready_heating_boost_temperature_number` | Extra verhoging van de cv-aanvoertemperatuur bovenop het stooklijn- of handmatige setpoint bij Boost en Max boost. Hiermee wordt de vloer als warmtebuffer opgeladen. Beperk de boost om oververhitting in huis te voorkomen. |
-| **Tapwater boost (°C)** | 0 t/m 25 °C (stap 1) | 5 °C | `number.sg_ready_dhw_boost_temperature_number` | Extra verhoging van de boilertemperatuur bovenop het normale tapwatersetpoint bij Boost en Max boost. Zo laadt de boiler door met goedkope stroom en is er later op de dag geen dure stroom nodig. |
-| **SG-Ready modus** | Normaal / Blokkeren / Boost / Max boost | Normaal | `select.sg_ready_mode_select` | Kiest de stand vanuit software, naast de contacten. Niet op het touchscreen: je zet hem via Home Assistant, de webinterface of EEBUS. Wordt niet bewaard: na een herstart staat hij weer op `Normaal`. |
+| **Verwarmingsboost (°C)** | 0 t/m 10 °C (stap 1) | 5 °C | `SG-Ready verwarmingsboost setpoint` | Extra verhoging van de cv-aanvoertemperatuur bovenop het stooklijn- of handmatige setpoint bij Boost en Max boost. Hiermee wordt de vloer als warmtebuffer opgeladen. Beperk de boost om oververhitting in huis te voorkomen. |
+| **Tapwater boost (°C)** | 0 t/m 25 °C (stap 1) | 5 °C | `SG-Ready tapwaterboost setpoint` | Extra verhoging van de boilertemperatuur bovenop het normale tapwatersetpoint bij Boost en Max boost. Zo laadt de boiler door met goedkope stroom en is er later op de dag geen dure stroom nodig. |
+| **SG-Ready modus** | Normaal / Blokkeren / Boost / Max boost | Normaal | `SG-Ready modus` | Kiest de stand vanuit software, naast de contacten. Niet op het touchscreen: je zet hem via Home Assistant, de webinterface of EEBUS. Wordt niet bewaard: na een herstart staat hij weer op `Normaal`. |
 
 ---
 
@@ -58,7 +58,7 @@ Valt de verbinding met de CEM weg, dan heft OpenAmber een blokkade na 2 uur vanz
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **EEBUS inschakelen** | Aan / Uit | Uit | `switch.eebus_enabled_switch` | Zet EEBUS aan. OpenAmber maakt zich dan via mDNS (`_ship._tcp`) bekend op je netwerk, zodat de CEM hem kan vinden. |
+| **EEBUS inschakelen** | Aan / Uit | Uit | `EEBUS ingeschakeld` | Zet EEBUS aan. OpenAmber maakt zich dan via mDNS (`_ship._tcp`) bekend op je netwerk, zodat de CEM hem kan vinden. |
 
 ### Koppelen met een energiemanager
 

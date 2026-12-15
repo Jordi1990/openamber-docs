@@ -72,17 +72,19 @@ Op elke configuratiepagina vind je gestructureerde tabellen met de volgende gege
 | **Instelling** | De naam zoals deze letterlijk op het touchscreen van OpenAmber verschijnt. |
 | **Opties / Bereik** | De toegestane waarden, de selectiekeuzes, of het numerieke bereik inclusief eenheid en stapgrootte. |
 | **Standaard** | De fabrieksinstelling of aanbevolen standaardwaarde bij ingebruikname. |
-| **Home Assistant entiteit** | De exacte entiteitsnaam binnen Home Assistant (ESPHome-integratie). |
+| **Home Assistant-entiteit** | De naam van de entiteit zoals Home Assistant die toont (ESPHome-integratie). Staat er *alleen op het display*, dan is de instelling niet in Home Assistant beschikbaar. |
 | **Beschrijving & Advies** | Uitleg over de functie, werking en praktisch advies voor het optimaal inregelen van je installatie. |
 
 ## Entiteitstypen in Home Assistant
 
+Home Assistant maakt de entity-id uit de apparaatnaam en de entiteitnaam. Met de standaard apparaatnaam *OpenAmber* wordt *Tapwater aanwezig* bijvoorbeeld `switch.openamber_tapwater_aanwezig`. Heb je het apparaat een andere naam gegeven, dan begint de entity-id met die naam. De precieze id zie je in Home Assistant bij de entiteit onder **Instellingen > Apparaten en diensten > Entiteiten**.
+
 De entiteiten in OpenAmber zijn logisch opgebouwd volgens standaarden van Home Assistant:
 
-- **`switch.*`**: Aan/uit-schakelaars voor functies, schema's en componenten (bijv. `switch.dhw_enabled_switch`).
-- **`number.*`**: Numerieke instellingen, offsets, temperaturen en PID-parameters (bijv. `number.dhw_setpoint_temperature`).
-- **`select.*`**: Keuzemenu's met vooraf gedefinieerde opties (bijv. `select.heat_mode_select`).
-- **`datetime.*`**: Tijdstippen voor schema's en vensters (bijv. `datetime.dhw_start_time`).
+- **`switch.*`**: Aan/uit-schakelaars voor functies, schema's en componenten (bijv. *Tapwater aanwezig*).
+- **`number.*`**: Numerieke instellingen, offsets, temperaturen en PID-parameters (bijv. *Tapwater temperatuur setpoint*).
+- **`select.*`**: Keuzemenu's met vooraf gedefinieerde opties (bijv. *Verwarmingsmodus*).
+- **`datetime.*`**: Tijdstippen voor schema's en vensters (bijv. *Tapwater starttijd*).
 - **`sensor.*`**: Meetwaarden en realtime statussen afkomstig van sensoren of berekeningen.
 
 ::: warning Pas op met uiterste waarden

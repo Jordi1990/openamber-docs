@@ -16,9 +16,9 @@ Alle onderstaande instellingen zijn via het touchscreen en via Home Assistant aa
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Verwarmingsmodus** | Stooklijn / Extern setpoint | Stooklijn | `select.heat_mode_select` | Bepaalt hoe de doeltemperatuur voor de cv-aanvoer berekend wordt. Bij `Stooklijn` regelt OpenAmber weersafhankelijk aan de hand van de buitentemperatuur. Bij `Extern setpoint` regelt het systeem op een vaste temperatuur of een via Home Assistant berekend setpoint. |
-| **Extern setpoint (°C)** | 15 t/m 45 °C (stap 1) | 30 °C | `number.manual_setpoint` | Gewenste cv-aanvoertemperatuur wanneer verwarmingsmodus op *Extern setpoint* staat. Kan dynamisch door Home Assistant-automatiseringen worden aangepast (bijv. op basis van een slimme thermostaat of energieprijzen). |
-| **Verwarmen vermogen** | Beperkt / Zeer laag / Laag / Gemiddeld / Verhoogd / Hoog / Maximaal | Maximaal | `select.heat_compressor_mode` | Begrenzing van het maximale compressorvermogen tijdens verwarmingsbedrijf. Een lagere stand verlaagt de maximale compressorfrequentie, waardoor de warmtepomp stiller draait, een hogere COP behoudt en minder snel gaat pendelen in het tussenseizoen. |
+| **Verwarmingsmodus** | Stooklijn / Extern setpoint | Stooklijn | `Verwarmingsmodus` | Bepaalt hoe de doeltemperatuur voor de cv-aanvoer berekend wordt. Bij `Stooklijn` regelt OpenAmber weersafhankelijk aan de hand van de buitentemperatuur. Bij `Extern setpoint` regelt het systeem op een vaste temperatuur of een via Home Assistant berekend setpoint. |
+| **Extern setpoint (°C)** | 15 t/m 45 °C (stap 1) | 30 °C | `Handmatig setpoint Cv-aanvoertemperatuur` | Gewenste cv-aanvoertemperatuur wanneer verwarmingsmodus op *Extern setpoint* staat. Kan dynamisch door Home Assistant-automatiseringen worden aangepast (bijv. op basis van een slimme thermostaat of energieprijzen). |
+| **Verwarmen vermogen** | Beperkt / Zeer laag / Laag / Gemiddeld / Verhoogd / Hoog / Maximaal | Maximaal | `Verwarmen vermogen` | Begrenzing van het maximale compressorvermogen tijdens verwarmingsbedrijf. Een lagere stand verlaagt de maximale compressorfrequentie, waardoor de warmtepomp stiller draait, een hogere COP behoudt en minder snel gaat pendelen in het tussenseizoen. |
 
 ---
 
@@ -34,13 +34,13 @@ Verlaag de stooklijn geleidelijk bij zacht weer (+10 °C / +15 °C) als het binn
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **-10°C** | 15 t/m 45 °C (stap 1) | 35 °C | `number.heat_curve_m10` | Gewenste cv-aanvoertemperatuur bij een buitentemperatuur van -10 °C of lager. |
-| **0°C** | 15 t/m 45 °C (stap 1) | 30 °C | `number.heat_curve_0` | Gewenste cv-aanvoertemperatuur bij 0 °C buitentemperatuur. |
-| **+5°C** | 15 t/m 45 °C (stap 1) | 28 °C | `number.heat_curve_p5` | Gewenste cv-aanvoertemperatuur bij +5 °C buitentemperatuur. |
-| **+10°C** | 15 t/m 45 °C (stap 1) | 27 °C | `number.heat_curve_p10` | Gewenste cv-aanvoertemperatuur bij +10 °C buitentemperatuur. |
-| **+15°C** | 15 t/m 45 °C (stap 1) | 25 °C | `number.heat_curve_p15` | Gewenste cv-aanvoertemperatuur bij +15 °C buitentemperatuur. |
-| **Stooklijn verschuiving zone 1** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `number.heat_curve_shift` | Tijdelijke op- of neerwaartse bijstelling van het setpoint voor zone 1, bovenop de waarde uit de stooklijn of het handmatige setpoint; het resultaat blijft beperkt tot 15–45 °C. |
-| **Stooklijn verschuiving zone 2** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `number.heat_curve_z2_shift` | Dezelfde bijstelling voor zone 2. |
+| **-10°C** | 15 t/m 45 °C (stap 1) | 35 °C | `Stooklijn Tc @ -10°C` | Gewenste cv-aanvoertemperatuur bij een buitentemperatuur van -10 °C of lager. |
+| **0°C** | 15 t/m 45 °C (stap 1) | 30 °C | `Stooklijn Tc @ 0°C` | Gewenste cv-aanvoertemperatuur bij 0 °C buitentemperatuur. |
+| **+5°C** | 15 t/m 45 °C (stap 1) | 28 °C | `Stooklijn Tc @ +5°C` | Gewenste cv-aanvoertemperatuur bij +5 °C buitentemperatuur. |
+| **+10°C** | 15 t/m 45 °C (stap 1) | 27 °C | `Stooklijn @ +10°C` | Gewenste cv-aanvoertemperatuur bij +10 °C buitentemperatuur. |
+| **+15°C** | 15 t/m 45 °C (stap 1) | 25 °C | `Stooklijn @ +15°C` | Gewenste cv-aanvoertemperatuur bij +15 °C buitentemperatuur. |
+| **Stooklijn verschuiving zone 1** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `Stooklijn verschuiving zone 1` | Tijdelijke op- of neerwaartse bijstelling van het setpoint voor zone 1, bovenop de waarde uit de stooklijn of het handmatige setpoint; het resultaat blijft beperkt tot 15–45 °C. |
+| **Stooklijn verschuiving zone 2** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `Stooklijn verschuiving zone 2` | Dezelfde bijstelling voor zone 2. |
 
 ### Stooklijn zone 2
 
@@ -48,11 +48,11 @@ Heb je een tweede afgiftegroep (zone 2), dan heeft die een eigen stooklijn. Op h
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **-10°C** | 15 t/m 45 °C (stap 1) | 30 °C | `number.heat_curve_z2_m10` | Gewenste aanvoertemperatuur voor zone 2 bij -10 °C buitentemperatuur of lager. |
-| **0°C** | 15 t/m 45 °C (stap 1) | 28 °C | `number.heat_curve_z2_0` | Gewenste aanvoertemperatuur voor zone 2 bij 0 °C. |
-| **+5°C** | 15 t/m 45 °C (stap 1) | 26 °C | `number.heat_curve_z2_p5` | Gewenste aanvoertemperatuur voor zone 2 bij +5 °C. |
-| **+10°C** | 15 t/m 45 °C (stap 1) | 24 °C | `number.heat_curve_z2_p10` | Gewenste aanvoertemperatuur voor zone 2 bij +10 °C. |
-| **+15°C** | 15 t/m 45 °C (stap 1) | 22 °C | `number.heat_curve_z2_p15` | Gewenste aanvoertemperatuur voor zone 2 bij +15 °C. |
+| **-10°C** | 15 t/m 45 °C (stap 1) | 30 °C | `Stooklijn zone 2 @ -10°C` | Gewenste aanvoertemperatuur voor zone 2 bij -10 °C buitentemperatuur of lager. |
+| **0°C** | 15 t/m 45 °C (stap 1) | 28 °C | `Stooklijn zone 2 @ 0°C` | Gewenste aanvoertemperatuur voor zone 2 bij 0 °C. |
+| **+5°C** | 15 t/m 45 °C (stap 1) | 26 °C | `Stooklijn zone 2 @ +5°C` | Gewenste aanvoertemperatuur voor zone 2 bij +5 °C. |
+| **+10°C** | 15 t/m 45 °C (stap 1) | 24 °C | `Stooklijn zone 2 @ +10°C` | Gewenste aanvoertemperatuur voor zone 2 bij +10 °C. |
+| **+15°C** | 15 t/m 45 °C (stap 1) | 22 °C | `Stooklijn zone 2 @ +15°C` | Gewenste aanvoertemperatuur voor zone 2 bij +15 °C. |
 
 Zo gebruikt OpenAmber de twee stooklijnen:
 
@@ -72,8 +72,8 @@ De start- en stopdelta bepalen de hysterese rond het actieve stooklijn- of handm
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Start delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 3.0 °C | `number.compressor_start_delta_heating` | Aantal graden dat de watertemperatuur onder het berekende setpoint moet dalen voordat de compressor mag inschakelen. Een kleinere waarde start sneller; een grotere waarde zorgt voor langere rustpauzes en minder starts. |
-| **Stop delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 5.0 °C | `number.compressor_stop_delta_heating` | Aantal graden dat de watertemperatuur boven het setpoint mag oplopen voordat de compressor stopt. Voorkomt vroegtijdige afschakeling tijdens opwarmen. Te laag veroorzaakt korte cycli; te hoog kan leiden tot oververhitting. |
+| **Start delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 3.0 °C | `Compressor start delta` | Aantal graden dat de watertemperatuur onder het berekende setpoint moet dalen voordat de compressor mag inschakelen. Een kleinere waarde start sneller; een grotere waarde zorgt voor langere rustpauzes en minder starts. |
+| **Stop delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 5.0 °C | `Compressor stop delta` | Aantal graden dat de watertemperatuur boven het setpoint mag oplopen voordat de compressor stopt. Voorkomt vroegtijdige afschakeling tijdens opwarmen. Te laag veroorzaakt korte cycli; te hoog kan leiden tot oververhitting. |
 
 ---
 
@@ -85,8 +85,8 @@ De limieten voor de maximale aanvoertemperatuur en de stooklijnverschuiving zitt
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Maximale aanvoertemperatuur zone 1** | 30 t/m 75 °C (stap 1) | 50 °C | `number.max_supply_temperature_zone1` | Veiligheidslimiet voor de watertemperatuur in zone 1. Blijft de aanvoertemperatuur (met mengventiel: Tv1) tijdens verwarmen boven deze limiet, dan stopt OpenAmber en verschijnt de foutmelding "Aanvoertemperatuur zone te hoog". Vervangt de eerdere 3-wegklep-controle via temperatuur. |
-| **Maximale aanvoertemperatuur zone 2** | 30 t/m 75 °C (stap 1) | 50 °C | `number.max_supply_temperature_zone2` | Dezelfde limiet voor zone 2. |
+| **Maximale aanvoertemperatuur zone 1** | 30 t/m 75 °C (stap 1) | 50 °C | `Maximale aanvoertemperatuur zone 1` | Veiligheidslimiet voor de watertemperatuur in zone 1. Blijft de aanvoertemperatuur (met mengventiel: Tv1) tijdens verwarmen boven deze limiet, dan stopt OpenAmber en verschijnt de foutmelding "Aanvoertemperatuur zone te hoog". Vervangt de eerdere 3-wegklep-controle via temperatuur. |
+| **Maximale aanvoertemperatuur zone 2** | 30 t/m 75 °C (stap 1) | 50 °C | `Maximale aanvoertemperatuur zone 2` | Dezelfde limiet voor zone 2. |
 
 ---
 
@@ -96,4 +96,4 @@ De limieten voor de maximale aanvoertemperatuur en de stooklijnverschuiving zitt
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Noodbedrijf** | Aan / Uit | Uit | `switch.emergency_mode_enabled` | Schakelt de compressor van de buitenunit volledig uit en laat alle verwarming uitsluitend over aan het elektrische backupelement. Alleen bedoeld bij storingen, onderhoudswerkzaamheden of het testen van het hulpelement. **Let op:** hoog stroomverbruik! |
+| **Noodbedrijf** | Aan / Uit | Uit | `Noodbedrijf` | Schakelt de compressor van de buitenunit volledig uit en laat alle verwarming uitsluitend over aan het elektrische backupelement. Alleen bedoeld bij storingen, onderhoudswerkzaamheden of het testen van het hulpelement. **Let op:** hoog stroomverbruik! |

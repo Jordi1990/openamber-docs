@@ -14,6 +14,10 @@ Doelen:
 
 ## Basisprincipes
 
+::: tip Entity-id's in de voorbeelden
+De voorbeelden gebruiken de entity-id's die Home Assistant aanmaakt bij de standaard apparaatnaam *OpenAmber*, zoals `select.openamber_verwarmingsmodus`. Heeft jouw apparaat een andere naam, pas de id's dan aan. Je vindt ze in Home Assistant bij de entiteit.
+:::
+
 Belangrijke OpenAmber-entiteitstypen:
 
 1. Schakelaars: `switch.*`
@@ -25,25 +29,25 @@ Belangrijke OpenAmber-entiteitstypen:
 
 Controleer voor geavanceerde automatiseringen:
 
-1. `select.heat_mode_select` staat op de juiste modus.
-2. `select.cool_mode_select` staat op de juiste modus.
-3. Thermostaatbron (`select.thermostat_mode_select`) past bij je strategie.
+1. *Verwarmingsmodus* staat op de juiste modus.
+2. *Koelmodus* staat op de juiste modus.
+3. Thermostaatbron (*Thermostaat keuze*) past bij je strategie.
 
 Voorbeeld:
 
-1. Wil je `number.manual_setpoint` dynamisch sturen voor verwarmen: zet `select.heat_mode_select` op `Extern setpoint`.
-2. Wil je extern koelsetpoint sturen via `number.manual_setpoint`: zet `select.cool_mode_select` op `Extern setpoint`.
+1. Wil je *Handmatig setpoint Cv-aanvoertemperatuur* dynamisch sturen voor verwarmen: zet *Verwarmingsmodus* op `Extern setpoint`.
+2. Wil je extern koelsetpoint sturen via *Handmatig setpoint Cv-aanvoertemperatuur*: zet *Koelmodus* op `Extern setpoint`.
 
 ## Voorbeeld 1: Dynamische stooklijn via Home Assistant
 
 Doel:
 
 1. Op basis van buitentemperatuur een dynamisch aanvoersetpoint bepalen.
-2. Dat setpoint wegschrijven naar `number.manual_setpoint`.
+2. Dat setpoint wegschrijven naar *Handmatig setpoint Cv-aanvoertemperatuur*.
 
 Vereiste OpenAmber-instelling:
 
-1. `select.heat_mode_select` = `Extern setpoint`.
+1. *Verwarmingsmodus* = `Extern setpoint`.
 
 ### Input helper
 
@@ -100,12 +104,12 @@ automation:
         minutes: "/10"
     condition:
       - condition: state
-        entity_id: select.heat_mode_select
+        entity_id: select.openamber_verwarmingsmodus
         state: Extern setpoint
     action:
       - service: number.set_value
         target:
-          entity_id: number.manual_setpoint
+          entity_id: number.openamber_handmatig_setpoint_cv_aanvoertemperatuur
         data:
           value: "{{ states('sensor.oa_dynamisch_verwarmen_setpoint') | float(30) }}"
 ```
@@ -119,7 +123,7 @@ Doel:
 
 Vereiste OpenAmber-instelling:
 
-1. `select.cool_mode_select` = `Extern setpoint`.
+1. *Koelmodus* = `Extern setpoint`.
 
 ### Benodigde sensoren
 
@@ -166,12 +170,12 @@ automation:
         minutes: "/10"
     condition:
       - condition: state
-        entity_id: select.cool_mode_select
+        entity_id: select.openamber_koelmodus
         state: Extern setpoint
     action:
       - service: number.set_value
         target:
-          entity_id: number.manual_setpoint
+          entity_id: number.openamber_handmatig_setpoint_cv_aanvoertemperatuur
         data:
           value: "{{ states('sensor.oa_koel_setpoint_dauwpuntveilig') | float(19) }}"
 ```
@@ -181,7 +185,7 @@ automation:
 Doel:
 
 1. Geen fysieke SG Ready-ingangen gebruiken.
-2. Toch sturen op goedkope en dure uren via `select.sg_ready_mode_select`.
+2. Toch sturen op goedkope en dure uren via *SG-Ready modus*.
 
 SG-modi in OpenAmber:
 
@@ -236,7 +240,7 @@ automation:
             sequence:
               - service: select.select_option
                 target:
-                  entity_id: select.sg_ready_mode_select
+                  entity_id: select.openamber_sg_ready_modus
                 data:
                   option: Boost
           - conditions:
@@ -245,13 +249,13 @@ automation:
             sequence:
               - service: select.select_option
                 target:
-                  entity_id: select.sg_ready_mode_select
+                  entity_id: select.openamber_sg_ready_modus
                 data:
                   option: Blokkeren
         default:
           - service: select.select_option
             target:
-              entity_id: select.sg_ready_mode_select
+              entity_id: select.openamber_sg_ready_modus
             data:
               option: Normaal
 ```
@@ -275,7 +279,7 @@ automation:
         minutes: "/15"
     condition:
       - condition: state
-        entity_id: select.heat_mode_select
+        entity_id: select.openamber_verwarmingsmodus
         state: Extern setpoint
     variables:
       prijs: "{{ states('sensor.energieprijs_actueel') | float(0.25) }}"
@@ -291,7 +295,7 @@ automation:
     action:
       - service: number.set_value
         target:
-          entity_id: number.manual_setpoint
+          entity_id: number.openamber_handmatig_setpoint_cv_aanvoertemperatuur
         data:
           value: "{{ (basis + shift) | float }}"
 ```
