@@ -1,36 +1,43 @@
 ---
-title: SmartGrid
+title: Energiebeheer (SG Ready en EEBUS)
 ---
 
-# SmartGrid
+# Energiebeheer: SG Ready en EEBUS
 
-Met de SmartGrid-functie (SG Ready) kan OpenAmber communiceren met externe energiebeheersystemen, omvormers voor zonnepanelen of automatiseringen voor dynamische energietarieven. Bij een overschot aan goedkope of zelfopgewekte duurzame elektriciteit kan de warmtepomp tijdelijk een hogere doeltemperatuur aanhouden om thermische energie op te slaan in de woning en het boilervat.
+OpenAmber kan meedoen met slimme energie-aansturing. Bij een overschot aan zonnestroom of goedkope stroom kan de warmtepomp een hogere doeltemperatuur aanhouden en zo warmte opslaan in de vloer en het boilervat. Als het stroomnet vol is of de stroom duur, kan hij juist worden afgeremd of geblokkeerd. Daarmee is je warmtepomp klaar voor dynamische tarieven, thuisbatterijen en energiemanagementsystemen.
+
+Er zijn drie manieren om dat aan te sturen. Ze komen allemaal uit op dezelfde vier SG Ready-standen:
+
+| Aansturing | Hoe | Voor wie |
+| :-- | :-- | :-- |
+| **SG Ready-contacten** | Twee potentiaalvrije contacten (SGA en SGB) op de binnenunit, bijvoorbeeld van een omvormer of energiemanager | Als je apparatuur een SG Ready-uitgang heeft |
+| **Home Assistant** | De select `SG-Ready modus`, bijvoorbeeld vanuit een automatisering op dynamische tarieven | Als je zelf automatiseert, zonder extra bedrading. Zie [voorbeeld 3](./home-assistant.html#voorbeeld-3-dynamische-tarieven-met-sg-modus-zonder-relais) |
+| **EEBUS** | Een energiemanagementsysteem (CEM), zoals [evcc](https://evcc.io) (ondersteund), praat via het netwerk met OpenAmber | Als je een EEBUS-energiemanager hebt |
+
+Op het display staan deze instellingen onder **Instellingen > Energiebeheer**, met de tegels **SG Ready** en **EEBUS**.
 
 ::: tip Synchronisatie met Home Assistant
 Alle onderstaande instellingen zijn via het touchscreen en via Home Assistant aanpasbaar. Wijzigingen worden direct doorgevoerd en opgeslagen.
 :::
 
-## Instellingen
+![Instellingen › Energiebeheer](/images/instellingen/nl/energie.jpg)
 
-![SmartGrid](/images/instellingen-smartgrid.jpg)
+## Onderdelen
 
-| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
-| :-- | :-- | :-- | :-- | :-- |
-| **Verwarmingsboost (°C)** | 0 t/m 10 °C (stap 1) | 5 °C | `number.sg_ready_heating_boost_temperature_number` | Extra verhoging van de cv-aanvoertemperatuur bovenop het actieve stooklijn- of handmatige setpoint wanneer de SG Ready-booststatus actief is. Hiermee wordt de thermische massa van de vloer optimaal opgeladen als energiebuffer. Beperk de boost om oververhitting in huis te voorkomen. |
-| **Tapwater boost (°C)** | 0 t/m 25 °C (stap 1) | 5 °C | `number.sg_ready_dhw_boost_temperature_number` | Extra verhoging van de boilertemperatuur bovenop het normale tapwatersetpoint bij een SG Ready-boost. Hiermee laadt de boiler maximaal door met goedkope stroom, waardoor later op de dag geen dure piekstroom nodig is. |
+Tik op het display op een tegel om de instellingen te openen. Elke tegel heeft hieronder een eigen pagina:
 
----
-
-## Categorie: SG Ready-modus
-
-| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
-| :-- | :-- | :-- | :-- | :-- |
-| **SG-Ready modus** | Normaal / Blokkeren / Boost / Max boost | Normaal | `select.sg_ready_mode_select` | Bepaalt hoe OpenAmber reageert op de SGA-/SGB-inputs van de binnenunit. Deze instelling is niet op het touchscreen beschikbaar en wordt via Home Assistant of de webinterface gewijzigd. |
+- [SG-Ready](./configuratie-smartgrid/sg-ready.html)
+- [EEBUS](./configuratie-smartgrid/eebus.html)
 
 ---
 
-## Categorie: EEBUS
+## De vier standen
 
-| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
-| :-- | :-- | :-- | :-- | :-- |
-| **EEBUS ingeschakeld** | Aan / Uit | Uit | `switch.eebus_enabled_switch` | Zet de EEBUS-stapel aan (Secure SEP2 via mDNS/SHIP) waarmee OpenAmber zijn status en metingen beschikbaar stelt aan een energiemanagementsysteem (CEM): MPC (vermogen/energie), MDT (boilertemperatuur), OHPCF (boost in opdracht van de CEM bij zonne-overschot) en LPC (vermogensbegrenzing/dimming conform §14a EnWG). |
+| Stand | Contacten (SGA / SGB) | Wat OpenAmber doet |
+| :-- | :-- | :-- |
+| **Normaal** | open / open | Normale regeling. |
+| **Blokkeren** | dicht / open | Geen verwarmen, koelen of tapwater met de compressor. Vorstbeveiliging blijft werken. |
+| **Boost** | open / dicht | De doeltemperatuur voor verwarmen en tapwater gaat omhoog met de ingestelde boost. |
+| **Max boost** | dicht / dicht | Als Boost, en daarnaast mag het backupelement bijspringen om de verhoogde doeltemperatuur te halen. |
+
+Een stand is actief als de contacten óf de select hem vragen.

@@ -28,7 +28,8 @@ OpenAmber replaces the sluggish, closed-source WinCE controller on the Itho Daal
 - 🏠 **Home Assistant Integration:** Deep, native integration with Home Assistant via the ESPHome native API.
 - 📈 **Extended Modulation Range:** Broader compressor frequency range for more stable modulation and higher part-load efficiency.
 - 📊 **PID Compressor Modulation:** Advanced PID-based control loop for optimal seasonal efficiency.
-- ❄️ **Smart Defrost Recovery:** Enhanced recovery logic after defrost cycles with an optional boost feature for faster comfort restoration.
+- ⚡ **Energy Management:** EEBUS and SG Ready support, so an energy management system or your own automation can buffer heat on surplus solar or cheap power and throttle the heat pump when the grid is full.
+- ❄️ **Smart Defrost:** A new defrost algorithm decides when the outdoor unit defrosts, optionally using an external humidity sensor to estimate ice growth on the coil.
 - 🔓 **100% Open Source:** Fully transparent and open under the GNU General Public License v3.
 
 <p align="center">
@@ -103,4 +104,4 @@ Contributions, corrections, and additions to the documentation are warmly welcom
 
 ## 📄 License
 
-Distributed under the **GNU General Public License v3 (GPL-3.0)**. See [`LICENSE`](file:///g:/openamber-docs/LICENSE) for more details.
+Distributed under the **GNU General Public License v3 (GPL-3.0)**. See [`LICENSE`](LICENSE) for more details.

@@ -4,16 +4,18 @@ title: Basiscontrole
 
 # Basiscontrole
 
-Controleer eerst in Home Assistant:
+Controleer na de eerste opstart, op het display of in Home Assistant:
 
-1. Binnen- en buitenunit zijn online.
-2. Temperatuursensoren geven plausibele waarden.
-3. Systeem staat niet in noodbedrijf.
+1. Binnen- en buitenunit zijn online en er staan geen foutmeldingen (**Service > Foutmeldingen**).
+2. De temperatuursensoren geven plausibele waarden.
+3. Het model van je warmtepomp wordt herkend.
 
-Controleer daarna op [Instellingen - Algemeen](./configuratie-algemeen.html):
+Loop daarna deze instellingen na:
 
-1. `switch.dhw_enabled_switch` staat goed voor jouw installatie.
-2. Sensoroffsets staan alleen aangepast als daar reden voor is.
-3. `switch.emergency_mode_enabled` staat uit.
+1. **Tapwater aanwezig** ([Algemeen > Systeem](../configuratie-algemeen/systeem.html)) staat aan als je een boilervat hebt, en uit als je dat niet hebt.
+2. De **mengventielen** en **pompen P1/P2** staan alleen aan als ze er echt zijn ([Algemeen > Mengventielen](../configuratie-algemeen/mengventielen.html), [Pomp > Algemeen](../configuratie-pomp/algemeen.html)).
+3. **Noodbedrijf** ([Verwarmen > Noodbedrijf](../configuratie-verwarmen/noodbedrijf.html)) staat uit.
+4. De sensoroffsets ([Algemeen > Sensor kalibratie](../configuratie-algemeen/sensor-kalibratie.html)) staan op 0, tenzij je een duidelijke reden hebt.
+5. Heb je de installatie net gevuld, draai dan de [ontluchtingsroutine](../onderhoud.html#ontluchten).
 
 Volgende stap: [Verwarmen instellen](./verwarmen.html).

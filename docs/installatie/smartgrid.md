@@ -1,12 +1,15 @@
 ---
-title: SmartGrid
+title: Energiebeheer (optioneel)
 ---
 
-# SmartGrid (optioneel)
+# Energiebeheer (optioneel)
 
-Open [Instellingen - SmartGrid](./configuratie-smartgrid.html).
+Wil je de warmtepomp laten meebewegen met zonnestroom of dynamische tarieven, kies dan een van de drie manieren uit [Energiebeheer](../configuratie-smartgrid.html):
 
-1. Stel boostwaarden in.
-2. Stuur `select.sg_ready_mode_select` vanuit Home Assistant op basis van dynamische tarieven.
+1. **SG Ready-contacten**: sluit de SG Ready-uitgang van je omvormer of energiemanager aan op de SGA- en SGB-ingangen van de binnenunit.
+2. **Home Assistant**: stuur *SG-Ready modus* vanuit een automatisering, bijvoorbeeld op basis van dynamische tarieven. Zie [voorbeeld 3](../home-assistant.html#voorbeeld-3-dynamische-tarieven-met-sg-modus-zonder-relais).
+3. **EEBUS**: zet EEBUS aan en koppel OpenAmber met je energiemanager via de SKI. Zie [Koppelen met een energiemanager](../configuratie-smartgrid/eebus.html#koppelen-met-een-energiemanager).
+
+Stel daarna de verwarmings- en tapwaterboost in op [Energiebeheer > SG Ready](../configuratie-smartgrid/sg-ready.html).
 
 Volgende stap: [Controle na de eerste week](./controle-na-eerste-week.html).
