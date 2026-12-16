@@ -4,10 +4,6 @@ title: OpenAmber
 heroImage: /images/logo-512x512.png
 tagline: Een moderne, open regeling voor je Itho Daalderop Amber-warmtepomp. OpenAmber vervangt de WinCE-controller door een ESP32 met touchscreen, Home Assistant-koppeling en slimme energie-aansturing.
 actions:
-  - text: Wat is OpenAmber?
-    link: /wat-is-openamber.html
-    type: primary
-
   - text: Aan de slag
     link: /aan-de-slag.html
     type: primary
