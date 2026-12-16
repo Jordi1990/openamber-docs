@@ -8,9 +8,6 @@ Op het display: **Instellingen › Verwarmen › Beveiliging**
 
 ![Instellingen › Verwarmen › Beveiliging](/images/instellingen/nl/heating_beveiliging.jpg)
 
-::: tip Beschikbaarheid
-De limieten voor de maximale aanvoertemperatuur en de stooklijnverschuiving zitten in de **bètaversie** van de firmware, via het [bètakanaal](../installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten ze nog niet.
-:::
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |

@@ -40,6 +40,6 @@ Met het **Updatekanaal** kies je welke versies je aangeboden krijgt:
 | :-- | :-- | :-- | :-- | :-- |
 | **Updatekanaal** | Stabiel / Beta | Stabiel | `Updatekanaal` | `Stabiel` biedt alleen definitieve releases aan. `Beta` biedt nieuwe versies eerder aan, met meer kans op fouten; zodra de definitieve release uit is, krijg je die op het bètakanaal ook. Zet je een bètaversie terug op `Stabiel`, dan biedt het display **Stabiel installeren** aan om terug te gaan naar de laatste stabiele release. |
 
-Nieuwe functies komen eerst in een bètaversie en pas later in een stabiele release. Staat er in deze documentatie bij een functie dat die in de bètaversie zit, dan heb je het bètakanaal nodig om die te gebruiken.
+Nieuwe functies komen eerst in een bètaversie en pas later in een stabiele release.
 
 Volgende stap: [Hardware aansluiten](./hardware-aansluiten.html).

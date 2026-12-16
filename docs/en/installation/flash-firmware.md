@@ -40,6 +40,6 @@ The **Update channel** chooses which versions you are offered:
 | :-- | :-- | :-- | :-- | :-- |
 | **Update channel** | Stable / Beta | Stable | `Updatekanaal` | `Stable` only offers final releases. `Beta` offers new versions earlier, with a higher chance of bugs; once the final release is out, you get it on the beta channel too. If you switch a beta back to `Stable`, the display offers **Install stable** to go back to the latest stable release. |
 
-New features come to a beta first and only later to a stable release. If this documentation says a feature is in the beta, you need the beta channel to use it.
+New features come to a beta first and only later to a stable release.
 
 Next step: [Connect the hardware](./connect-hardware.html).

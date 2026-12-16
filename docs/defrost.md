@@ -8,9 +8,6 @@ Bij verwarmen onder ongeveer 7 °C buitentemperatuur kan er ijs op de verdamper 
 
 OpenAmber heeft daarvoor een eigen defrost-algoritme. Het beslist zelf wanneer de buitenunit ontdooit, in plaats van de vaste logica van de buitenunit.
 
-::: tip Beschikbaarheid
-De OpenAmber-defrost zit in de **bètaversie** van de firmware, via het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zit hij nog niet; daar ontdooit altijd de buitenunit zelf.
-:::
 
 ## Wie beslist: buitenunit of OpenAmber
 

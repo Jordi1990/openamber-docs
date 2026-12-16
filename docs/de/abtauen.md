@@ -8,9 +8,6 @@ Beim Heizen unter etwa 7 °C Außentemperatur kann sich Eis auf dem Verdampfer d
 
 OpenAmber hat dafür einen eigenen Abtau-Algorithmus. Er entscheidet selbst, wann die Außeneinheit abtaut, statt der festen Logik der Außeneinheit.
 
-::: tip Verfügbarkeit
-Das OpenAmber-Abtauen ist in der **Beta**-Firmware enthalten, über den [Beta-Kanal](./installation/firmware-flashen.html#updates-und-update-kanal). In der stabilen Version 0.9.3 fehlt es noch; dort taut immer die Außeneinheit selbst ab.
-:::
 
 ## Wer entscheidet: Außeneinheit oder OpenAmber
 

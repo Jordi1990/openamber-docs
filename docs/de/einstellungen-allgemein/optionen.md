@@ -15,9 +15,6 @@ Am Display: **Einstellungen › Allgemein › Optionen**
 
 ## Durchflussquelle wählen
 
-::: tip Verfügbarkeit
-Die Auswahl *Durchflussquelle* und die Durchflusskalibrierung sind in der **Beta**-Firmware enthalten, über den [Beta-Kanal](../installation/firmware-flashen.html#updates-und-update-kanal). In der stabilen Version 0.9.3 heißt diese Einstellung noch *Flow sensor aanwezig* (ein/aus) und die Kalibrierung *Flow sensor kalibratie*.
-:::
 
 | Quelle | Was du brauchst | Wie es funktioniert |
 | :-- | :-- | :-- |

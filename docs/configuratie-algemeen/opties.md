@@ -15,9 +15,6 @@ Op het display: **Instellingen › Algemeen › Opties**
 
 ## Debietbron kiezen
 
-::: tip Beschikbaarheid
-De keuze *Debietbron* en de flowkalibratie zitten in de **bètaversie** van de firmware, via het [bètakanaal](../installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 heet deze instelling nog *Flow sensor aanwezig* (aan/uit), en de kalibratie *Flow sensor kalibratie*.
-:::
 
 | Bron | Wat je nodig hebt | Hoe het werkt |
 | :-- | :-- | :-- |

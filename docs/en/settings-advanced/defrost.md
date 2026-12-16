@@ -35,9 +35,6 @@ How OpenAmber defrost works and when a humidity sensor helps is explained on [De
 
 </div>
 
-::: tip Availability
-OpenAmber defrost and the Humidity and Status tiles are in the **beta** firmware, via the [beta channel](../installation/flash-firmware.html#updating-and-update-channel). They are not yet in the stable release 0.9.3.
-:::
 
 | Setting | Options / range | Default | Home Assistant entity | Description |
 | :-- | :-- | :-- | :-- | :-- |

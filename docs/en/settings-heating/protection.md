@@ -8,9 +8,6 @@ On the display: **Settings › Heating › Protection**
 
 ![Settings › Heating › Protection](/images/instellingen/en/heating_beveiliging.jpg)
 
-::: tip Availability
-The maximum supply temperature limits and the heating curve shift are in the **beta** firmware, via the [beta channel](../installation/flash-firmware.html#updating-and-update-channel). They are not yet in the stable release 0.9.3.
-:::
 
 | Setting | Options / range | Default | Home Assistant entity | Description |
 | :-- | :-- | :-- | :-- | :-- |

@@ -35,9 +35,6 @@ Wie das OpenAmber-Abtauen funktioniert und wann ein Feuchtesensor hilft, steht u
 
 </div>
 
-::: tip Verfügbarkeit
-Das OpenAmber-Abtauen und die Kacheln Luftfeuchte und Status sind in der **Beta**-Firmware enthalten, über den [Beta-Kanal](../installation/firmware-flashen.html#updates-und-update-kanal). In der stabilen Version 0.9.3 fehlen sie noch.
-:::
 
 | Einstellung | Optionen / Bereich | Standard | Home-Assistant-Entität | Beschreibung |
 | :-- | :-- | :-- | :-- | :-- |

@@ -6,9 +6,6 @@ title: Maintenance
 
 For work on the installation, OpenAmber has a set of functions that belong together: a controlled stop of the heat pump, maintenance mode, and the routines that only run in maintenance mode (deaeration and flow calibration).
 
-::: tip Availability
-These functions are in the **beta** firmware. You get them via the [beta channel](./installation/flash-firmware.html#updating-and-update-channel).
-:::
 
 The order is always:
 

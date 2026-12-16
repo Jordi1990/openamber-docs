@@ -35,9 +35,6 @@ Hoe de OpenAmber-defrost werkt en wanneer een vochtigheidssensor helpt, staat op
 
 </div>
 
-::: tip Beschikbaarheid
-De OpenAmber-defrost en de tegels Luchtvochtigheid en Status zitten in de **bètaversie** van de firmware, via het [bètakanaal](../installatie/firmware-flashen.html#updaten-en-updatekanaal). In de stabiele release 0.9.3 zitten ze nog niet.
-:::
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |

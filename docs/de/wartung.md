@@ -6,9 +6,6 @@ title: Wartung
 
 Für Arbeiten an der Anlage hat OpenAmber einige zusammengehörige Funktionen: das kontrollierte Stoppen der Wärmepumpe, den Wartungsmodus und die Routinen, die nur im Wartungsmodus laufen (Entlüften und Durchflusskalibrierung).
 
-::: tip Verfügbarkeit
-Diese Funktionen sind in der **Beta**-Firmware enthalten. Du bekommst sie über den [Beta-Kanal](./installation/firmware-flashen.html#updates-und-update-kanal).
-:::
 
 Die Reihenfolge ist immer:
 

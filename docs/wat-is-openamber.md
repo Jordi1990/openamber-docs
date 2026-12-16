@@ -35,7 +35,7 @@ OpenAmber is gemaakt voor de **Itho Daalderop Amber 65, 95 en 120**. De firmware
 
 ## Stabiel en bèta
 
-OpenAmber heeft een stabiele versie en een bètaversie. Nieuwe functies komen eerst in de bèta. Staat er in deze documentatie bij een functie dat hij in de bètaversie zit, dan heb je het [bètakanaal](./installatie/firmware-flashen.html#updaten-en-updatekanaal) nodig om hem te gebruiken.
+OpenAmber heeft een stabiele versie en een bètaversie. Nieuwe functies komen eerst in de bèta.
 
 ## Is het iets voor mij?
 

@@ -23,7 +23,7 @@ On display builds OpenAmber can use Bluetooth LE temperature and humidity sensor
 | Setting | Options / range | Default | Home Assistant entity | Description |
 | :-- | :-- | :-- | :-- | :-- |
 | **Bluetooth** | On / Off | Off | `Bluetooth` | Turns on the Bluetooth receiver under [Connectivity › Bluetooth](../settings-connectivity/bluetooth.html). You manage pairing and found sensors on the same page. |
-| **Room temperature source** | Tr / BLE 1 / BLE 2 / BLE 3 / External | Tr | `Ruimtetemperatuur bron` | Which sensor supplies the room temperature for the internal thermostat: the display's wired Tr sensor, one of the three paired BLE sensors, or `External`: a value that Home Assistant provides (see below). `External` is available in the beta. In Home Assistant the option is called `Extern`. |
+| **Room temperature source** | Tr / BLE 1 / BLE 2 / BLE 3 / External | Tr | `Ruimtetemperatuur bron` | Which sensor supplies the room temperature for the internal thermostat: the display's wired Tr sensor, one of the three paired BLE sensors, or `External`: a value that Home Assistant provides (see below). In Home Assistant the option is called `Extern`. |
 | **Room temperature external** | -40 to 80 °C (step 0.1) | empty | `Ruimtetemperatuur extern` | The value for the `External` source. Fill it from Home Assistant with an automation. It is not saved: after a restart it is empty until Home Assistant sends a new value. |
 | **BLE sensor MAC** | MAC address | empty | – (display only) | The MAC address of the sensor in pairing slot 1 to 3. Sensors that have not sent anything for longer than the timeout are marked unreliable. |
 

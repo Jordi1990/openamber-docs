@@ -8,9 +8,6 @@ When heating below an outside temperature of about 7 °C, ice can grow on the ev
 
 OpenAmber has its own defrost algorithm for this. It decides itself when the outdoor unit defrosts, instead of the outdoor unit's fixed logic.
 
-::: tip Availability
-OpenAmber defrost is in the **beta** firmware, via the [beta channel](./installation/flash-firmware.html#updating-and-update-channel). It is not yet in the stable release 0.9.3; there the outdoor unit always defrosts on its own.
-:::
 
 ## Who decides: outdoor unit or OpenAmber
 

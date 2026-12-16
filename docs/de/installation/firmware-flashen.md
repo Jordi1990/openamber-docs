@@ -40,6 +40,6 @@ Mit dem **Update-Kanal** wählst du, welche Versionen dir angeboten werden:
 | :-- | :-- | :-- | :-- | :-- |
 | **Update-Kanal** | Stabil / Beta | Stabil | `Updatekanaal` | `Stabil` bietet nur finale Releases an. `Beta` bietet neue Versionen früher an, mit mehr Fehlerrisiko; sobald das finale Release da ist, bekommst du es auch im Beta-Kanal. Stellst du eine Beta zurück auf `Stabil`, bietet das Display **Stabile installieren** an, um zum neuesten stabilen Release zurückzukehren. |
 
-Neue Funktionen kommen zuerst in eine Beta und erst später in ein stabiles Release. Steht in dieser Dokumentation, dass eine Funktion in der Beta ist, brauchst du den Beta-Kanal, um sie zu nutzen.
+Neue Funktionen kommen zuerst in eine Beta und erst später in ein stabiles Release.
 
 Nächster Schritt: [Hardware anschließen](./hardware-anschliessen.html).

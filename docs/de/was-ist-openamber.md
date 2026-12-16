@@ -35,7 +35,7 @@ OpenAmber ist für die **Itho Daalderop Amber 65, 95 und 120** gemacht. Die Firm
 
 ## Stabil und Beta
 
-OpenAmber hat eine stabile und eine Beta-Version. Neue Funktionen kommen zuerst in die Beta. Steht in dieser Dokumentation bei einer Funktion, dass sie in der Beta ist, brauchst du den [Beta-Kanal](./installation/firmware-flashen.html#updates-und-update-kanal).
+OpenAmber hat eine stabile und eine Beta-Version. Neue Funktionen kommen zuerst in die Beta.
 
 ## Ist das etwas für mich?
 

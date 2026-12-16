@@ -23,7 +23,7 @@ Auf Display-Builds kann OpenAmber Bluetooth-LE-Temperatur- und Feuchtesensoren n
 | Einstellung | Optionen / Bereich | Standard | Home-Assistant-Entität | Beschreibung |
 | :-- | :-- | :-- | :-- | :-- |
 | **Bluetooth** | Ein / Aus | Aus | `Bluetooth` | Schaltet den Bluetooth-Empfänger unter [Verbindung › Bluetooth](../einstellungen-verbindung/bluetooth.html) ein. Kopplung und gefundene Sensoren verwaltest du auf derselben Seite. |
-| **Quelle Raumtemperatur** | Tr / BLE 1 / BLE 2 / BLE 3 / Extern | Tr | `Ruimtetemperatuur bron` | Welcher Sensor die Raumtemperatur für den internen Thermostat liefert: der verdrahtete Tr-Fühler des Displays, einer der drei gekoppelten BLE-Sensoren oder `Extern`: ein Wert, den Home Assistant liefert (siehe unten). `Extern` gibt es in der Beta. |
+| **Quelle Raumtemperatur** | Tr / BLE 1 / BLE 2 / BLE 3 / Extern | Tr | `Ruimtetemperatuur bron` | Welcher Sensor die Raumtemperatur für den internen Thermostat liefert: der verdrahtete Tr-Fühler des Displays, einer der drei gekoppelten BLE-Sensoren oder `Extern`: ein Wert, den Home Assistant liefert (siehe unten). |
 | **Raumtemperatur extern** | -40 bis 80 °C (Schritt 0,1) | leer | `Ruimtetemperatuur extern` | Der Wert für die Quelle `Extern`. Fülle ihn aus Home Assistant mit einer Automatisierung. Wird nicht gespeichert: Nach einem Neustart ist er leer, bis Home Assistant einen neuen Wert sendet. |
 | **BLE-Sensor-MAC** | MAC-Adresse | leer | – (nur am Display) | Die MAC-Adresse des Sensors in Kopplungsplatz 1 bis 3. Sensoren, die länger als das Timeout nichts gesendet haben, werden als unzuverlässig markiert. |
 

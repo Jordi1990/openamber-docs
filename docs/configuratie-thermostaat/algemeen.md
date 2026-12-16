@@ -23,7 +23,7 @@ Op display-builds kan OpenAmber temperatuur- en vochtigheidssensoren met Bluetoo
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Bluetooth** | Aan / Uit | Uit | `Bluetooth` | Zet de Bluetooth-ontvanger aan op [Connectiviteit › Bluetooth](../configuratie-connectiviteit/bluetooth.html). Sensorkoppeling en gevonden sensoren beheer je op dezelfde pagina. |
-| **Ruimtetemperatuur bron** | Tr / BLE 1 / BLE 2 / BLE 3 / Extern | Tr | `Ruimtetemperatuur bron` | Kiest welke sensor de ruimtetemperatuur voor de interne thermostaat levert: de bedrade Tr-sensor van het display, een van de drie gekoppelde BLE-sensoren, of `Extern`: een waarde die Home Assistant aanlevert (zie hieronder). `Extern` is beschikbaar in de bètaversie. |
+| **Ruimtetemperatuur bron** | Tr / BLE 1 / BLE 2 / BLE 3 / Extern | Tr | `Ruimtetemperatuur bron` | Kiest welke sensor de ruimtetemperatuur voor de interne thermostaat levert: de bedrade Tr-sensor van het display, een van de drie gekoppelde BLE-sensoren, of `Extern`: een waarde die Home Assistant aanlevert (zie hieronder). |
 | **Ruimtetemperatuur extern** | -40 t/m 80 °C (stap 0.1) | leeg | `Ruimtetemperatuur extern` | De waarde voor de bron `Extern`. Vul deze vanuit Home Assistant met een automatisering. Wordt niet opgeslagen: na een herstart is hij leeg tot Home Assistant een nieuwe waarde stuurt. |
 | **BLE sensor MAC** | MAC-adres | leeg | – (alleen op het display) | Het MAC-adres van de sensor in koppelslot 1 t/m 3. Sensoren die langer dan de timeout niets hebben uitgezonden, worden als onbetrouwbaar gemarkeerd. |
 

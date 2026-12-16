@@ -35,7 +35,7 @@ OpenAmber is made for the **Itho Daalderop Amber 65, 95 and 120**. The firmware 
 
 ## Stable and beta
 
-OpenAmber has a stable and a beta version. New features come to the beta first. If this documentation says a feature is in the beta, you need the [beta channel](./installation/flash-firmware.html#updating-and-update-channel) to use it.
+OpenAmber has a stable and a beta version. New features come to the beta first.
 
 ## Is it for me?
 

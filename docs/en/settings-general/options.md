@@ -15,9 +15,6 @@ On the display: **Settings › General › Options**
 
 ## Choosing the flow source
 
-::: tip Availability
-The *Flow source* choice and flow calibration are in the **beta** firmware, via the [beta channel](../installation/flash-firmware.html#updating-and-update-channel). In the stable release 0.9.3 this setting is still called *Flow sensor aanwezig* (on/off), and the calibration *Flow sensor kalibratie*.
-:::
 
 | Source | What you need | How it works |
 | :-- | :-- | :-- |
