@@ -10,7 +10,7 @@ OpenAmber ist eine Ersatzsteuerung für die Itho Daalderop Amber-Wärmepumpe. Si
 
 ## Für welche Wärmepumpen?
 
-OpenAmber ist für die **Itho Daalderop Amber 65, 95 und 120** gemacht. Die Firmware erkennt das Modell selbst über die Außeneinheit.
+OpenAmber ist für die **Itho Daalderop Amber 65, 95 und 120** gemacht. Auch die **HP-S**-Wärmepumpen werden unterstützt. Die Firmware erkennt das Modell selbst über die Außeneinheit. Bei einer HP-S-Außeneinheit behält OpenAmber die eigene Frequenztabelle der Einheit bei (siehe [Optimierungen Außeneinheit](./einstellungen-erweitert/kompressor.html)).
 
 ## Was bringt es dir?
 

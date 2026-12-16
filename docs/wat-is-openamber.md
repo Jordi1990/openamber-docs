@@ -10,7 +10,7 @@ OpenAmber is een vervangende regeling voor de Itho Daalderop Amber-warmtepomp. H
 
 ## Voor welke warmtepompen?
 
-OpenAmber is gemaakt voor de **Itho Daalderop Amber 65, 95 en 120**. De firmware herkent het model zelf via de buitenunit.
+OpenAmber is gemaakt voor de **Itho Daalderop Amber 65, 95 en 120**. Ook de **HP-S**-warmtepompen worden ondersteund. De firmware herkent het model zelf via de buitenunit. Bij een HP-S-buitenunit laat OpenAmber de eigen frequentietabel van de unit staan (zie [Buitenunit optimalisaties](./configuratie-geavanceerd/compressor.html)).
 
 ## Wat levert het je op?
 

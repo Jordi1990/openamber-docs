@@ -10,7 +10,7 @@ OpenAmber is a replacement controller for the Itho Daalderop Amber heat pump. It
 
 ## Which heat pumps?
 
-OpenAmber is made for the **Itho Daalderop Amber 65, 95 and 120**. The firmware detects the model itself through the outdoor unit.
+OpenAmber is made for the **Itho Daalderop Amber 65, 95 and 120**. The **HP-S** heat pumps are supported too. The firmware detects the model itself through the outdoor unit. On an HP-S outdoor unit OpenAmber keeps the unit's own frequency table (see [Outdoor unit optimisations](./settings-advanced/compressor.html)).
 
 ## What do you get?
 
