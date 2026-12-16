@@ -8,7 +8,13 @@ Op het display: **Instellingen › Energiebeheer › EEBUS**
 
 ![Instellingen › Energiebeheer › EEBUS](/images/instellingen/nl/energie_eebus.jpg)
 
-Met EEBUS praat OpenAmber rechtstreeks met een energiemanagementsysteem (CEM) op je netwerk, zonder bedrading en zonder Home Assistant. OpenAmber doet mee met deze EEBUS-functies:
+Met EEBUS praat OpenAmber rechtstreeks met een energiemanagementsysteem (CEM) op je netwerk, zonder bedrading en zonder Home Assistant.
+
+::: tip Ondersteund: evcc
+OpenAmber werkt met [evcc](https://evcc.io) als energiemanager. evcc kan de warmtepomp laten bufferen bij zonne-overschot en het verbruik begrenzen.
+:::
+
+OpenAmber doet mee met deze EEBUS-functies:
 
 | Functie | Wat het doet |
 | :-- | :-- |

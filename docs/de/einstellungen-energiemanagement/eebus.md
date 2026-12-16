@@ -8,7 +8,13 @@ Am Display: **Einstellungen › Energie › EEBUS**
 
 ![Einstellungen › Energie › EEBUS](/images/instellingen/de/energie_eebus.jpg)
 
-Mit EEBUS spricht OpenAmber direkt mit einem Energiemanagementsystem (CEM) in deinem Netzwerk, ohne Verdrahtung und ohne Home Assistant. OpenAmber unterstützt diese EEBUS-Anwendungsfälle:
+Mit EEBUS spricht OpenAmber direkt mit einem Energiemanagementsystem (CEM) in deinem Netzwerk, ohne Verdrahtung und ohne Home Assistant.
+
+::: tip Unterstützt: evcc
+OpenAmber funktioniert mit [evcc](https://evcc.io) als Energiemanager. evcc kann die Wärmepumpe bei Solarüberschuss Wärme puffern lassen und ihren Verbrauch begrenzen.
+:::
+
+OpenAmber unterstützt diese EEBUS-Anwendungsfälle:
 
 | Anwendungsfall | Was er macht |
 | :-- | :-- |

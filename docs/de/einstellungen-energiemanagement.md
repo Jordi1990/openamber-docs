@@ -12,7 +12,7 @@ Es gibt drei Wege der Ansteuerung. Alle f체hren zu denselben vier SG-Ready-Zust�
 | :-- | :-- | :-- |
 | **SG-Ready-Kontakte** | Zwei potenzialfreie Kontakte (SGA und SGB) an der Inneneinheit, zum Beispiel von einem Wechselrichter oder Energiemanager | Wenn dein Ger채t einen SG-Ready-Ausgang hat |
 | **Home Assistant** | Die Auswahl `SG-Ready modus`, zum Beispiel aus einer Automatisierung auf dynamische Tarife | Wenn du selbst automatisierst, ohne zus채tzliche Verdrahtung. Siehe [Beispiel 3](./home-assistant.html#beispiel-3-dynamische-tarife-mit-sg-modus-ohne-relais) |
-| **EEBUS** | Ein Energiemanagementsystem (CEM) wie evcc spricht 체ber das Netzwerk mit OpenAmber | Wenn du einen EEBUS-Energiemanager hast |
+| **EEBUS** | Ein Energiemanagementsystem (CEM) wie [evcc](https://evcc.io) (unterst체tzt) spricht 체ber das Netzwerk mit OpenAmber | Wenn du einen EEBUS-Energiemanager hast |
 
 Am Display findest du diese Einstellungen unter **Einstellungen > Energie**, mit den Kacheln **SG Ready** und **EEBUS**.
 

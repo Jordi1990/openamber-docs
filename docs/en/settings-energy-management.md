@@ -12,7 +12,7 @@ There are three ways to control it. All of them end up in the same four SG Ready
 | :-- | :-- | :-- |
 | **SG Ready contacts** | Two volt-free contacts (SGA and SGB) on the indoor unit, for example from an inverter or energy manager | If your equipment has an SG Ready output |
 | **Home Assistant** | The select `SG-Ready modus`, for example from an automation on dynamic tariffs | If you automate yourself, without extra wiring. See [example 3](./home-assistant.html#example-3-dynamic-tariffs-with-sg-mode-without-relays) |
-| **EEBUS** | An energy management system (CEM), such as evcc, talks to OpenAmber over the network | If you have an EEBUS energy manager |
+| **EEBUS** | An energy management system (CEM), such as [evcc](https://evcc.io) (supported), talks to OpenAmber over the network | If you have an EEBUS energy manager |
 
 On the display these settings are under **Settings > Energy management**, with the tiles **SG Ready** and **EEBUS**.
 
