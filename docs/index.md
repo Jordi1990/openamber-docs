@@ -37,18 +37,23 @@ footerHtml: true
 ## Zo begin je met OpenAmber
 
 <div class="start-steps">
-  <a class="start-step" href="./benodigdheden.html">
+  <a class="start-step" href="./wat-is-openamber.html">
     <span class="start-step-nr">1</span>
+    <h3>Wat is het?</h3>
+    <p>Wat OpenAmber doet, voor welke warmtepompen het is en wat het je oplevert.</p>
+  </a>
+  <a class="start-step" href="./benodigdheden.html">
+    <span class="start-step-nr">2</span>
     <h3>Wat schaf ik aan?</h3>
     <p>Kies je board en zie welke onderdelen en optionele sensoren je nodig hebt.</p>
   </a>
   <a class="start-step" href="./installatie.html">
-    <span class="start-step-nr">2</span>
+    <span class="start-step-nr">3</span>
     <h3>Installeren</h3>
     <p>Firmware flashen, het board aansluiten in de regelmodule en de eerste opstart.</p>
   </a>
   <a class="start-step" href="./configuratie.html">
-    <span class="start-step-nr">3</span>
+    <span class="start-step-nr">4</span>
     <h3>Configureren</h3>
     <p>Stel verwarmen, tapwater en de opties in die bij jouw installatie passen.</p>
   </a>

@@ -37,18 +37,23 @@ footerHtml: true
 ## How to get started with OpenAmber
 
 <div class="start-steps">
-  <a class="start-step" href="./what-you-need.html">
+  <a class="start-step" href="./what-is-openamber.html">
     <span class="start-step-nr">1</span>
+    <h3>What is it?</h3>
+    <p>What OpenAmber does, which heat pumps it is for and what you get.</p>
+  </a>
+  <a class="start-step" href="./what-you-need.html">
+    <span class="start-step-nr">2</span>
     <h3>What do I buy?</h3>
     <p>Choose your board and see which parts and optional sensors you need.</p>
   </a>
   <a class="start-step" href="./installation.html">
-    <span class="start-step-nr">2</span>
+    <span class="start-step-nr">3</span>
     <h3>Install</h3>
     <p>Flash the firmware, connect the board in the control module and start it up.</p>
   </a>
   <a class="start-step" href="./configuration.html">
-    <span class="start-step-nr">3</span>
+    <span class="start-step-nr">4</span>
     <h3>Configure</h3>
     <p>Set up heating, hot water and the options that fit your installation.</p>
   </a>
