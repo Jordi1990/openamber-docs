@@ -11,7 +11,7 @@ This page shows the minimum and maximum power and the efficiency (COP and EER) o
 The compressor of the outdoor unit runs in ten levels, each with its own frequency. In the original frequency table the lowest level is 36 Hz for heating and 30 Hz for cooling. OpenAmber sets the lowest level to 20 Hz in both cases. The heat pump can therefore modulate down further. In spring and autumn, when the house needs little heat, it can keep running longer instead of switching on and off all the time (short cycling).
 
 ::: warning Only with outdoor unit optimisations
-OpenAmber only writes its own frequency table to the outdoor unit if **Outdoor unit optimisations** is on (see [Advanced > Compressor](./settings-advanced.html#category-compressor)). This setting is on by default. If you turn it off, the original frequencies and the original minimum power apply. For HP-S outdoor units OpenAmber always skips the table.
+OpenAmber only writes its own frequency table to the outdoor unit if **Outdoor unit optimisations** is on (see [Advanced > Compressor](./settings-advanced/compressor.html)). This setting is on by default. If you turn it off, the original frequencies and the original minimum power apply. For HP-S outdoor units OpenAmber always skips the table.
 :::
 
 ### How to read the charts

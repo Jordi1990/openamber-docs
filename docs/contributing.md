@@ -15,7 +15,7 @@ OpenAmber is een communityproject. Hulp is altijd welkom, ook als je geen code s
 ## Zo help je mee
 
 - **Testen**: zet het updatekanaal op [Bèta](./installatie/firmware-flashen.html#updaten-en-updatekanaal) en meld wat je tegenkomt. Nieuwe functies komen eerst in de bèta.
-- **Analytics aanzetten**: met [Analytics versturen](./configuratie-algemeen.html#categorie-analytics) deel je anonieme meetgegevens. Die helpen om de regeling (zoals de defrost) te verbeteren voor alle Amber-modellen. Je ziet je eigen apparaat terug op het [dashboard](https://openamber.nl/devices).
+- **Analytics aanzetten**: met [Analytics versturen](./configuratie-algemeen/analytics.html) deel je anonieme meetgegevens. Die helpen om de regeling (zoals de defrost) te verbeteren voor alle Amber-modellen. Je ziet je eigen apparaat terug op het [dashboard](https://openamber.nl/devices).
 - **Documentatie verbeteren**: onder elke pagina staat de link *Bewerk deze pagina op GitHub*.
 - **Code**: pull requests zijn welkom op [GitHub](https://github.com/Jordi1990/openamber). De firmware is ESPHome-YAML met C++-regelaars in `src/openamber`.
 

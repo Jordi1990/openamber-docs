@@ -12,7 +12,11 @@ Every setting you see on the touchscreen is also available as an entity in Home 
 
 ## Overview of the settings pages
 
-The pages follow the tabs under **Settings** on the display. Click a category for its settings with explanations, defaults and Home Assistant entities:
+![Settings](/images/instellingen/en/overview.jpg)
+
+Each category has an overview page with the tiles on the display, and each tile has its own page with the settings, a screenshot, the defaults and the Home Assistant entities.
+
+The pages follow the tiles under **Settings** on the display. Click a category for its settings with explanations, defaults and Home Assistant entities:
 
 <div class="config-grid">
   <a class="config-card" href="./settings-general.html">
@@ -46,6 +50,10 @@ The pages follow the tabs under **Settings** on the display. Click a category fo
   <a class="config-card" href="./settings-energy-management.html">
     <h3>⚡ Energy management</h3>
     <p>SG Ready (contacts or Home Assistant) and EEBUS for energy management systems: buffer heat on solar surplus, throttle when the grid is congested.</p>
+  </a>
+  <a class="config-card" href="./settings-connectivity.html">
+    <h3>📶 Connectivity</h3>
+    <p>WiFi connection of the display and Bluetooth sensors for room temperature and outdoor humidity.</p>
   </a>
   <a class="config-card" href="./settings-advanced.html">
     <h3>🔧 Advanced</h3>

@@ -53,15 +53,15 @@ Met een vochtigheidssensor buiten kan OpenAmber uitrekenen hoeveel ijs er groeit
 
 - Na een ontdooicyclus wacht OpenAmber altijd minstens 30 minuten compressordraaitijd voor het om een nieuwe vraagt. Dat is ook de grens van de buitenunit zelf.
 - Start de buitenunit binnen 120 seconden geen ontdooicyclus nadat OpenAmber erom vroeg, dan stopt de regeling met de fout **TO10 - Defrost start timeout**. Zie [Problemen & FAQ](./troubleshooting.html#foutcodes-van-openamber).
-- Op het subtabblad **Status** kun je een ontdooicyclus handmatig forceren. Dat werkt alleen tijdens verwarmen met draaiende compressor en buiten de wachttijd van 30 minuten.
+- Op het tegel **Status** kun je een ontdooicyclus handmatig forceren. Dat werkt alleen tijdens verwarmen met draaiende compressor en buiten de wachttijd van 30 minuten.
 
 ## Vochtigheidssensor toevoegen
 
-Een vochtigheidssensor is optioneel. Zonder sensor werkt de OpenAmber-defrost met het adaptieve interval; met een sensor ontdooit hij gerichter. De bron kies je bij **Bron buitenvochtigheid** op het subtabblad **Algemeen** van Defrost. Dit kan alleen op de schermboards (Waveshare), niet op de Amber Control Module.
+Een vochtigheidssensor is optioneel. Zonder sensor werkt de OpenAmber-defrost met het adaptieve interval; met een sensor ontdooit hij gerichter. De bron kies je bij **Bron buitenvochtigheid** op het tegel **Algemeen** van Defrost. Dit kan alleen op de schermboards (Waveshare), niet op de Amber Control Module.
 
 ### Bluetooth-sensor
 
-1. Zet Bluetooth aan via **Instellingen > Connectiviteit > Bluetooth** en koppel de sensor. OpenAmber ondersteunt sensoren die ATC- (Xiaomi met ATC-firmware), BTHome- of SwitchBot-berichten uitzenden. Er zijn drie koppelplaatsen, die je deelt met een eventuele ruimtesensor.
+1. Zet Bluetooth aan via [Instellingen › Connectiviteit › Bluetooth](./configuratie-connectiviteit/bluetooth.html) en koppel de sensor. OpenAmber ondersteunt sensoren die ATC- (Xiaomi met ATC-firmware), BTHome- of SwitchBot-berichten uitzenden. Er zijn drie koppelplaatsen, die je deelt met een eventuele ruimtesensor.
 2. Kies de sensor bij **Bron buitenvochtigheid** (of in Home Assistant met de select *Luchtvochtigheid buiten bron*).
 
 ### Sensor uit Home Assistant
@@ -99,8 +99,8 @@ Vervang `sensor.buiten_luchtvochtigheid` door je eigen sensor, en controleer de 
 
 ## Instellingen
 
-Alle instellingen voor ontdooien staan in de tabel bij [Geavanceerd > Defrost](./configuratie-geavanceerd.html#categorie-defrost). Instelbaar is alleen wat het moment van ontdooien bepaalt: de defrost controle, het minimale interval, de drempel van de ijsteller en de grens Tp.
+Alle instellingen voor ontdooien staan in de tabel bij [Geavanceerd > Defrost](./configuratie-geavanceerd/defrost.html). Instelbaar is alleen wat het moment van ontdooien bepaalt: de defrost controle, het minimale interval, de drempel van de ijsteller en de grens Tp.
 
 ## Ontdooien via het tapwatervat
 
-Is het cv-water te koud om goed op te ontdooien, dan kan OpenAmber de warmte voor de ontdooiing uit het tapwatervat halen. Dat staat los van wie het moment bepaalt. Zie [Ontdooien via tapwatervat](./configuratie-tapwater.html#categorie-ontdooien).
+Is het cv-water te koud om goed op te ontdooien, dan kan OpenAmber de warmte voor de ontdooiing uit het tapwatervat halen. Dat staat los van wie het moment bepaalt. Zie [Ontdooien via tapwatervat](./configuratie-tapwater/ontdooien.html).

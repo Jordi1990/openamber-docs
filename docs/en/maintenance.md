@@ -59,7 +59,7 @@ The heating circuit (heating/cooling) is deaerated first. If a hot water tank is
 
 ## Flow calibration
 
-Without a flow sensor OpenAmber can still determine the flow. Flow calibration measures the flow at a number of pump levels, using the internal backup heater as a known heat source. The result is a pump curve that you can then choose as [Flow source](./settings-general.html#choosing-the-flow-source) (`Pump curve (flow calibration)`).
+Without a flow sensor OpenAmber can still determine the flow. Flow calibration measures the flow at a number of pump levels, using the internal backup heater as a known heat source. The result is a pump curve that you can then choose as [Flow source](./settings-general/options.html#choosing-the-flow-source) (`Pump curve (flow calibration)`).
 
 Start the calibration on the display under **Service > Maintenance > Flow calibration > Start**. The display shows the remaining time and, when done, the **Last result**.
 

@@ -59,7 +59,7 @@ Zuerst wird der Heizkreis (Heizen/Kühlen) entlüftet. Ist ein Warmwasserspeiche
 
 ## Durchflusskalibrierung
 
-Auch ohne Durchflusssensor kann OpenAmber den Durchfluss bestimmen. Die Durchflusskalibrierung misst den Durchfluss bei mehreren Pumpenstufen und nutzt dabei den internen Heizstab als bekannte Wärmequelle. Das Ergebnis ist eine Pumpenkennlinie, die du danach als [Durchflussquelle](./einstellungen-allgemein.html#durchflussquelle-wahlen) wählen kannst (`Pumpenkennlinie (Durchflusskalibrierung)`).
+Auch ohne Durchflusssensor kann OpenAmber den Durchfluss bestimmen. Die Durchflusskalibrierung misst den Durchfluss bei mehreren Pumpenstufen und nutzt dabei den internen Heizstab als bekannte Wärmequelle. Das Ergebnis ist eine Pumpenkennlinie, die du danach als [Durchflussquelle](./einstellungen-allgemein/optionen.html#durchflussquelle-wahlen) wählen kannst (`Pumpenkennlinie (Durchflusskalibrierung)`).
 
 Starte die Kalibrierung am Display unter **Service > Wartung > Durchflusskalibrierung > Starten**. Das Display zeigt die Restzeit und am Ende das **Letzte Ergebnis**.
 

@@ -53,15 +53,15 @@ With an outdoor humidity sensor, OpenAmber can calculate how much ice grows. The
 
 - After a defrost cycle, OpenAmber always waits at least 30 minutes of compressor run time before it asks for a new one. That is also the outdoor unit's own limit.
 - If the outdoor unit does not start a defrost within 120 seconds after OpenAmber asked for it, control stops with the error **TO10 - Defrost start timeout**. See [Troubleshooting & FAQ](./troubleshooting.html#openamber-error-codes).
-- On the **Status** subtab you can force a defrost cycle by hand. That only works while heating with the compressor running and outside the 30-minute waiting time.
+- On the **Status** tile you can force a defrost cycle by hand. That only works while heating with the compressor running and outside the 30-minute waiting time.
 
 ## Adding a humidity sensor
 
-A humidity sensor is optional. Without a sensor, OpenAmber defrost works with the adaptive interval; with a sensor it defrosts more precisely. You choose the source under **Outdoor humidity source** on the **General** subtab of Defrost. This is only possible on the screen boards (Waveshare), not on the Amber Control Module.
+A humidity sensor is optional. Without a sensor, OpenAmber defrost works with the adaptive interval; with a sensor it defrosts more precisely. You choose the source under **Outdoor humidity source** on the **General** tile of Defrost. This is only possible on the screen boards (Waveshare), not on the Amber Control Module.
 
 ### Bluetooth sensor
 
-1. Turn on Bluetooth under **Settings > Connectivity > Bluetooth** and pair the sensor. OpenAmber supports sensors that send ATC (Xiaomi with ATC firmware), BTHome or SwitchBot advertisements. There are three pairing slots, shared with a room sensor if you use one.
+1. Turn on Bluetooth under [Settings › Connectivity › Bluetooth](./settings-connectivity/bluetooth.html) and pair the sensor. OpenAmber supports sensors that send ATC (Xiaomi with ATC firmware), BTHome or SwitchBot advertisements. There are three pairing slots, shared with a room sensor if you use one.
 2. Select the sensor under **Outdoor humidity source** (or in Home Assistant with the select *Luchtvochtigheid buiten bron*).
 
 ### Sensor from Home Assistant
@@ -99,8 +99,8 @@ Replace `sensor.outdoor_humidity` with your own sensor, and check OpenAmber's en
 
 ## Settings
 
-All defrost settings are in the table under [Advanced > Defrost](./settings-advanced.html#category-defrost). Only what decides the moment of defrosting can be set: defrost control, the minimum interval, the ice counter threshold and the Tp limit.
+All defrost settings are in the table under [Advanced > Defrost](./settings-advanced/defrost.html). Only what decides the moment of defrosting can be set: defrost control, the minimum interval, the ice counter threshold and the Tp limit.
 
 ## Defrosting from the hot water tank
 
-If the heating water is too cold to defrost well, OpenAmber can take the heat for the defrost from the hot water tank. That is separate from who picks the moment. See [Defrost from DHW tank](./settings-hot-water.html#category-defrosting).
+If the heating water is too cold to defrost well, OpenAmber can take the heat for the defrost from the hot water tank. That is separate from who picks the moment. See [Defrost from DHW tank](./settings-hot-water/defrosting.html).

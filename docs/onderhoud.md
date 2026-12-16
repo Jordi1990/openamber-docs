@@ -59,7 +59,7 @@ Eerst wordt het cv-circuit (verwarmen/koelen) ontlucht. Is er een tapwatervat aa
 
 ## Flowkalibratie
 
-Zonder flowsensor kan OpenAmber het debiet toch bepalen. De flowkalibratie meet het debiet bij een aantal pompstanden met het interne backup-element als bekende warmtebron. Het resultaat is een pompcurve die je daarna als [Debietbron](./configuratie-algemeen.html#debietbron-kiezen) kunt kiezen (`Pompcurve (flowkalibratie)`).
+Zonder flowsensor kan OpenAmber het debiet toch bepalen. De flowkalibratie meet het debiet bij een aantal pompstanden met het interne backup-element als bekende warmtebron. Het resultaat is een pompcurve die je daarna als [Debietbron](./configuratie-algemeen/opties.html#debietbron-kiezen) kunt kiezen (`Pompcurve (flowkalibratie)`).
 
 Start de kalibratie op het display via **Service > Onderhoud > Flowkalibratie > Starten**. Het display toont de resterende tijd en na afloop het **Laatste resultaat**.
 

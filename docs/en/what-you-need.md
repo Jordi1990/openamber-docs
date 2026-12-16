@@ -40,7 +40,7 @@ A network (WiFi, or Ethernet on the P4 board) is not needed for the control itse
 | **Home Assistant** | History, graphs and automations. Not needed for basic operation, but strongly recommended. | [Home Assistant integration](./home-assistant.html) |
 | **Bluetooth sensor outdoors** (temperature and humidity) | Gives the [OpenAmber defrost](./defrost.html) the outdoor humidity, so it can calculate how much ice grows. Works with sensors that broadcast ATC, BTHome or SwitchBot messages. An outdoor sensor you already have in Home Assistant works too. Both only on the screen boards, not on the Amber Control Module. | [Defrost](./defrost.html#adding-a-humidity-sensor) |
 | **Bluetooth sensor indoors** | Room temperature for the internal thermostat, if the display doesn't hang in the living room. A sensor from Home Assistant works too (only on the screen boards). | [Thermostat](./settings-thermostat.html) |
-| **Flow sensor** | Accurate flow, thermal power and COP. Without a flow sensor the flow calibration can make a pump curve. | [Flow source](./settings-general.html#choosing-the-flow-source) |
+| **Flow sensor** | Accurate flow, thermal power and COP. Without a flow sensor the flow calibration can make a pump curve. | [Flow source](./settings-general/options.html#choosing-the-flow-source) |
 | **Energy management system** (EEBUS) | For example let evcc make the heat pump buffer heat on surplus solar, or throttle it. | [Energy management](./settings-energy-management.html) |
 
 ## Next step

@@ -53,15 +53,15 @@ Mit einem Außenfeuchtesensor kann OpenAmber berechnen, wie viel Eis wächst. Je
 
 - Nach einem Abtauzyklus wartet OpenAmber immer mindestens 30 Minuten Kompressorlaufzeit, bevor es einen neuen anfordert. Das ist auch die Grenze der Außeneinheit selbst.
 - Startet die Außeneinheit nicht innerhalb von 120 Sekunden nach der Anforderung einen Abtauzyklus, stoppt die Regelung mit der Störung **TO10 - Zeitüberschreitung Abtaustart**. Siehe [Probleme & FAQ](./fehlerbehebung.html#fehlercodes-von-openamber).
-- Im Unterreiter **Status** kannst du einen Abtauzyklus von Hand erzwingen. Das geht nur im Heizbetrieb bei laufendem Kompressor und außerhalb der Wartezeit von 30 Minuten.
+- In der Kachel **Status** kannst du einen Abtauzyklus von Hand erzwingen. Das geht nur im Heizbetrieb bei laufendem Kompressor und außerhalb der Wartezeit von 30 Minuten.
 
 ## Feuchtesensor hinzufügen
 
-Ein Feuchtesensor ist optional. Ohne Sensor arbeitet das OpenAmber-Abtauen mit dem adaptiven Intervall; mit Sensor taut es gezielter ab. Die Quelle wählst du unter **Quelle Außenfeuchte** im Unterreiter **Allgemein** von Abtauen. Das geht nur auf den Bildschirm-Boards (Waveshare), nicht auf dem Amber Control Module.
+Ein Feuchtesensor ist optional. Ohne Sensor arbeitet das OpenAmber-Abtauen mit dem adaptiven Intervall; mit Sensor taut es gezielter ab. Die Quelle wählst du unter **Quelle Außenfeuchte** in der Kachel **Allgemein** von Abtauen. Das geht nur auf den Bildschirm-Boards (Waveshare), nicht auf dem Amber Control Module.
 
 ### Bluetooth-Sensor
 
-1. Schalte Bluetooth unter **Einstellungen > Verbindung > Bluetooth** ein und koppel den Sensor. OpenAmber unterstützt Sensoren, die ATC- (Xiaomi mit ATC-Firmware), BTHome- oder SwitchBot-Nachrichten senden. Es gibt drei Kopplungsplätze, die du mit einem eventuellen Raumsensor teilst.
+1. Schalte Bluetooth unter [Einstellungen › Verbindung › Bluetooth](./einstellungen-verbindung/bluetooth.html) ein und koppel den Sensor. OpenAmber unterstützt Sensoren, die ATC- (Xiaomi mit ATC-Firmware), BTHome- oder SwitchBot-Nachrichten senden. Es gibt drei Kopplungsplätze, die du mit einem eventuellen Raumsensor teilst.
 2. Wähle den Sensor unter **Quelle Außenfeuchte** (oder in Home Assistant mit der Auswahl *Luchtvochtigheid buiten bron*).
 
 ### Sensor aus Home Assistant
@@ -99,8 +99,8 @@ Ersetze `sensor.aussen_luftfeuchte` durch deinen eigenen Sensor und prüfe die E
 
 ## Einstellungen
 
-Alle Abtaueinstellungen stehen in der Tabelle unter [Erweitert > Abtauen](./einstellungen-erweitert.html#kategorie-abtauen). Einstellbar ist nur, was den Abtauzeitpunkt bestimmt: die Abtausteuerung, das minimale Intervall, die Schwelle des Eiszählers und die Tp-Grenze.
+Alle Abtaueinstellungen stehen in der Tabelle unter [Erweitert > Abtauen](./einstellungen-erweitert/abtauen.html). Einstellbar ist nur, was den Abtauzeitpunkt bestimmt: die Abtausteuerung, das minimale Intervall, die Schwelle des Eiszählers und die Tp-Grenze.
 
 ## Abtauen über den Warmwasserspeicher
 
-Ist das Heizungswasser zu kalt zum guten Abtauen, kann OpenAmber die Wärme für das Abtauen aus dem Warmwasserspeicher holen. Das ist unabhängig davon, wer den Zeitpunkt bestimmt. Siehe [Abtauen über Warmwasserspeicher](./einstellungen-warmwasser.html#kategorie-abtauen).
+Ist das Heizungswasser zu kalt zum guten Abtauen, kann OpenAmber die Wärme für das Abtauen aus dem Warmwasserspeicher holen. Das ist unabhängig davon, wer den Zeitpunkt bestimmt. Siehe [Abtauen über Warmwasserspeicher](./einstellungen-warmwasser/abtauen.html).

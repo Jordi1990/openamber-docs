@@ -10,6 +10,17 @@ Met de koelfunctie kan de warmtepomp met OpenAmber het afgiftesysteem (bijv. vlo
 Bij het koelen via vloerverwarming mag de aanvoertemperatuur nooit onder het dauwpunt zakken. Stel bij vloerkoeling de doeltemperatuur **nooit lager in dan 18 °C**, tenzij een gecertificeerde dauwpuntbewaker is geïnstalleerd die de circulatie tijdig onderbreekt!
 :::
 
+![Instellingen › Koelen](/images/instellingen/nl/cooling.jpg)
+
+## Onderdelen
+
+Tik op het display op een tegel om de instellingen te openen. Elke tegel heeft hieronder een eigen pagina:
+
+- [Algemeen](./configuratie-koelen/algemeen.html)
+- [Setpoint](./configuratie-koelen/setpoint.html)
+
+---
+
 ## Werkwijze voor veilig inregelen
 
 Volg bij het inregelen van de koelfunctie deze volgorde:
@@ -19,28 +30,3 @@ Volg bij het inregelen van de koelfunctie deze volgorde:
 3. Stem start- en stopdelta op elkaar af om pendelen te voorkomen.
 4. Begrens het compressorvermogen om te snelle temperatuurschommelingen te dempen.
 5. Pas eventueel de koel-PID aan in het geavanceerde menu bij overmatige schommelingen.
-
----
-
-## Categorie: Algemeen
-
-![Koelen algemeen](/images/instellingen-koelen-algemeen.jpg)
-
-| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
-| :-- | :-- | :-- | :-- | :-- |
-| **Koelen toegestaan** | Aan / Uit | Aan | `Koelen toegestaan` | Hoofdschakelaar voor de koelfunctie. Zolang deze uit staat, wordt koelvraag (intern of extern signaal) genegeerd. Staat standaard aan; zet hem uit als je installatie niet mag koelen, bijvoorbeeld zonder dauwpuntbeveiliging. Koeling is daarnaast alleen actief wanneer er geen fouten zijn, SG Ready niet blokkeert en er geen verwarmingsvraag is. |
-| **Koelen vermogen** | Beperkt / Zeer laag / Laag / Gemiddeld / Verhoogd / Hoog / Maximaal | Maximaal | `Koelen vermogen` | Begrenzing van het maximale compressorvermogen tijdens koelen. Een te hoge stand kan leiden tot snelle onderschrijding van de condensatiegrens en korte cycli; een te lage stand geeft trage koeling. |
-| **Start delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 3.0 °C | `Compressor start delta koelen` | Aantal graden dat de watertemperatuur boven het actieve koelsetpoint moet stijgen voordat de compressor start. |
-| **Stop delta (°C)** | 0.1 t/m 10.0 °C (stap 0.1) | 5.0 °C | `Compressor stop delta koelen` | Aantal graden dat de watertemperatuur onder het koelsetpoint mag zakken voordat de compressor stopt. |
-
----
-
-## Categorie: Setpoint
-
-![Koelen setpoint](/images/instellingen-koelen-setpoint.jpg)
-
-| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
-| :-- | :-- | :-- | :-- | :-- |
-| **Koelmodus** | Intern setpoint / Extern setpoint | Intern setpoint | `Koelmodus` | Keuze tussen interne vaste temperatuurregeling of externe sturing via Home Assistant. Gebruik `Intern setpoint` voor een eenvoudige, autonome opstelling en `Extern setpoint` voor geavanceerde regelingen (bijvoorbeeld dynamisch net boven het actuele dauwpunt). |
-| **Setpoint (°C)** | 5 t/m 25 °C (stap 1) | 7 °C | `Koelen setpoint` | Doeltemperatuur van het koelwater bij interne koelmodus. **Waarschuwing:** de fabriekswaarde van 7 °C is uitsluitend bedoeld voor fancoils. Verhoog dit bij vloerkoeling direct naar minimaal 18 °C! |
-| **Extern setpoint (°C)** | 15 t/m 45 °C (stap 1) | 30 °C | `Handmatig setpoint Cv-aanvoertemperatuur` | Actieve aanvoertemperatuur wanneer koelmodus op *Extern setpoint* staat. Wordt typisch aangestuurd via Home Assistant-automatiseringen op basis van buitentemperatuur of relatieve luchtvochtigheid in de woning. |

@@ -39,8 +39,8 @@ Een netwerk (WiFi, of ethernet bij het P4-board) is niet nodig voor de regeling 
 | :-- | :-- | :-- |
 | **Home Assistant** | Historie, grafieken en automatiseringen. Niet nodig voor de basiswerking, wel sterk aanbevolen. | [Integratie met Home Assistant](./home-assistant.html) |
 | **Bluetooth-sensor buiten** (temperatuur en vochtigheid) | Geeft de [OpenAmber-defrost](./defrost.html) de buitenluchtvochtigheid, zodat die kan uitrekenen hoeveel ijs er groeit. Werkt met sensoren die ATC-, BTHome- of SwitchBot-berichten uitzenden. Heb je al een buitensensor in Home Assistant, dan kun je die ook gebruiken. Beide kan alleen op de schermboards, niet op de Amber Control Module. | [Defrost](./defrost.html#vochtigheidssensor-toevoegen) |
-| **Bluetooth-sensor binnen** | Ruimtetemperatuur voor de interne thermostaat, als het display niet in de woonkamer hangt. Ook hier kan een sensor uit Home Assistant (alleen op de schermboards). | [Thermostaat](./configuratie-thermostaat.html#categorie-ruimtetemperatuur-bron-ble-sensoren-of-home-assistant) |
-| **Flowsensor** | Nauwkeurig debiet, thermisch vermogen en COP. Zonder flowsensor kan de flowkalibratie een pompcurve maken. | [Debietbron kiezen](./configuratie-algemeen.html#debietbron-kiezen) |
+| **Bluetooth-sensor binnen** | Ruimtetemperatuur voor de interne thermostaat, als het display niet in de woonkamer hangt. Ook hier kan een sensor uit Home Assistant (alleen op de schermboards). | [Thermostaat](./configuratie-thermostaat/algemeen.html#ruimtetemperatuur-bron-ble-sensoren-of-home-assistant) |
+| **Flowsensor** | Nauwkeurig debiet, thermisch vermogen en COP. Zonder flowsensor kan de flowkalibratie een pompcurve maken. | [Debietbron kiezen](./configuratie-algemeen/opties.html#debietbron-kiezen) |
 | **Energiemanagementsysteem** (EEBUS) | Laat bijvoorbeeld evcc de warmtepomp laten bufferen bij zonne-overschot of afremmen. | [Energiebeheer](./configuratie-smartgrid.html) |
 
 ## Volgende stap

@@ -11,7 +11,7 @@ Op deze pagina staan het minimale en maximale vermogen en het rendement (COP en 
 De compressor van de buitenunit draait in tien standen, elk met een eigen frequentie. In de originele frequentietabel is de laagste stand bij verwarmen 36 Hz en bij koelen 30 Hz. OpenAmber zet de laagste stand in beide gevallen op 20 Hz. De warmtepomp kan daardoor verder terugmoduleren. In het voorjaar en najaar, als het huis weinig warmte vraagt, kan hij dan langer achter elkaar doordraaien in plaats van steeds aan en uit te gaan (pendelen).
 
 ::: warning Alleen met Buitenunit optimalisaties
-OpenAmber schrijft de eigen frequentietabel alleen naar de buitenunit als **Buitenunit optimalisaties** aan staat (zie [Geavanceerd > Compressor](./configuratie-geavanceerd.html#categorie-compressor)). Standaard staat die instelling aan. Zet je hem uit, dan gelden de originele frequenties en het originele minimumvermogen. Bij HP-S-buitenunits slaat OpenAmber de tabel altijd over.
+OpenAmber schrijft de eigen frequentietabel alleen naar de buitenunit als **Buitenunit optimalisaties** aan staat (zie [Geavanceerd > Compressor](./configuratie-geavanceerd/compressor.html)). Standaard staat die instelling aan. Zet je hem uit, dan gelden de originele frequenties en het originele minimumvermogen. Bij HP-S-buitenunits slaat OpenAmber de tabel altijd over.
 :::
 
 ### Zo lees je de grafieken

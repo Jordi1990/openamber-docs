@@ -12,7 +12,11 @@ Jede Einstellung auf dem Touchscreen steht auch in Home Assistant als Entität z
 
 ## Übersicht der Einstellungsseiten
 
-Die Seiten folgen den Reitern unter **Einstellungen** auf dem Display. Klicke auf eine Kategorie für ihre Einstellungen mit Erklärung, Standardwerten und Home-Assistant-Entitäten:
+![Einstellungen](/images/instellingen/de/overview.jpg)
+
+Jede Kategorie hat eine Übersichtsseite mit den Kacheln am Display, und jede Kachel hat eine eigene Seite mit den Einstellungen, einem Bildschirmfoto, den Standardwerten und den Home-Assistant-Entitäten.
+
+Die Seiten folgen den Kacheln unter **Einstellungen** auf dem Display. Klicke auf eine Kategorie für ihre Einstellungen mit Erklärung, Standardwerten und Home-Assistant-Entitäten:
 
 <div class="config-grid">
   <a class="config-card" href="./einstellungen-allgemein.html">
@@ -46,6 +50,10 @@ Die Seiten folgen den Reitern unter **Einstellungen** auf dem Display. Klicke au
   <a class="config-card" href="./einstellungen-energiemanagement.html">
     <h3>⚡ Energiemanagement</h3>
     <p>SG Ready (Kontakte oder Home Assistant) und EEBUS für Energiemanagementsysteme: bei PV-Überschuss puffern, bei Netzengpass drosseln.</p>
+  </a>
+  <a class="config-card" href="./einstellungen-verbindung.html">
+    <h3>📶 Verbindung</h3>
+    <p>WLAN-Verbindung des Displays und Bluetooth-Sensoren für Raumtemperatur und Außenluftfeuchte.</p>
   </a>
   <a class="config-card" href="./einstellungen-erweitert.html">
     <h3>🔧 Erweitert</h3>

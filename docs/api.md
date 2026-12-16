@@ -18,9 +18,9 @@ OpenAmber praat via Modbus RTU (RS485) met de binnenunit (adres 11) en de buiten
 | :-- | :-- | :-- | :-- |
 | 1108, 1109, 1110 | Binnenunit | Relais boilerelement (niet meer gebruikt), backupelement en CV-signaal (Com/CV) | [Bijverwarmen](./configuratie-bijverwarmen.html) |
 | 1211, 1220 | Binnenunit | SG Ready-contacten A en B | [Energiebeheer](./configuratie-smartgrid.html) |
-| 3236–3238 | Buitenunit | Bodemplaatverwarming | [Geavanceerd > Bodemplaat](./configuratie-geavanceerd.html#categorie-bodemplaat) |
+| 3236–3238 | Buitenunit | Bodemplaatverwarming | [Geavanceerd > Bodemplaat](./configuratie-geavanceerd/bodemplaatverwarming.html) |
 | 3274 | Buitenunit | Wie het ontdooien bepaalt (buitenunit of OpenAmber) | [Ontdooien](./defrost.html) |
-| 3276–3278, 3336–3338 | Buitenunit | Start- en stoptemperaturen en maximale duur van de defrost | [Geavanceerd > Defrost](./configuratie-geavanceerd.html#defrost-van-de-buitenunit-subtabbladen-starttemperaturen-unit-en-einde-defrost) |
-| 3301–3328 | Buitenunit | Ventilatortoerentallen | [Geavanceerd > Ventilator](./configuratie-geavanceerd.html#categorie-ventilator) |
+| 3276–3278, 3336–3338 | Buitenunit | Start- en stoptemperaturen en maximale duur van de defrost | [Geavanceerd > Defrost](./configuratie-geavanceerd/defrost.html#defrost-van-de-buitenunit) |
+| 3301–3328 | Buitenunit | Ventilatortoerentallen | [Geavanceerd > Ventilator](./configuratie-geavanceerd/ventilator.html) |
 
 Op het display kun je onder **Service > EEPROM** de EEPROM-parameters van de buitenunit uitlezen en dumpen (ook met de knop *Dump EEPROM parameters* in Home Assistant).

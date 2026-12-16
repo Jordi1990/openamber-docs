@@ -12,7 +12,11 @@ Alle instellingen die op het touchscreen zichtbaar zijn, zijn ook in Home Assist
 
 ## Overzicht van de systeempagina's
 
-De pagina's volgen de tabbladen onder **Instellingen** op het display. Klik op een categorie voor de instellingen met toelichting, standaardwaarden en Home Assistant-entiteiten:
+![Instellingen](/images/instellingen/nl/overview.jpg)
+
+Elke categorie heeft een overzichtspagina met de tegels op het display, en per tegel een eigen pagina met de instellingen, een schermafbeelding, de standaardwaarden en de Home Assistant-entiteiten.
+
+De pagina's volgen de tegels onder **Instellingen** op het display. Klik op een categorie voor de instellingen met toelichting, standaardwaarden en Home Assistant-entiteiten:
 
 <div class="config-grid">
   <a class="config-card" href="./configuratie-algemeen.html">
@@ -46,6 +50,10 @@ De pagina's volgen de tabbladen onder **Instellingen** op het display. Klik op e
   <a class="config-card" href="./configuratie-smartgrid.html">
     <h3>⚡ Energiebeheer</h3>
     <p>SG Ready (contacten of Home Assistant) en EEBUS voor energiemanagementsystemen: bufferen bij zonne-overschot, afremmen als het net vol is.</p>
+  </a>
+  <a class="config-card" href="./configuratie-connectiviteit.html">
+    <h3>📶 Connectiviteit</h3>
+    <p>WiFi-verbinding van het display en Bluetooth-sensoren voor ruimtetemperatuur en buitenluchtvochtigheid.</p>
   </a>
   <a class="config-card" href="./configuratie-geavanceerd.html">
     <h3>🔧 Geavanceerd</h3>

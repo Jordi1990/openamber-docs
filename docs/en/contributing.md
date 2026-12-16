@@ -15,7 +15,7 @@ OpenAmber is a community project. Help is always welcome, also if you don't writ
 ## How you can help
 
 - **Testing**: set the update channel to [Beta](./installation/flash-firmware.html#updating-and-update-channel) and report what you run into. New features land in the beta first.
-- **Turn on analytics**: with [Send analytics](./settings-general.html#category-analytics) you share anonymous measurements. They help improve the control (such as defrost) for all Amber models. You can see your own device on the [dashboard](https://openamber.nl/devices).
+- **Turn on analytics**: with [Send analytics](./settings-general/analytics.html) you share anonymous measurements. They help improve the control (such as defrost) for all Amber models. You can see your own device on the [dashboard](https://openamber.nl/devices).
 - **Improve the documentation**: below every page is the link *Edit this page on GitHub*.
 - **Code**: pull requests are welcome on [GitHub](https://github.com/Jordi1990/openamber). The firmware is ESPHome YAML with C++ controllers in `src/openamber`.
 

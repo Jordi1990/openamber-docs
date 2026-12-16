@@ -15,7 +15,7 @@ OpenAmber ist ein Community-Projekt. Hilfe ist immer willkommen, auch wenn du ke
 ## So hilfst du mit
 
 - **Testen**: Stelle den Update-Kanal auf [Beta](./installation/firmware-flashen.html#updates-und-update-kanal) und melde, worauf du stößt. Neue Funktionen kommen zuerst in die Beta.
-- **Analytics einschalten**: Mit [Analytics senden](./einstellungen-allgemein.html#kategorie-analytics) teilst du anonyme Messdaten. Sie helfen, die Regelung (etwa das Abtauen) für alle Amber-Modelle zu verbessern. Dein eigenes Gerät siehst du im [Dashboard](https://openamber.nl/devices).
+- **Analytics einschalten**: Mit [Analytics senden](./einstellungen-allgemein/analytics.html) teilst du anonyme Messdaten. Sie helfen, die Regelung (etwa das Abtauen) für alle Amber-Modelle zu verbessern. Dein eigenes Gerät siehst du im [Dashboard](https://openamber.nl/devices).
 - **Dokumentation verbessern**: Unter jeder Seite steht der Link *Diese Seite auf GitHub bearbeiten*.
 - **Code**: Pull Requests sind auf [GitHub](https://github.com/Jordi1990/openamber) willkommen. Die Firmware besteht aus ESPHome-YAML mit C++-Reglern in `src/openamber`.
 

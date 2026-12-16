@@ -40,7 +40,7 @@ Ein Netzwerk (WLAN, oder Ethernet beim P4-Board) ist für die Regelung selbst ni
 | **Home Assistant** | Verlauf, Diagramme und Automatisierungen. Für den Grundbetrieb nicht nötig, aber sehr empfohlen. | [Home-Assistant-Integration](./home-assistant.html) |
 | **Bluetooth-Sensor außen** (Temperatur und Feuchte) | Gibt dem [OpenAmber-Abtauen](./abtauen.html) die Außenluftfeuchte, damit es berechnen kann, wie viel Eis wächst. Funktioniert mit Sensoren, die ATC-, BTHome- oder SwitchBot-Nachrichten senden. Ein Außensensor, den du schon in Home Assistant hast, geht auch. Beides nur bei den Bildschirm-Boards, nicht beim Amber Control Module. | [Abtauen](./abtauen.html#feuchtesensor-hinzufugen) |
 | **Bluetooth-Sensor innen** | Raumtemperatur für das interne Thermostat, wenn das Display nicht im Wohnzimmer hängt. Ein Sensor aus Home Assistant geht auch (nur bei den Bildschirm-Boards). | [Thermostat](./einstellungen-thermostat.html) |
-| **Durchflusssensor** | Genauer Durchfluss, thermische Leistung und COP. Ohne Durchflusssensor kann die Durchflusskalibrierung eine Pumpenkurve erstellen. | [Durchflussquelle](./einstellungen-allgemein.html#durchflussquelle-wahlen) |
+| **Durchflusssensor** | Genauer Durchfluss, thermische Leistung und COP. Ohne Durchflusssensor kann die Durchflusskalibrierung eine Pumpenkurve erstellen. | [Durchflussquelle](./einstellungen-allgemein/optionen.html#durchflussquelle-wahlen) |
 | **Energiemanagementsystem** (EEBUS) | Zum Beispiel evcc die Wärmepumpe bei Solarüberschuss Wärme puffern lassen oder sie drosseln. | [Energiemanagement](./einstellungen-energiemanagement.html) |
 
 ## Nächster Schritt

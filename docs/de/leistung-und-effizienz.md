@@ -11,7 +11,7 @@ Auf dieser Seite stehen minimale und maximale Leistung sowie die Effizienz (COP 
 Der Kompressor der Außeneinheit läuft in zehn Stufen, jede mit eigener Frequenz. In der originalen Frequenztabelle liegt die niedrigste Stufe beim Heizen bei 36 Hz und beim Kühlen bei 30 Hz. OpenAmber setzt die niedrigste Stufe in beiden Fällen auf 20 Hz. Die Wärmepumpe kann dadurch weiter herunter modulieren. Im Frühjahr und Herbst, wenn das Haus wenig Wärme braucht, kann sie so länger durchlaufen, statt ständig an- und auszugehen (Takten).
 
 ::: warning Nur mit Optimierungen Außeneinheit
-OpenAmber schreibt die eigene Frequenztabelle nur in die Außeneinheit, wenn **Optimierungen Außeneinheit** eingeschaltet ist (siehe [Erweitert > Kompressor](./einstellungen-erweitert.html#kategorie-kompressor)). Standardmäßig ist diese Einstellung an. Schaltest du sie aus, gelten die originalen Frequenzen und die originale Mindestleistung. Bei HP-S-Außeneinheiten überspringt OpenAmber die Tabelle immer.
+OpenAmber schreibt die eigene Frequenztabelle nur in die Außeneinheit, wenn **Optimierungen Außeneinheit** eingeschaltet ist (siehe [Erweitert > Kompressor](./einstellungen-erweitert/kompressor.html)). Standardmäßig ist diese Einstellung an. Schaltest du sie aus, gelten die originalen Frequenzen und die originale Mindestleistung. Bei HP-S-Außeneinheiten überspringt OpenAmber die Tabelle immer.
 :::
 
 ### So liest du die Diagramme
