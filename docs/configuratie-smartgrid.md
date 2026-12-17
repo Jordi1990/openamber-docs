@@ -11,7 +11,7 @@ Er zijn drie manieren om dat aan te sturen. Ze komen allemaal uit op dezelfde vi
 | Aansturing | Hoe | Voor wie |
 | :-- | :-- | :-- |
 | **SG Ready-contacten** | Twee potentiaalvrije contacten (SGA en SGB) op de binnenunit, bijvoorbeeld van een omvormer of energiemanager | Als je apparatuur een SG Ready-uitgang heeft |
-| **Home Assistant** | De select `SG-Ready modus`, bijvoorbeeld vanuit een automatisering op dynamische tarieven | Als je zelf automatiseert, zonder extra bedrading. Zie [voorbeeld 3](./home-assistant.html#voorbeeld-3-dynamische-tarieven-met-sg-modus-zonder-relais) |
+| **Home Assistant** | De select `SG-Ready modus`, bijvoorbeeld vanuit een automatisering op dynamische tarieven | Als je zelf automatiseert, zonder extra bedrading. Zie [voorbeeld 5](./home-assistant.html#voorbeeld-5-dynamische-tarieven-met-sg-modus-zonder-relais) |
 | **EEBUS** | Een energiemanagementsysteem (CEM), zoals [evcc](https://evcc.io) (ondersteund), praat via het netwerk met OpenAmber | Als je een EEBUS-energiemanager hebt |
 
 Op het display staan deze instellingen onder **Instellingen > Energiebeheer**, met de tegels **SG Ready** en **EEBUS**.

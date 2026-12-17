@@ -21,5 +21,7 @@ Verlaag de stooklijn geleidelijk bij zacht weer (+10 °C / +15 °C) als het binn
 | **+5°C** | 15 t/m 45 °C (stap 1) | 28 °C | `Stooklijn Tc @ +5°C` | Gewenste cv-aanvoertemperatuur bij +5 °C buitentemperatuur. |
 | **+10°C** | 15 t/m 45 °C (stap 1) | 27 °C | `Stooklijn @ +10°C` | Gewenste cv-aanvoertemperatuur bij +10 °C buitentemperatuur. |
 | **+15°C** | 15 t/m 45 °C (stap 1) | 25 °C | `Stooklijn @ +15°C` | Gewenste cv-aanvoertemperatuur bij +15 °C buitentemperatuur. |
-| **Stooklijn verschuiving zone 1** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `Stooklijn verschuiving zone 1` | Tijdelijke op- of neerwaartse bijstelling van het setpoint voor zone 1, bovenop de waarde uit de stooklijn of het handmatige setpoint; het resultaat blijft beperkt tot 15–45 °C. |
-| **Stooklijn verschuiving zone 2** | -10.0 t/m +10.0 °C (stap 0.5) | 0.0 °C | `Stooklijn verschuiving zone 2` | Dezelfde bijstelling voor zone 2. |
+
+::: tip Tijdelijk hoger of lager stoken
+Voor nachtverlaging of warmte bufferen verschuif je de stooklijn tijdelijk vanuit Home Assistant. Dat is geen instelling op het display; zie [Integratie met Home Assistant](../home-assistant.html#aanvoertemperatuur-sturen-extern-setpoint-of-stooklijnverschuiving).
+:::

@@ -37,5 +37,5 @@ After about a week, use the [checklist after the first week](./installation/chec
 
 - [Configuration](./configuration.html): all settings per tab on the display, with defaults and advice.
 - [Defrost](./defrost.html): how the OpenAmber defrost works and when a humidity sensor helps.
-- [Home Assistant integration](./home-assistant.html): examples for a dynamic heating curve, dew point cooling and dynamic tariffs.
+- [Home Assistant integration](./home-assistant.html): examples for a dynamic heating curve, night setback, buffering heat, dew point cooling and dynamic tariffs.
 - [Troubleshooting & FAQ](./troubleshooting.html): error codes and common problems.

@@ -9,7 +9,7 @@ Deze pagina focust op geavanceerde aansturing van OpenAmber vanuit Home Assistan
 Doelen:
 
 1. Betrouwbare koppeling en veilige basis.
-2. Dynamische regeling voor verwarmen en koelen.
+2. Dynamische regeling voor verwarmen en koelen, zoals een eigen stooklijn, nachtverlaging en warmte bufferen.
 3. Slimme energie-aansturing op dynamische tarieven zonder fysieke SG-relais.
 
 ## Basisprincipes
@@ -38,7 +38,29 @@ Voorbeeld:
 1. Wil je *Handmatig setpoint Cv-aanvoertemperatuur* dynamisch sturen voor verwarmen: zet *Verwarmingsmodus* op `Extern setpoint`.
 2. Wil je extern koelsetpoint sturen via *Handmatig setpoint Cv-aanvoertemperatuur*: zet *Koelmodus* op `Extern setpoint`.
 
-## Voorbeeld 1: Dynamische stooklijn via Home Assistant
+### Aanvoertemperatuur sturen: extern setpoint of stooklijnverschuiving
+
+Voor verwarmen kun je de aanvoertemperatuur op twee manieren vanuit Home Assistant sturen:
+
+| | Extern setpoint | Stooklijnverschuiving |
+| :-- | :-- | :-- |
+| **Wat je stuurt** | De volledige aanvoertemperatuur van zone 1, via *Handmatig setpoint Cv-aanvoertemperatuur*. | Een correctie in °C bovenop de stooklijn van het display, via *Stooklijn verschuiving zone 1* en *Stooklijn verschuiving zone 2*. |
+| **Verwarmingsmodus** | `Extern setpoint` | `Stooklijn` |
+| **Geschikt voor** | Een eigen stooklijn of regeling in Home Assistant. | Nachtverlaging, of warmte bufferen bij goedkope stroom of zonne-overschot. |
+| **Voorbeeld** | Voorbeeld 1 | Voorbeeld 2 en 3 |
+
+::: tip De stooklijnverschuiving is geen instelling
+*Stooklijn verschuiving zone 1* en *Stooklijn verschuiving zone 2* staan niet op het display. Ze zijn bedoeld om vanuit Home Assistant te schrijven en worden niet opgeslagen: na een herstart van OpenAmber staan ze weer op 0. Laat je automatisering de waarde daarom opnieuw schrijven zodra OpenAmber weer bereikbaar is, zoals in de voorbeelden hieronder.
+:::
+
+Zo werkt de verschuiving:
+
+1. Bereik -10 t/m +10 °C in stappen van 0,5 °C. Negatief is kouder, positief is warmer.
+2. De verschuiving komt bovenop de stooklijn van die zone. Het resultaat blijft binnen 15–45 °C, en de [maximale aanvoertemperatuur](./configuratie-verwarmen/beveiliging.html) blijft de harde grens.
+3. Met *Verwarmingsmodus* op `Extern setpoint` doet de verschuiving voor zone 1 niets. Verwerk de correctie dan in je eigen berekening. Zone 2 volgt altijd zijn stooklijn, dus daar werkt de verschuiving altijd.
+4. De verschuiving verandert alleen de watertemperatuur. Of er warmtevraag is, bepaalt nog steeds de thermostaat.
+
+## Voorbeeld 1: Dynamische stooklijn via extern setpoint
 
 Doel:
 
@@ -114,7 +136,104 @@ automation:
           value: "{{ states('sensor.oa_dynamisch_verwarmen_setpoint') | float(30) }}"
 ```
 
-## Voorbeeld 2: Koelen op basis van dauwpunt
+## Voorbeeld 2: Nachtverlaging met de stooklijnverschuiving
+
+Doel:
+
+1. 's Nachts de stooklijn een paar graden omlaag zetten.
+2. 's Ochtends op tijd weer terug naar 0, zodat de woning warm is als je opstaat.
+
+Vereiste OpenAmber-instelling:
+
+1. *Verwarmingsmodus* = `Stooklijn`.
+
+```yaml
+automation:
+  - id: oa_nachtverlaging
+    alias: OpenAmber nachtverlaging
+    mode: restart
+    trigger:
+      - platform: time
+        at:
+          - "22:00:00"
+          - "05:00:00"
+      - platform: homeassistant
+        event: start
+      # OpenAmber is herstart, de verschuiving staat weer op 0
+      - platform: state
+        entity_id: number.openamber_stooklijn_verschuiving_zone_1
+        from: unavailable
+    variables:
+      nacht: "{{ now() >= today_at('22:00') or now() < today_at('05:00') }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id:
+            - number.openamber_stooklijn_verschuiving_zone_1
+            # Alleen als je een zone 2 hebt
+            - number.openamber_stooklijn_verschuiving_zone_2
+        data:
+          value: "{{ -3 if nacht else 0 }}"
+```
+
+Tips:
+
+1. Vloerverwarming is traag. Zet de verschuiving daarom 1 tot 2 uur voor het opstaan terug naar 0.
+2. Houd de verlaging bescheiden, bijvoorbeeld 2 tot 4 °C aanvoertemperatuur. Wat de woning 's nachts afkoelt, moet 's ochtends met een hogere aanvoertemperatuur worden ingehaald, en dat kost rendement. In een goed geïsoleerde woning met vloerverwarming levert nachtverlaging met een warmtepomp vaak weinig op.
+
+## Voorbeeld 3: Warmte bufferen met de stooklijnverschuiving
+
+Doel:
+
+1. Bij goedkope stroom of zonne-overschot iets warmer stoken, zodat de vloer en de woning warmte opslaan.
+2. Bij dure stroom iets lager stoken en die opgeslagen warmte gebruiken.
+
+Vereiste OpenAmber-instelling:
+
+1. *Verwarmingsmodus* = `Stooklijn`.
+
+Pas de prijssensor en de vermogenssensor (in W, negatief bij teruglevering) aan naar jouw situatie.
+
+```yaml
+automation:
+  - id: oa_warmte_bufferen
+    alias: OpenAmber warmte bufferen
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id: sensor.energieprijs_actueel
+      - platform: time_pattern
+        minutes: "/15"
+      # OpenAmber is herstart, de verschuiving staat weer op 0
+      - platform: state
+        entity_id: number.openamber_stooklijn_verschuiving_zone_1
+        from: unavailable
+    variables:
+      prijs: "{{ states('sensor.energieprijs_actueel') | float(0.25) }}"
+      netvermogen: "{{ states('sensor.netvermogen') | float(0) }}"
+      shift: >-
+        {% if prijs <= 0.10 or netvermogen < -1500 %}
+          3
+        {% elif prijs >= 0.35 %}
+          -2
+        {% else %}
+          0
+        {% endif %}
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.openamber_stooklijn_verschuiving_zone_1
+        data:
+          value: "{{ shift | float }}"
+```
+
+Tips:
+
+1. Bufferen werkt alleen als er warmtevraag is. Stuur je met een externe aan/uit-thermostaat, verhoog dan in de goedkope uren ook het kamersetpoint een halve tot hele graad.
+2. Een hogere aanvoertemperatuur geeft een lagere COP. Bufferen loont dus alleen bij een duidelijk prijsverschil of gratis zonnestroom.
+3. Gebruik je *Verwarmingsmodus* `Extern setpoint` (voorbeeld 1), tel de correctie dan op in je templatesensor in plaats van de verschuiving te schrijven.
+
+## Voorbeeld 4: Koelen op basis van dauwpunt
 
 Doel:
 
@@ -180,7 +299,7 @@ automation:
           value: "{{ states('sensor.oa_koel_setpoint_dauwpuntveilig') | float(19) }}"
 ```
 
-## Voorbeeld 3: Dynamische tarieven met SG-modus (zonder relais)
+## Voorbeeld 5: Dynamische tarieven met SG-modus (zonder relais)
 
 Doel:
 
@@ -258,46 +377,6 @@ automation:
               entity_id: select.openamber_sg_ready_modus
             data:
               option: Normaal
-```
-
-## Voorbeeld 4: Dynamische tarieven met dynamisch setpoint (zonder SG)
-
-Alternatief voor SG-modus:
-
-1. Bij goedkope uren iets hoger verwarmingssetpoint.
-2. Bij dure uren terug naar nominale waarde.
-
-```yaml
-automation:
-  - id: oa_setpoint_shift_op_prijs
-    alias: OpenAmber setpoint shift op prijs
-    mode: restart
-    trigger:
-      - platform: state
-        entity_id: sensor.energieprijs_actueel
-      - platform: time_pattern
-        minutes: "/15"
-    condition:
-      - condition: state
-        entity_id: select.openamber_verwarmingsmodus
-        state: Extern setpoint
-    variables:
-      prijs: "{{ states('sensor.energieprijs_actueel') | float(0.25) }}"
-      basis: 30
-      shift: >-
-        {% if prijs <= 0.10 %}
-          2
-        {% elif prijs >= 0.35 %}
-          -2
-        {% else %}
-          0
-        {% endif %}
-    action:
-      - service: number.set_value
-        target:
-          entity_id: number.openamber_handmatig_setpoint_cv_aanvoertemperatuur
-        data:
-          value: "{{ (basis + shift) | float }}"
 ```
 
 ## Debuggen en veilig testen
