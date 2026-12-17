@@ -9,7 +9,7 @@ Diese Seite behandelt die fortgeschrittene Steuerung von OpenAmber aus Home Assi
 Ziele:
 
 1. Eine zuverlässige Verbindung und eine sichere Basis.
-2. Dynamische Regelung für Heizen und Kühlen.
+2. Dynamische Regelung für Heizen und Kühlen, etwa eine eigene Heizkurve, Nachtabsenkung und Wärme puffern.
 3. Intelligente Energiesteuerung nach dynamischen Tarifen ohne physische SG-Relais.
 
 ## Grundlagen
@@ -42,7 +42,29 @@ Beispiel:
 1. Willst du *Handmatig setpoint Cv-aanvoertemperatuur* zum Heizen dynamisch steuern: Stelle *Verwarmingsmodus* auf `Extern setpoint`.
 2. Willst du einen externen Kühlsollwert über *Handmatig setpoint Cv-aanvoertemperatuur* steuern: Stelle *Koelmodus* auf `Extern setpoint`.
 
-## Beispiel 1: Dynamische Heizkurve über Home Assistant
+### Vorlauftemperatur steuern: externer Sollwert oder Heizkurven-Verschiebung
+
+Zum Heizen kannst du die Vorlauftemperatur auf zwei Arten aus Home Assistant steuern:
+
+| | Externer Sollwert | Heizkurven-Verschiebung |
+| :-- | :-- | :-- |
+| **Was du steuerst** | Die vollständige Vorlauftemperatur von Zone 1, über *Handmatig setpoint Cv-aanvoertemperatuur*. | Eine Korrektur in °C zusätzlich zur Heizkurve des Displays, über *Stooklijn verschuiving zone 1* und *Stooklijn verschuiving zone 2*. |
+| **Verwarmingsmodus** | `Extern setpoint` | `Stooklijn` |
+| **Geeignet für** | Eine eigene Heizkurve oder Regelung in Home Assistant. | Nachtabsenkung oder Wärme puffern bei günstigem Strom oder Solarüberschuss. |
+| **Beispiel** | Beispiel 1 | Beispiele 2 und 3 |
+
+::: tip Die Heizkurven-Verschiebung ist keine Einstellung
+*Stooklijn verschuiving zone 1* und *Stooklijn verschuiving zone 2* gibt es nicht am Display. Sie sind dafür gedacht, aus Home Assistant geschrieben zu werden, und werden nicht gespeichert: Nach einem Neustart von OpenAmber stehen sie wieder auf 0. Lass deine Automatisierung den Wert deshalb neu schreiben, sobald OpenAmber wieder erreichbar ist, wie in den Beispielen unten.
+:::
+
+So funktioniert die Verschiebung:
+
+1. Bereich -10 bis +10 °C in Schritten von 0,5 °C. Negativ ist kälter, positiv ist wärmer.
+2. Die Verschiebung kommt zur Heizkurve dieser Zone hinzu. Das Ergebnis bleibt innerhalb von 15–45 °C, und die [maximale Vorlauftemperatur](./einstellungen-heizen/schutz.html) bleibt die harte Grenze.
+3. Steht *Verwarmingsmodus* auf `Extern setpoint`, wirkt die Verschiebung für Zone 1 nicht. Rechne die Korrektur dann in deine eigene Berechnung ein. Zone 2 folgt immer ihrer Heizkurve, dort wirkt die Verschiebung also immer.
+4. Die Verschiebung ändert nur die Wassertemperatur. Ob Wärmebedarf besteht, entscheidet weiterhin das Thermostat.
+
+## Beispiel 1: Dynamische Heizkurve über den externen Sollwert
 
 Ziel:
 
@@ -118,7 +140,104 @@ automation:
           value: "{{ states('sensor.oa_dynamischer_heiz_sollwert') | float(30) }}"
 ```
 
-## Beispiel 2: Kühlen nach Taupunkt
+## Beispiel 2: Nachtabsenkung mit der Heizkurven-Verschiebung
+
+Ziel:
+
+1. Nachts die Heizkurve um ein paar Grad absenken.
+2. Morgens rechtzeitig zurück auf 0, damit das Haus warm ist, wenn du aufstehst.
+
+Erforderliche OpenAmber-Einstellung:
+
+1. *Verwarmingsmodus* = `Stooklijn`.
+
+```yaml
+automation:
+  - id: oa_nachtabsenkung
+    alias: OpenAmber Nachtabsenkung
+    mode: restart
+    trigger:
+      - platform: time
+        at:
+          - "22:00:00"
+          - "05:00:00"
+      - platform: homeassistant
+        event: start
+      # OpenAmber wurde neu gestartet, die Verschiebung steht wieder auf 0
+      - platform: state
+        entity_id: number.openamber_stooklijn_verschuiving_zone_1
+        from: unavailable
+    variables:
+      nacht: "{{ now() >= today_at('22:00') or now() < today_at('05:00') }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id:
+            - number.openamber_stooklijn_verschuiving_zone_1
+            # Nur wenn du eine Zone 2 hast
+            - number.openamber_stooklijn_verschuiving_zone_2
+        data:
+          value: "{{ -3 if nacht else 0 }}"
+```
+
+Tipps:
+
+1. Eine Fußbodenheizung reagiert träge. Stelle die Verschiebung deshalb ein bis zwei Stunden vor dem Aufstehen zurück auf 0.
+2. Halte die Absenkung moderat, zum Beispiel 2 bis 4 °C Vorlauftemperatur. Was das Haus nachts abkühlt, muss morgens mit einer höheren Vorlauftemperatur aufgeholt werden, und das kostet Effizienz. In einem gut gedämmten Haus mit Fußbodenheizung bringt eine Nachtabsenkung mit einer Wärmepumpe oft wenig.
+
+## Beispiel 3: Wärme puffern mit der Heizkurven-Verschiebung
+
+Ziel:
+
+1. Bei günstigem Strom oder Solarüberschuss etwas wärmer heizen, damit Fußboden und Haus Wärme speichern.
+2. Bei teurem Strom etwas niedriger heizen und die gespeicherte Wärme nutzen.
+
+Erforderliche OpenAmber-Einstellung:
+
+1. *Verwarmingsmodus* = `Stooklijn`.
+
+Passe den Preissensor und den Leistungssensor (in W, negativ bei Einspeisung) an deine Anlage an.
+
+```yaml
+automation:
+  - id: oa_waerme_puffern
+    alias: OpenAmber Wärme puffern
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id: sensor.strompreis_aktuell
+      - platform: time_pattern
+        minutes: "/15"
+      # OpenAmber wurde neu gestartet, die Verschiebung steht wieder auf 0
+      - platform: state
+        entity_id: number.openamber_stooklijn_verschuiving_zone_1
+        from: unavailable
+    variables:
+      preis: "{{ states('sensor.strompreis_aktuell') | float(0.25) }}"
+      netzleistung: "{{ states('sensor.netzleistung') | float(0) }}"
+      shift: >-
+        {% if preis <= 0.10 or netzleistung < -1500 %}
+          3
+        {% elif preis >= 0.35 %}
+          -2
+        {% else %}
+          0
+        {% endif %}
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.openamber_stooklijn_verschuiving_zone_1
+        data:
+          value: "{{ shift | float }}"
+```
+
+Tipps:
+
+1. Puffern funktioniert nur, solange Wärmebedarf besteht. Nutzt du ein externes Ein/Aus-Thermostat, erhöhe in den günstigen Stunden auch den Raumsollwert um ein halbes bis ganzes Grad.
+2. Eine höhere Vorlauftemperatur ergibt einen niedrigeren COP. Puffern lohnt sich also nur bei einem deutlichen Preisunterschied oder kostenlosem Solarstrom.
+3. Nutzt du *Verwarmingsmodus* `Extern setpoint` (Beispiel 1), rechne die Korrektur in deinen Template-Sensor ein, statt die Verschiebung zu schreiben.
+
+## Beispiel 4: Kühlen nach Taupunkt
 
 Ziel:
 
@@ -184,7 +303,7 @@ automation:
           value: "{{ states('sensor.oa_kuehl_sollwert_taupunktsicher') | float(19) }}"
 ```
 
-## Beispiel 3: Dynamische Tarife mit SG-Modus (ohne Relais)
+## Beispiel 5: Dynamische Tarife mit SG-Modus (ohne Relais)
 
 Ziel:
 
@@ -262,46 +381,6 @@ automation:
               entity_id: select.openamber_sg_ready_modus
             data:
               option: Normaal
-```
-
-## Beispiel 4: Dynamische Tarife mit dynamischem Sollwert (ohne SG)
-
-Alternative zum SG-Modus:
-
-1. In günstigen Stunden ein etwas höherer Heizsollwert.
-2. In teuren Stunden zurück auf den Nennwert.
-
-```yaml
-automation:
-  - id: oa_sollwert_verschiebung_nach_preis
-    alias: OpenAmber Sollwertverschiebung nach Preis
-    mode: restart
-    trigger:
-      - platform: state
-        entity_id: sensor.strompreis_aktuell
-      - platform: time_pattern
-        minutes: "/15"
-    condition:
-      - condition: state
-        entity_id: select.openamber_verwarmingsmodus
-        state: Extern setpoint
-    variables:
-      preis: "{{ states('sensor.strompreis_aktuell') | float(0.25) }}"
-      basis: 30
-      shift: >-
-        {% if preis <= 0.10 %}
-          2
-        {% elif preis >= 0.35 %}
-          -2
-        {% else %}
-          0
-        {% endif %}
-    action:
-      - service: number.set_value
-        target:
-          entity_id: number.openamber_handmatig_setpoint_cv_aanvoertemperatuur
-        data:
-          value: "{{ (basis + shift) | float }}"
 ```
 
 ## Debuggen und sicher testen

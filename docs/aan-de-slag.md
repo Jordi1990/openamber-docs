@@ -37,5 +37,5 @@ Kijk na ongeveer een week met de [controlelijst na de eerste week](./installatie
 
 - [Configuratie](./configuratie.html): alle instellingen per tabblad op het display, met standaardwaarden en advies.
 - [Ontdooien (defrost)](./defrost.html): hoe de OpenAmber-defrost werkt en wanneer een vochtigheidssensor helpt.
-- [Integratie met Home Assistant](./home-assistant.html): voorbeelden voor een dynamische stooklijn, koelen op dauwpunt en dynamische tarieven.
+- [Integratie met Home Assistant](./home-assistant.html): voorbeelden voor een dynamische stooklijn, nachtverlaging, warmte bufferen, koelen op dauwpunt en dynamische tarieven.
 - [Problemen & FAQ](./troubleshooting.html): foutcodes en veelvoorkomende problemen.

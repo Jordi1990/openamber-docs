@@ -21,5 +21,7 @@ Senke die Kurve bei mildem Wetter (+10 °C / +15 °C) schrittweise, wenn es drin
 | **+5°C** | 15 bis 45 °C (Schritt 1) | 28 °C | `Stooklijn Tc @ +5°C` | Gewünschte Vorlauftemperatur bei +5 °C außen. |
 | **+10°C** | 15 bis 45 °C (Schritt 1) | 27 °C | `Stooklijn @ +10°C` | Gewünschte Vorlauftemperatur bei +10 °C außen. |
 | **+15°C** | 15 bis 45 °C (Schritt 1) | 25 °C | `Stooklijn @ +15°C` | Gewünschte Vorlauftemperatur bei +15 °C außen. |
-| **Heizkurven-Verschiebung Zone 1** | -10,0 bis +10,0 °C (Schritt 0,5) | 0,0 °C | `Stooklijn verschuiving zone 1` | Vorübergehende Anhebung oder Absenkung des Sollwerts für Zone 1, zusätzlich zum Wert aus Heizkurve oder manuellem Sollwert; das Ergebnis bleibt auf 15–45 °C begrenzt. |
-| **Heizkurven-Verschiebung Zone 2** | -10,0 bis +10,0 °C (Schritt 0,5) | 0,0 °C | `Stooklijn verschuiving zone 2` | Dieselbe Verschiebung für Zone 2. |
+
+::: tip Vorübergehend höher oder niedriger heizen
+Für Nachtabsenkung oder Wärme puffern verschiebst du die Heizkurve vorübergehend aus Home Assistant. Das ist keine Einstellung am Display; siehe [Home-Assistant-Integration](../home-assistant.html#vorlauftemperatur-steuern-externer-sollwert-oder-heizkurven-verschiebung).
+:::

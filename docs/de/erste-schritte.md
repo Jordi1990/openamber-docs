@@ -37,5 +37,5 @@ Prüfe nach etwa einer Woche mit der [Checkliste nach der ersten Woche](./instal
 
 - [Konfiguration](./konfiguration.html): alle Einstellungen pro Reiter auf dem Display, mit Standardwerten und Tipps.
 - [Abtauen](./abtauen.html): wie das OpenAmber-Abtauen funktioniert und wann ein Feuchtesensor hilft.
-- [Home-Assistant-Integration](./home-assistant.html): Beispiele für eine dynamische Heizkurve, Kühlen nach Taupunkt und dynamische Tarife.
+- [Home-Assistant-Integration](./home-assistant.html): Beispiele für eine dynamische Heizkurve, Nachtabsenkung, Wärme puffern, Kühlen nach Taupunkt und dynamische Tarife.
 - [Probleme & FAQ](./fehlerbehebung.html): Fehlercodes und häufige Probleme.
