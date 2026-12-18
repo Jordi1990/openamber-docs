@@ -1,6 +1,6 @@
 <!--
   FirmwareInstaller: knop die OpenAmber via USB op een board zet (ESP Web Tools).
-  WiFi stel je daarna in het venster van ESP Web Tools in, via Improv over dezelfde kabel.
+  WiFi via Improv in het venster van ESP Web Tools kan aan met IMPROV in firmwareManifest.js.
   Elke download wordt tegen de sha256 van de GitHub-release gecontroleerd.
   Het manifest en de firmware komen van openamber.nl, met als reserve de kopie in
   public/firmware (`npm run firmware`). Zie firmwareManifest.js.

@@ -17,6 +17,16 @@ Je hebt een computer met Chrome, Edge of Firefox (versie 151 of nieuwer) nodig e
 
 3. De browser vraagt welk apparaat je wilt gebruiken. Kies het board, meestal iets met **USB** in de naam, en klik op **Verbinden**.
 4. Klik op **Install OpenAmber** en bevestig met **Install**.
+5. Wacht tot **Installation complete!** verschijnt en laat de kabel zolang zitten. Het board start daarna op met OpenAmber.
+6. Stel WiFi in [op het display of via het netwerk OpenAmber](./eerste-opstart.html#wifi-instellen).
+
+<!--
+  WIFI VIA IMPROV: nog uit. Zet aan zodra er een release is met improv_serial (seriële logging aan).
+  Aanzetten:
+  1. Zet IMPROV op true in docs/.vuepress/components/firmwareManifest.js.
+  2. Vervang stap 5 en 6 hierboven door de stappen hieronder, en zet de privacyzin eronder.
+  3. Haal de tip "Kies een 2,4 GHz-netwerk" niet weg: die geldt ook voor Improv.
+
 5. Wacht tot **Installation complete!** verschijnt en laat de kabel zolang zitten. Klik dan op **Next**.
 6. Het venster vraagt om je WiFi-netwerk. Kies het bij **Network**, vul het **Password** in en klik op **Connect**. Met **Skip** sla je dit over en [stel je WiFi later in](./eerste-opstart.html#wifi-instellen).
 7. Na **Device connected to the network!** is het board online. Je hebt dan drie knoppen:
@@ -25,10 +35,7 @@ Je hebt een computer met Chrome, Edge of Firefox (versie 151 of nieuwer) nodig e
    - **Logs & Console** toont wat het board doet, handig als er iets niet werkt.
 
 De WiFi-gegevens gaan via de kabel naar het board en niet via internet.
-
-::: tip Firmware 1.0.0
-De WiFi-stap (stap 6 en 7) werkt met firmware nieuwer dan 1.0.0. Installeert de knop versie 1.0.0, dan eindigt het venster na stap 5. Stel WiFi dan in [op het display of via het netwerk OpenAmber](./eerste-opstart.html#wifi-instellen).
-:::
+-->
 
 De knop herkent zelf welke chip op je board zit en installeert de nieuwste stabiele versie.
 

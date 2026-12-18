@@ -11,8 +11,13 @@
 // bestand laat het board ongemoeid. De verwachte sha256 komt van GitHub, dat van elk
 // release-bestand zelf een hash bijhoudt: een gehackte server kan die niet aanpassen.
 //
-// WiFi gaat via Improv: na het flashen vraagt ESP Web Tools via de kabel om het netwerk
-// en toont het daarna een link naar het board. Firmware zonder Improv slaat die stap over.
+// WiFi via Improv: na het flashen vraagt ESP Web Tools via de kabel om het netwerk en
+// toont het daarna een link naar het board. Dat vraagt firmware met improv_serial (en
+// seriële logging aan). Tot die release er is, staat het uit: dan slaat ESP Web Tools de
+// stap over en stel je WiFi in op het display.
+// Aanzetten: zet IMPROV op true en zet de stappen in docs/installatie/firmware-flashen.md
+// aan (die staan daar in een commentaarblok).
+const IMPROV = false
 
 const GITHUB_RELEASES = 'https://api.github.com/repos/Jordi1990/openamber/releases/tags/'
 
@@ -86,6 +91,8 @@ const laadVan = async (manifestUrl, eigenSite) => {
       home_assistant_domain: bron.home_assistant_domain ?? 'esphome',
       // Altijd eerst wissen, zonder vraag: deze knop is voor de eerste installatie.
       new_install_prompt_erase: false,
+      // 0 = niet wachten op Improv na de installatie (zie IMPROV bovenaan).
+      ...(!IMPROV && { new_install_improv_wait_time: 0 }),
       builds,
     },
   }
