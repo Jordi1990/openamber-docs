@@ -6,7 +6,41 @@ title: Firmware flashen
 
 De eerste keer zet je de firmware via USB op het board. Daarna gaan updates via het display of via WiFi.
 
-## Eerste keer flashen via USB
+## Eerste keer installeren via USB
+
+Je hebt een computer met Chrome of Edge nodig en een USB-C-kabel die ook data doorgeeft (sommige laadkabels doen dat niet).
+
+1. Sluit het board met de USB-C-kabel aan op je computer.
+2. Vul hieronder de naam en het wachtwoord van je WiFi-netwerk in en klik op de knop. Je kunt WiFi ook leeg laten en [later instellen](./eerste-opstart.html#wifi-instellen).
+
+   <FirmwareInstaller />
+
+3. De browser vraagt welk apparaat je wilt gebruiken. Kies het board, meestal iets met **USB** in de naam, en klik op **Verbinden**.
+4. Klik op **Install OpenAmber** en bevestig met **Install**.
+5. Wacht tot de installatie klaar is en laat de kabel zolang zitten. Het board start daarna op met OpenAmber en maakt verbinding met je WiFi.
+
+De knop herkent zelf welke chip op je board zit en installeert de nieuwste stabiele versie.
+
+::: warning Draait OpenAmber al?
+De knop wist het hele board, ook je instellingen. Gebruik voor een nieuwe versie [de update via het display](#updaten-en-updatekanaal).
+:::
+
+::: warning Alleen voor deze boards
+Gebruik de knop alleen voor de Waveshare ESP32-S3 Touch LCD 5 inch, de Waveshare ESP32-P4 Touch LCD 7 inch en de Amber Control Module. De knop controleert de chip, niet het type board: een ander board met dezelfde chip krijgt firmware die er niet op werkt.
+:::
+
+Tips:
+
+- Kies een 2,4 GHz-netwerk; 5 GHz werkt niet. Let bij het invullen op hoofdletters.
+- Heb je het 7 inch-board (ESP32-P4)? Dan worden de WiFi-gegevens nog niet meegenomen. Stel WiFi in op het display of gebruik een netwerkkabel.
+- Maakt het board geen verbinding? Controleer of wijzig het netwerk [op het display of via het netwerk OpenAmber](./eerste-opstart.html#wifi-instellen).
+- Staat je board niet in de lijst? Probeer eerst een andere kabel of USB-poort. Helpt dat niet, houd dan **BOOT** ingedrukt, druk kort op **RESET** en laat **BOOT** weer los.
+- Blijft het scherm na de installatie zwart, druk dan op **RESET** of haal de kabel er even uit.
+- Installeer bij voorkeur voordat je het board in de regelmodule monteert.
+
+## Handmatig flashen
+
+Werkt de knop niet, dan kun je het bestand ook zelf downloaden en flashen.
 
 1. Download de nieuwste release van [GitHub Releases](https://github.com/Jordi1990/openamber/releases). Kies het `*.factory.bin`-bestand dat bij je board hoort:
 
@@ -21,10 +55,7 @@ De eerste keer zet je de firmware via USB op het board. Daarna gaan updates via 
 4. Kies **Install**, selecteer het `factory.bin`-bestand en wacht tot het flashen klaar is.
 5. Het board start daarna op met OpenAmber.
 
-Tips:
-
-- Flash bij voorkeur voordat je het board in de regelmodule monteert.
-- Een `*.ota.bin` is alleen voor een update van een board waar OpenAmber al op draait. Op een leeg board gebruik je altijd het `factory.bin`-bestand.
+Een `*.ota.bin` is alleen voor een update van een board waar OpenAmber al op draait. Op een leeg board gebruik je altijd het `factory.bin`-bestand.
 
 ## Zelf bouwen met ESPHome
 
