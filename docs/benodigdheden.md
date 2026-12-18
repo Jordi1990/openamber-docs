@@ -22,7 +22,7 @@ Meer over de boards staat op [Hardware](./hardware.html).
 
 Voor de Waveshare 5 inch:
 
-- **Beugel**: twee 3D-geprinte delen. De STL-bestanden staan op [GitHub](https://github.com/Jordi1990/openamber/tree/main/docs). Kun je niet zelf printen, dan kun je de beugel bestellen bij [Laser & Layers](https://www.laserandlayers.nl/product/openamber-waveshare-bracket/).
+- **Beugel**: twee 3D-geprinte delen. De STL-bestanden staan op [GitHub](https://github.com/Jordi1990/openamber/tree/main/docs). Kun je niet zelf printen, dan kun je de beugel bestellen bij [Electropaultje](https://electropaultje.nl/product/openamber-waveshare-bracket/).
 - **De 4 originele schermklemmen** van de Amber (die haal je van het oude scherm af).
 - Optioneel: 4x M2.5x10 mm schroeven.
 
