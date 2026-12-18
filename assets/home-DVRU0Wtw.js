@@ -1,0 +1,1 @@
+var e=`/images/home.jpg`;export{e as t};
