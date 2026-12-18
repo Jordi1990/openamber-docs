@@ -8,16 +8,27 @@ De eerste keer zet je de firmware via USB op het board. Daarna gaan updates via 
 
 ## Eerste keer installeren via USB
 
-Je hebt een computer met Chrome of Edge nodig en een USB-C-kabel die ook data doorgeeft (sommige laadkabels doen dat niet).
+Je hebt een computer met Chrome, Edge of Firefox (versie 151 of nieuwer) nodig en een USB-C-kabel die ook data doorgeeft (sommige laadkabels doen dat niet).
 
 1. Sluit het board met de USB-C-kabel aan op je computer.
-2. Vul hieronder de naam en het wachtwoord van je WiFi-netwerk in en klik op de knop. Je kunt WiFi ook leeg laten en [later instellen](./eerste-opstart.html#wifi-instellen).
+2. Klik op de knop:
 
    <FirmwareInstaller />
 
 3. De browser vraagt welk apparaat je wilt gebruiken. Kies het board, meestal iets met **USB** in de naam, en klik op **Verbinden**.
 4. Klik op **Install OpenAmber** en bevestig met **Install**.
-5. Wacht tot de installatie klaar is en laat de kabel zolang zitten. Het board start daarna op met OpenAmber en maakt verbinding met je WiFi.
+5. Wacht tot **Installation complete!** verschijnt en laat de kabel zolang zitten. Klik dan op **Next**.
+6. Het venster vraagt om je WiFi-netwerk. Kies het bij **Network**, vul het **Password** in en klik op **Connect**. Met **Skip** sla je dit over en [stel je WiFi later in](./eerste-opstart.html#wifi-instellen).
+7. Na **Device connected to the network!** is het board online. Je hebt dan drie knoppen:
+   - **Visit Device** opent de webinterface van het board, op zijn IP-adres.
+   - **Add to Home Assistant** voegt het board toe aan Home Assistant.
+   - **Logs & Console** toont wat het board doet, handig als er iets niet werkt.
+
+De WiFi-gegevens gaan via de kabel naar het board en niet via internet.
+
+::: tip Firmware 1.0.0
+De WiFi-stap (stap 6 en 7) werkt met firmware nieuwer dan 1.0.0. Installeert de knop versie 1.0.0, dan eindigt het venster na stap 5. Stel WiFi dan in [op het display of via het netwerk OpenAmber](./eerste-opstart.html#wifi-instellen).
+:::
 
 De knop herkent zelf welke chip op je board zit en installeert de nieuwste stabiele versie.
 
@@ -31,8 +42,7 @@ Gebruik de knop alleen voor de Waveshare ESP32-S3 Touch LCD 5 inch, de Waveshare
 
 Tips:
 
-- Kies een 2,4 GHz-netwerk; 5 GHz werkt niet. Let bij het invullen op hoofdletters.
-- Heb je het 7 inch-board (ESP32-P4)? Dan worden de WiFi-gegevens nog niet meegenomen. Stel WiFi in op het display of gebruik een netwerkkabel.
+- Kies een 2,4 GHz-netwerk; 5 GHz werkt niet.
 - Maakt het board geen verbinding? Controleer of wijzig het netwerk [op het display of via het netwerk OpenAmber](./eerste-opstart.html#wifi-instellen).
 - Staat je board niet in de lijst? Probeer eerst een andere kabel of USB-poort. Helpt dat niet, houd dan **BOOT** ingedrukt, druk kort op **RESET** en laat **BOOT** weer los.
 - Blijft het scherm na de installatie zwart, druk dan op **RESET** of haal de kabel er even uit.
@@ -51,7 +61,7 @@ Werkt de knop niet, dan kun je het bestand ook zelf downloaden en flashen.
    | Amber Control Module | `openamber-esp32.factory.bin` |
 
 2. Sluit het board met een USB-C-kabel aan op je computer.
-3. Open [ESPHome Web](https://web.esphome.io) in Chrome of Edge, klik op **Connect** en kies de seriële poort van het board.
+3. Open [ESPHome Web](https://web.esphome.io) in Chrome, Edge of Firefox (versie 151 of nieuwer), klik op **Connect** en kies de seriële poort van het board.
 4. Kies **Install**, selecteer het `factory.bin`-bestand en wacht tot het flashen klaar is.
 5. Het board start daarna op met OpenAmber.
 
