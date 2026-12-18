@@ -26,7 +26,7 @@ De firmware gebruikt het MIPI-RGB-paneelmodel `WAVESHARE-5-1024X600` en werkt al
 - Optioneel: 4x M2.5x10 mm schroeven
 - Optioneel: flowsensor (bijv. YF-DN50-S) en een weerstand van 4,7 kΩ, zie [Flowsensor aansluiten](#flowsensor-aansluiten-optioneel)
 
-Tip: de STL-modellen zijn ontworpen voor printen zonder support en geoptimaliseerd voor 0.2 mm laaghoogte. Kun je niet zelf printen, dan kun je de beugel bestellen bij [Laser & Layers](https://www.laserandlayers.nl/product/openamber-waveshare-bracket/).
+Tip: de STL-modellen zijn ontworpen voor printen zonder support en geoptimaliseerd voor 0.2 mm laaghoogte. Kun je niet zelf printen, dan kun je de beugel bestellen bij [Electropaultje](https://electropaultje.nl/product/openamber-waveshare-bracket/).
 
 ## Impressie
 
