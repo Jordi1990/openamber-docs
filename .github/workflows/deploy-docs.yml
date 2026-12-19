@@ -31,12 +31,6 @@ jobs:
       - name: Install deps
         run: npm ci
 
-      # firmware for the install button on the flash page (GitHub Releases has no CORS)
-      - name: Fetch firmware
-        run: npm run firmware
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       # run build script
       - name: Build VuePress site
         run: npm run docs:build

@@ -1,16 +1,14 @@
 <!--
   FirmwareInstaller: knop die OpenAmber via USB op een bord zet (ESP Web Tools).
   WiFi stel je daarna in het venster van ESP Web Tools in, via Improv (zie firmwareManifest.js).
-  Elke download wordt tegen de sha256 van de GitHub-release gecontroleerd.
-  Het manifest en de firmware komen van openamber.nl, met als reserve de kopie in
-  public/firmware (`npm run firmware`). Zie firmwareManifest.js.
+  Het manifest en de firmware komen van openamber.nl; elke download wordt tegen de
+  sha256 van de GitHub-release gecontroleerd. Zie firmwareManifest.js.
 -->
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { withBase } from 'vuepress/client'
 import { bewaakDownloads, laadManifest } from './firmwareManifest.js'
 
-const BRONNEN = ['https://openamber.nl/openamber.manifest.json', '/firmware/manifest.json']
+const MANIFEST = 'https://openamber.nl/openamber.manifest.json'
 
 const status = ref('laden')
 const versie = ref('')
@@ -19,7 +17,7 @@ let stopBewaking = () => {}
 
 onMounted(async () => {
   try {
-    const { manifest, hashes } = await laadManifest(BRONNEN.map((bron) => (bron.startsWith('/') ? withBase(bron) : bron)))
+    const { manifest, hashes } = await laadManifest(MANIFEST)
     // ESP Web Tools controleert de firmware niet zelf: dat doen wij bij het downloaden.
     stopBewaking = bewaakDownloads(hashes)
     versie.value = manifest.version

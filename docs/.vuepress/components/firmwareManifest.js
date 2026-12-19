@@ -1,15 +1,13 @@
-// Haalt het OpenAmber-manifest op en maakt er een manifest voor ESP Web Tools van.
-//
-// Eerst openamber.nl: daar staat altijd de nieuwste release, zonder dat de docs opnieuw
-// gebouwd hoeven te worden. Lukt dat niet (geen CORS-header, factory.bin ontbreekt, geen
-// release op GitHub om tegen te controleren of de server is onbereikbaar), dan de kopie
-// die `npm run firmware` bij de build in public/firmware zet.
+// Haalt het OpenAmber-manifest van openamber.nl op en maakt er een manifest voor
+// ESP Web Tools van. Daar staat altijd de nieuwste release, zonder dat de docs opnieuw
+// gebouwd hoeven te worden.
 //
 // Hashcontrole: ESP Web Tools controleert de firmware zelf niet. Daarom kijkt
 // bewaakDownloads() mee als ESP Web Tools een .bin downloadt, en keurt het bestand af als
 // de sha256 niet klopt. Dat gebeurt vóór het wissen van het bord, dus een afgekeurd
 // bestand laat het bord ongemoeid. De verwachte sha256 komt van GitHub, dat van elk
 // release-bestand zelf een hash bijhoudt: een gehackte server kan die niet aanpassen.
+// Is GitHub niet te bereiken, dan laadt de knop niet.
 //
 // WiFi via Improv: na het flashen vraagt ESP Web Tools via de kabel om het netwerk en
 // toont het daarna een link naar het bord. Firmware zonder improv_serial reageert niet;
@@ -17,23 +15,19 @@
 
 const GITHUB_RELEASES = 'https://api.github.com/repos/Jordi1990/openamber/releases/tags/'
 
-// sha256 per bestandsnaam volgens GitHub, voor één release. undefined als GitHub niet te
+// sha256 per bestandsnaam volgens GitHub, voor één release. Faalt als GitHub niet te
 // bereiken is (bijvoorbeeld de API-limiet van 60 opvragingen per uur).
 const githubHashes = async (versie) => {
-  try {
-    const res = await fetch(GITHUB_RELEASES + encodeURIComponent(versie), {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-    if (!res.ok) return undefined
-    const { assets } = await res.json()
-    return new Map(
-      assets
-        .filter(({ digest }) => digest?.startsWith('sha256:'))
-        .map(({ name, digest }) => [name, digest.slice('sha256:'.length)]),
-    )
-  } catch {
-    return undefined
-  }
+  const res = await fetch(GITHUB_RELEASES + encodeURIComponent(versie), {
+    headers: { Accept: 'application/vnd.github+json' },
+  })
+  if (!res.ok) throw new Error(`Release ${versie} niet te controleren op GitHub: HTTP ${res.status}`)
+  const { assets } = await res.json()
+  return new Map(
+    assets
+      .filter(({ digest }) => digest?.startsWith('sha256:'))
+      .map(({ name, digest }) => [name, digest.slice('sha256:'.length)]),
+  )
 }
 
 // Controleert of de factory.bin er is, zonder het hele bestand op te halen. Negeert de
@@ -44,18 +38,13 @@ const bestaat = async (url) => {
   await res.body?.cancel()
 }
 
-// eigenSite: de kopie op de docs-site zelf. Die is bij de build al tegen GitHub
-// gecontroleerd, dus daar mag de sha256 uit het manifest dienen als GitHub niet reageert.
-// Voor een andere server is GitHub verplicht.
-const laadVan = async (manifestUrl, eigenSite) => {
-  const { protocol, hostname, origin } = new URL(manifestUrl)
-  if (protocol !== 'https:' && hostname !== 'localhost') throw new Error(`Geen https: ${manifestUrl}`)
+export const laadManifest = async (manifestUrl) => {
+  const { protocol, origin } = new URL(manifestUrl)
+  if (protocol !== 'https:') throw new Error(`Geen https: ${manifestUrl}`)
   const res = await fetch(manifestUrl, { cache: 'no-cache' })
   if (!res.ok) throw new Error(`${manifestUrl}: HTTP ${res.status}`)
   const bron = await res.json()
-
   const github = await githubHashes(bron.version)
-  if (!github && !eigenSite) throw new Error(`Release ${bron.version} niet te controleren op GitHub`)
 
   const hashes = new Map()
   const builds = bron.builds.map(({ chipFamily, parts }) => ({
@@ -67,9 +56,9 @@ const laadVan = async (manifestUrl, eigenSite) => {
       // een willekeurige andere site kan verwijzen.
       if (url.origin !== origin) throw new Error(`Firmware van andere server: ${url.href}`)
       const naam = url.pathname.split('/').pop()
-      const verwacht = github ? github.get(naam) : sha256
+      const verwacht = github.get(naam)
       if (!verwacht) throw new Error(`Geen sha256 voor ${naam} in release ${bron.version}`)
-      if (github && sha256 && sha256 !== verwacht) throw new Error(`${naam}: manifest wijkt af van GitHub`)
+      if (sha256 && sha256 !== verwacht) throw new Error(`${naam}: manifest wijkt af van GitHub`)
       // ?v= voorkomt dat een browser na een nieuwe release een oude .bin uit de cache pakt.
       url.searchParams.set('v', bron.version)
       hashes.set(url.href, verwacht)
@@ -90,18 +79,6 @@ const laadVan = async (manifestUrl, eigenSite) => {
       builds,
     },
   }
-}
-
-export const laadManifest = async (bronnen) => {
-  for (const bron of bronnen) {
-    try {
-      const url = new URL(bron, location.href)
-      return await laadVan(url.href, url.origin === location.origin)
-    } catch (e) {
-      console.warn(`Firmware niet te laden van ${bron}:`, e)
-    }
-  }
-  throw new Error('Geen firmwarebron bereikbaar')
 }
 
 const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('')
