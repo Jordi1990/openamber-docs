@@ -41,12 +41,12 @@ footerHtml: true
   <a class="start-step" href="./benodigdheden.html">
     <span class="start-step-nr">2</span>
     <h3>Wat schaf ik aan?</h3>
-    <p>Kies je board en zie welke onderdelen en optionele sensoren je nodig hebt.</p>
+    <p>Kies je bord en zie welke onderdelen en optionele sensoren je nodig hebt.</p>
   </a>
   <a class="start-step" href="./installatie.html">
     <span class="start-step-nr">3</span>
     <h3>Installeren</h3>
-    <p>Firmware flashen, het board aansluiten in de regelmodule en de eerste opstart.</p>
+    <p>Firmware flashen, het bord aansluiten in de regelmodule en de eerste opstart.</p>
   </a>
   <a class="start-step" href="./configuratie.html">
     <span class="start-step-nr">4</span>

@@ -486,9 +486,9 @@ De Itho-handleiding noemt nog meer codes. Die geeft de binnen- of buitenunit nie
 
 ## Veelgestelde vragen
 
-### Het board maakt geen verbinding met WiFi
+### Het bord maakt geen verbinding met WiFi
 
-Kies het netwerk opnieuw op het display onder **Instellingen > Connectiviteit > WiFi**. Zonder scherm: maak verbinding met het netwerk **OpenAmber** (wachtwoord `openamber`) en kies daar je eigen netwerk, of ga naar `http://192.168.4.1`. Hangt het board ver van de router, controleer dan de signaalsterkte op dezelfde pagina; een zwak signaal kan ook een update via het display laten mislukken.
+Kies het netwerk opnieuw op het display onder **Instellingen > Connectiviteit > WiFi**. Zonder scherm: maak verbinding met het netwerk **OpenAmber** (wachtwoord `openamber`) en kies daar je eigen netwerk, of ga naar `http://192.168.4.1`. Hangt het bord ver van de router, controleer dan de signaalsterkte op dezelfde pagina; een zwak signaal kan ook een update via het display laten mislukken.
 
 ### TO05: geen verbinding met de binnen- of buitenunit
 

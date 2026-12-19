@@ -19,7 +19,7 @@ Op het display: **Instellingen › Algemeen › Opties**
 | Bron | Wat je nodig hebt | Hoe het werkt |
 | :-- | :-- | :-- |
 | **Geen** | Niets | Er wordt geen debiet, thermisch vermogen of COP berekend. |
-| **Externe flowsensor (GPIO)** | Een flowsensor met pulsuitgang op de flowsensoringang van het board | OpenAmber telt de pulsen en rekent ze met *Kalibratie externe flowsensor* om naar liters per minuut. Dit is de nauwkeurigste bron. |
+| **Externe flowsensor (GPIO)** | Een flowsensor met pulsuitgang op de flowsensoringang van het bord | OpenAmber telt de pulsen en rekent ze met *Kalibratie externe flowsensor* om naar liters per minuut. Dit is de nauwkeurigste bron. |
 | **Pompcurve (flowkalibratie)** | Eén keer een geslaagde [flowkalibratie](../onderhoud.html#flowkalibratie) | Tijdens de kalibratie meet OpenAmber het debiet bij vijf pompstanden (100, 85, 70, 55 en 40 %). Daarna leidt het het debiet af uit de actuele pomp-PWM. Zolang er nog geen geslaagde kalibratie is, gedraagt deze bron zich als `Geen`. |
 | **Pompfeedback** | Geen extra hardware | Een schatting op basis van de PWM-terugmelding van pomp P0. Experimenteel en grof; gebruik deze bron alleen als je geen flowsensor hebt en geen kalibratie wilt draaien. |
 

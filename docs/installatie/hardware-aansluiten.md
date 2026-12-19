@@ -4,7 +4,7 @@ title: Hardware aansluiten
 
 # Hardware aansluiten
 
-Volg de aansluitinstructies van het board dat je gekozen hebt:
+Volg de aansluitinstructies van het bord dat je gekozen hebt:
 
 1. Waveshare ESP32-S3 Touch LCD 5'':
    - [Aansluiten (RS485 en voeding)](../waveshare-5-inch.html#waveshare-aansluiten-rs485-en-voeding), met bedradingstekening en pinbezetting van de schroefklem
@@ -23,6 +23,6 @@ Algemene aandachtspunten bij aansluiten:
 4. Controleer de polariteit van de voeding voordat je inschakelt.
 5. Leid bekabeling weg van ventilatoren en bewegende delen.
 
-Loop daarna de checklist voor de bekabeling op de detailpagina van jouw board nog eens door voor je de regelmodule sluit.
+Loop daarna de checklist voor de bekabeling op de detailpagina van jouw bord nog eens door voor je de regelmodule sluit.
 
 Volgende stap: [Eerste opstart en netwerkverbinding](./eerste-opstart.html).

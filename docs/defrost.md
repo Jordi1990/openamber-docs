@@ -54,7 +54,7 @@ Met een vochtigheidssensor buiten kan OpenAmber uitrekenen hoeveel ijs er groeit
 
 ## Vochtigheidssensor toevoegen
 
-Een vochtigheidssensor is optioneel. Zonder sensor werkt de OpenAmber-defrost met het adaptieve interval; met een sensor ontdooit hij gerichter. De bron kies je bij **Bron buitenvochtigheid** op het tegel **Algemeen** van Defrost. Dit kan alleen op de schermboards (Waveshare), niet op de Amber Control Module.
+Een vochtigheidssensor is optioneel. Zonder sensor werkt de OpenAmber-defrost met het adaptieve interval; met een sensor ontdooit hij gerichter. De bron kies je bij **Bron buitenvochtigheid** op het tegel **Algemeen** van Defrost. Dit kan alleen op de schermborden (Waveshare), niet op de Amber Control Module.
 
 ### Bluetooth-sensor
 
