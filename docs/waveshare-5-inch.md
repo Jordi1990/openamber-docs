@@ -34,7 +34,7 @@ Tip: de STL-modellen zijn ontworpen voor printen zonder support en geoptimalisee
 
 ## Waveshare aansluiten (RS485 en voeding)
 
-De Waveshare-module vervangt het originele scherm en neemt de draden over die daar zaten: de 24V-voeding en de Modbus-lijn (RS485) uit het binnendeel van de warmtepomp. Alles wordt aangesloten op de groene 16-polige schroefklem aan de onderkant van het board. Een flowsensor kun je optioneel op dezelfde klem aansluiten.
+De Waveshare-module vervangt het originele scherm en neemt de draden over die daar zaten: de 24V-voeding en de Modbus-lijn (RS485) uit het binnendeel van de warmtepomp. Alles wordt aangesloten op de groene 16-polige schroefklem aan de onderkant van het bord. Een flowsensor kun je optioneel op dezelfde klem aansluiten.
 
 ::: warning Eerst spanningsloos
 Schakel de warmtepomp spanningsloos voordat je draden losneemt of aansluit.
@@ -42,13 +42,13 @@ Schakel de warmtepomp spanningsloos voordat je draden losneemt of aansluit.
 
 ### Overzicht bedrading
 
-De tekening hieronder laat het board van de voorkant zien. Je ziet de draden uit het binnendeel (links onder), de flowsensor (rechts onder) en de backlight-mod (paarse draad).
+De tekening hieronder laat het bord van de voorkant zien. Je ziet de draden uit het binnendeel (links onder), de flowsensor (rechts onder) en de backlight-mod (paarse draad).
 
 ![Bedrading Waveshare ESP32-S3 Touch LCD 5'' met voeding, Modbus en flowsensor YF-DN50-S](/images/Waveshare-bedrading-voeding-modbus-flowsensor.svg)
 
 ### Pinbezetting schroefklem
 
-Pin 1 is de meest linkse klem (`VIN`) als je van voren naar het board kijkt. Lees ook de opdruk op de print boven de klem na.
+Pin 1 is de meest linkse klem (`VIN`) als je van voren naar het bord kijkt. Lees ook de opdruk op de print boven de klem na.
 
 ![Pinbezetting schroefklem Waveshare ESP32-S3 Touch LCD 5''](/images/Waveshare-pinbezetting-schroefklem.svg)
 

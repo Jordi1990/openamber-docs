@@ -4,7 +4,7 @@ title: Wat is OpenAmber?
 
 # Wat is OpenAmber?
 
-OpenAmber is een vervangende regeling voor de Itho Daalderop Amber-warmtepomp. Het vervangt de originele WinCE-controller (het scherm in de regelmodule van de binnenunit) door een ESP32-board met firmware op basis van [ESPHome](https://esphome.io). De binnen- en buitenunit zelf blijven zoals ze zijn: OpenAmber praat via Modbus (RS485) met beide units en neemt alleen de regeling over.
+OpenAmber is een vervangende regeling voor de Itho Daalderop Amber-warmtepomp. Het vervangt de originele WinCE-controller (het scherm in de regelmodule van de binnenunit) door een ESP32-bord met firmware op basis van [ESPHome](https://esphome.io). De binnen- en buitenunit zelf blijven zoals ze zijn: OpenAmber praat via Modbus (RS485) met beide units en neemt alleen de regeling over.
 
 ![OpenAmber-homescherm](/images/home.jpg)
 
@@ -16,7 +16,7 @@ OpenAmber is gemaakt voor de **Itho Daalderop Amber 65, 95 en 120**. Ook de **HP
 
 | Onderwerp | Wat OpenAmber doet |
 | :-- | :-- |
-| **Bediening** | Een vlot 5-inch touchscreen in de originele regelmodule, in het Nederlands, Duits of Engels. Of een board zonder scherm, als je alles via Home Assistant doet. |
+| **Bediening** | Een vlot 5-inch touchscreen in de originele regelmodule, in het Nederlands, Duits of Engels. Of een bord zonder scherm, als je alles via Home Assistant doet. |
 | **Rendement en comfort** | De compressor moduleert met een PID-regelaar op de aanvoertemperatuur, en kan verder terugmoduleren (tot 20 Hz) dan de originele software. In het voor- en najaar draait de warmtepomp daardoor langer door in plaats van te pendelen. Zie [Vermogen en rendement](./vermogen-en-rendement.html). |
 | **Verwarmen** | Weersafhankelijke stooklijn of een extern setpoint, twee zones met eigen stooklijn en optionele mengventielen, en een maximale aanvoertemperatuur per zone als beveiliging. |
 | **Tapwater** | Weekschema (bijvoorbeeld laden op zonnestroom), wintervermogen en legionellapreventie. |
@@ -39,7 +39,7 @@ OpenAmber heeft een stabiele versie en een bètaversie. Nieuwe functies komen ee
 
 ## Is het iets voor mij?
 
-OpenAmber is een communityproject en geen product van Itho Daalderop. Je installeert het op eigen risico. Je moet de regelmodule van de binnenunit kunnen openen en een paar draden kunnen omzetten (24 V voeding en de Modbus-draden A en B). Verder heb je een computer nodig om de firmware de eerste keer op het board te zetten.
+OpenAmber is een communityproject en geen product van Itho Daalderop. Je installeert het op eigen risico. Je moet de regelmodule van de binnenunit kunnen openen en een paar draden kunnen omzetten (24 V voeding en de Modbus-draden A en B). Verder heb je een computer nodig om de firmware de eerste keer op het bord te zetten.
 
 De broncode staat op [GitHub](https://github.com/Jordi1990/openamber) onder de GNU GPL v3-licentie. Vragen, fouten en ideeën zijn welkom, zie [Bijdragen & Support](./contributing.html).
 

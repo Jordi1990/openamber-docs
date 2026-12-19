@@ -9,14 +9,14 @@ Deze pagina is het stappenplan van nul tot een werkende warmtepomp met OpenAmber
 
 ## Stap 1: Aanschaffen
 
-Kies je board en verzamel de onderdelen. Voor de meeste mensen is dat de **Waveshare ESP32-S3 Touch LCD 5 inch (1024x600)** met een 3D-geprinte beugel, zodat het scherm op de plek van het originele scherm komt.
+Kies je bord en verzamel de onderdelen. Voor de meeste mensen is dat de **Waveshare ESP32-S3 Touch LCD 5 inch (1024x600)** met een 3D-geprinte beugel, zodat het scherm op de plek van het originele scherm komt.
 
-Zie [Benodigdheden](./benodigdheden.html) voor de boodschappenlijst, de keuze tussen de boards en de optionele sensoren.
+Zie [Benodigdheden](./benodigdheden.html) voor de boodschappenlijst, de keuze tussen de borden en de optionele sensoren.
 
 ## Stap 2: Installeren
 
-1. [Firmware flashen](./installatie/firmware-flashen.html): zet de OpenAmber-firmware op het board, het liefst voordat je het inbouwt.
-2. [Hardware aansluiten](./installatie/hardware-aansluiten.html): verplaats de 24 V-voeding en de Modbus-draden van de originele controller naar het nieuwe board.
+1. [Firmware flashen](./installatie/firmware-flashen.html): zet de OpenAmber-firmware op het bord, het liefst voordat je het inbouwt.
+2. [Hardware aansluiten](./installatie/hardware-aansluiten.html): verplaats de 24 V-voeding en de Modbus-draden van de originele controller naar het nieuwe bord.
 3. [Eerste opstart en netwerk](./installatie/eerste-opstart.html): verbind met WiFi en koppel eventueel Home Assistant.
 4. [Basiscontrole](./installatie/basiscontrole.html): controleer dat de communicatie met de warmtepomp werkt en de sensoren kloppen.
 

@@ -1,0 +1,109 @@
+// Haalt het OpenAmber-manifest van openamber.nl op en maakt er een manifest voor
+// ESP Web Tools van. Daar staat altijd de nieuwste release, zonder dat de docs opnieuw
+// gebouwd hoeven te worden.
+//
+// Hashcontrole: ESP Web Tools controleert de firmware zelf niet. Daarom kijkt
+// bewaakDownloads() mee als ESP Web Tools een .bin downloadt, en keurt het bestand af als
+// de sha256 niet klopt. Dat gebeurt vóór het wissen van het bord, dus een afgekeurd
+// bestand laat het bord ongemoeid. De verwachte sha256 komt van GitHub, dat van elk
+// release-bestand zelf een hash bijhoudt: een gehackte server kan die niet aanpassen.
+// Is GitHub niet te bereiken, dan laadt de knop niet.
+//
+// WiFi via Improv: na het flashen vraagt ESP Web Tools via de kabel om het netwerk en
+// toont het daarna een link naar het bord. Firmware zonder improv_serial reageert niet;
+// dan gaat ESP Web Tools na ongeveer 10 seconden verder zonder WiFi-stap.
+
+const GITHUB_RELEASES = 'https://api.github.com/repos/Jordi1990/openamber/releases/tags/'
+
+// sha256 per bestandsnaam volgens GitHub, voor één release. Faalt als GitHub niet te
+// bereiken is (bijvoorbeeld de API-limiet van 60 opvragingen per uur).
+const githubHashes = async (versie) => {
+  const res = await fetch(GITHUB_RELEASES + encodeURIComponent(versie), {
+    headers: { Accept: 'application/vnd.github+json' },
+  })
+  if (!res.ok) throw new Error(`Release ${versie} niet te controleren op GitHub: HTTP ${res.status}`)
+  const { assets } = await res.json()
+  return new Map(
+    assets
+      .filter(({ digest }) => digest?.startsWith('sha256:'))
+      .map(({ name, digest }) => [name, digest.slice('sha256:'.length)]),
+  )
+}
+
+// Controleert of de factory.bin er is, zonder het hele bestand op te halen. Negeert de
+// server het Range-verzoek, dan komt het hele bestand terug; dat werkt ook.
+const bestaat = async (url) => {
+  const res = await fetch(url, { headers: { Range: 'bytes=0-0' } })
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
+  await res.body?.cancel()
+}
+
+export const laadManifest = async (manifestUrl) => {
+  const { protocol, origin } = new URL(manifestUrl)
+  if (protocol !== 'https:') throw new Error(`Geen https: ${manifestUrl}`)
+  const res = await fetch(manifestUrl, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`${manifestUrl}: HTTP ${res.status}`)
+  const bron = await res.json()
+  const github = await githubHashes(bron.version)
+
+  const hashes = new Map()
+  const builds = bron.builds.map(({ chipFamily, parts }) => ({
+    chipFamily,
+    parts: parts.map(({ path, offset, sha256 }) => {
+      // Absolute paden: vanuit een blob-manifest werken relatieve paden niet.
+      const url = new URL(path, manifestUrl)
+      // Alleen firmware van dezelfde server als het manifest, zodat een manifest niet naar
+      // een willekeurige andere site kan verwijzen.
+      if (url.origin !== origin) throw new Error(`Firmware van andere server: ${url.href}`)
+      const naam = url.pathname.split('/').pop()
+      const verwacht = github.get(naam)
+      if (!verwacht) throw new Error(`Geen sha256 voor ${naam} in release ${bron.version}`)
+      if (sha256 && sha256 !== verwacht) throw new Error(`${naam}: manifest wijkt af van GitHub`)
+      // ?v= voorkomt dat een browser na een nieuwe release een oude .bin uit de cache pakt.
+      url.searchParams.set('v', bron.version)
+      hashes.set(url.href, verwacht)
+      return { path: url.href, offset }
+    }),
+  }))
+  await Promise.all(builds.map(({ parts }) => bestaat(parts[0].path)))
+
+  return {
+    hashes,
+    manifest: {
+      name: 'OpenAmber',
+      version: bron.version,
+      // Toont na de installatie de knop om het bord aan Home Assistant toe te voegen.
+      home_assistant_domain: bron.home_assistant_domain ?? 'esphome',
+      // Altijd eerst wissen, zonder vraag: deze knop is voor de eerste installatie.
+      new_install_prompt_erase: false,
+      builds,
+    },
+  }
+}
+
+const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('')
+
+// Kijkt mee met fetch(): downloads van de firmware in `hashes` gaan pas door als de
+// sha256 klopt. Andere verzoeken gaan ongewijzigd door. Geeft een functie terug die de
+// oorspronkelijke fetch terugzet.
+export const bewaakDownloads = (hashes) => {
+  const origineel = window.fetch
+  const bewaakt = async (input, init) => {
+    const url = input instanceof Request ? input.url : String(input)
+    const verwacht = hashes.get(url)
+    if (!verwacht) return origineel(input, init)
+    const res = await origineel(input, init)
+    if (!res.ok) return res
+    const data = await res.arrayBuffer()
+    const echt = hex(await crypto.subtle.digest('SHA-256', data))
+    if (echt !== verwacht) {
+      console.error(`Firmware afgekeurd: ${url}\nverwacht ${verwacht}\nontvangen ${echt}`)
+      throw new Error('De firmware klopt niet met de officiële release en is niet geïnstalleerd. Je bord is niet gewijzigd.')
+    }
+    return new Response(data, { status: res.status, statusText: res.statusText, headers: res.headers })
+  }
+  window.fetch = bewaakt
+  return () => {
+    if (window.fetch === bewaakt) window.fetch = origineel
+  }
+}

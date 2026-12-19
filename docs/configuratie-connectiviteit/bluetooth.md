@@ -8,7 +8,7 @@ Op het display: **Instellingen › Connectiviteit › Bluetooth**
 
 ![Instellingen › Connectiviteit › Bluetooth](/images/instellingen/nl/wifi_bluetooth.jpg)
 
-Op de schermboards kan OpenAmber temperatuur- en vochtigheidssensoren met Bluetooth LE uitlezen: SwitchBot-sensoren, sensoren met BTHome en Xiaomi-sensoren met ATC-firmware. Je kunt tot drie sensoren koppelen. Een gekoppelde sensor kun je daarna gebruiken als:
+Op de schermborden kan OpenAmber temperatuur- en vochtigheidssensoren met Bluetooth LE uitlezen: SwitchBot-sensoren, sensoren met BTHome en Xiaomi-sensoren met ATC-firmware. Je kunt tot drie sensoren koppelen. Een gekoppelde sensor kun je daarna gebruiken als:
 
 - **ruimtetemperatuur** voor de interne thermostaat, zie [Thermostaat › Algemeen](../configuratie-thermostaat/algemeen.html#ruimtetemperatuur-bron-ble-sensoren-of-home-assistant);
 - **buitenluchtvochtigheid** voor de OpenAmber-defrost, zie [Geavanceerd › Defrost](../configuratie-geavanceerd/defrost.html#openamber-defrost).

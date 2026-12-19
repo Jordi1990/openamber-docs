@@ -9,7 +9,7 @@ OpenAmber is een communityproject. Hulp is altijd welkom, ook als je geen code s
 ## Hulp vragen of een fout melden
 
 - Zoek eerst bij [Problemen & FAQ](./troubleshooting.html).
-- Meld een fout of stel een vraag bij de [issues van de firmware](https://github.com/Jordi1990/openamber/issues). Vermeld je firmwareversie, je board en wat je ziet; logs of een schermafbeelding helpen veel.
+- Meld een fout of stel een vraag bij de [issues van de firmware](https://github.com/Jordi1990/openamber/issues). Vermeld je firmwareversie, je bord en wat je ziet; logs of een schermafbeelding helpen veel.
 - Klopt er iets niet in deze documentatie, pas het dan direct aan (zie hieronder) of meld het bij de issues van de firmware.
 
 ## Zo help je mee
