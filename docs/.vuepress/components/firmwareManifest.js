@@ -7,17 +7,13 @@
 //
 // Hashcontrole: ESP Web Tools controleert de firmware zelf niet. Daarom kijkt
 // bewaakDownloads() mee als ESP Web Tools een .bin downloadt, en keurt het bestand af als
-// de sha256 niet klopt. Dat gebeurt vóór het wissen van het board, dus een afgekeurd
-// bestand laat het board ongemoeid. De verwachte sha256 komt van GitHub, dat van elk
+// de sha256 niet klopt. Dat gebeurt vóór het wissen van het bord, dus een afgekeurd
+// bestand laat het bord ongemoeid. De verwachte sha256 komt van GitHub, dat van elk
 // release-bestand zelf een hash bijhoudt: een gehackte server kan die niet aanpassen.
 //
 // WiFi via Improv: na het flashen vraagt ESP Web Tools via de kabel om het netwerk en
-// toont het daarna een link naar het board. Dat vraagt firmware met improv_serial (en
-// seriële logging aan). Tot die release er is, staat het uit: dan slaat ESP Web Tools de
-// stap over en stel je WiFi in op het display.
-// Aanzetten: zet IMPROV op true en zet de stappen in docs/installatie/firmware-flashen.md
-// aan (die staan daar in een commentaarblok).
-const IMPROV = false
+// toont het daarna een link naar het bord. Firmware zonder improv_serial reageert niet;
+// dan gaat ESP Web Tools na ongeveer 10 seconden verder zonder WiFi-stap.
 
 const GITHUB_RELEASES = 'https://api.github.com/repos/Jordi1990/openamber/releases/tags/'
 
@@ -87,12 +83,10 @@ const laadVan = async (manifestUrl, eigenSite) => {
     manifest: {
       name: 'OpenAmber',
       version: bron.version,
-      // Toont na de installatie de knop om het board aan Home Assistant toe te voegen.
+      // Toont na de installatie de knop om het bord aan Home Assistant toe te voegen.
       home_assistant_domain: bron.home_assistant_domain ?? 'esphome',
       // Altijd eerst wissen, zonder vraag: deze knop is voor de eerste installatie.
       new_install_prompt_erase: false,
-      // 0 = niet wachten op Improv na de installatie (zie IMPROV bovenaan).
-      ...(!IMPROV && { new_install_improv_wait_time: 0 }),
       builds,
     },
   }
@@ -127,7 +121,7 @@ export const bewaakDownloads = (hashes) => {
     const echt = hex(await crypto.subtle.digest('SHA-256', data))
     if (echt !== verwacht) {
       console.error(`Firmware afgekeurd: ${url}\nverwacht ${verwacht}\nontvangen ${echt}`)
-      throw new Error('De firmware klopt niet met de officiële release en is niet geïnstalleerd. Je board is niet gewijzigd.')
+      throw new Error('De firmware klopt niet met de officiële release en is niet geïnstalleerd. Je bord is niet gewijzigd.')
     }
     return new Response(data, { status: res.status, statusText: res.statusText, headers: res.headers })
   }
