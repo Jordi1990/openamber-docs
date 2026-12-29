@@ -35,6 +35,7 @@ export const pageSlugs = [
   ['configuratie-tapwater/schema', 'settings-hot-water/schedule', 'einstellungen-warmwasser/zeitplan'],
   ['configuratie-tapwater/legionella', 'settings-hot-water/legionella', 'einstellungen-warmwasser/legionellen'],
   ['configuratie-tapwater/winter', 'settings-hot-water/winter', 'einstellungen-warmwasser/winter'],
+  ['configuratie-tapwater/boost', 'settings-hot-water/boost', 'einstellungen-warmwasser/boost'],
   ['configuratie-tapwater/ontdooien', 'settings-hot-water/defrosting', 'einstellungen-warmwasser/abtauen'],
   ['configuratie-bijverwarmen/algemeen', 'settings-auxiliary-heating/general', 'einstellungen-zusatzheizung/allgemein'],
   ['configuratie-bijverwarmen/verwarmen', 'settings-auxiliary-heating/heating', 'einstellungen-zusatzheizung/heizen'],
