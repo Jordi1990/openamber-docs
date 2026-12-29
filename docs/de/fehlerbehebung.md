@@ -12,6 +12,8 @@ Aktive Störungen und Warnungen stehen am Display unter **Service > Störungen**
 
 Eine TO-Störung stoppt die Regelung und bleibt stehen, bis du sie zurücksetzt, auch wenn die Ursache weg ist. Behebe zuerst die Ursache und setze die Störung dann mit der Taste **Timeout-Fehler zurücksetzen** bei den Störungen am Display zurück oder mit dem Schalter *Reset systeem timeout fouten* in Home Assistant.
 
+Mit dem [automatischen Neustart](./einstellungen-allgemein/automatischer-neustart.html) (standardmäßig ein) setzt OpenAmber die meisten TO-Störungen nach 15 Minuten selbst zurück, höchstens 3-mal pro Störung in 24 Stunden. TO04 und TO11 setzt du immer selbst zurück.
+
 ## Fehlercodes von OpenAmber
 
 | Code | Meldung | Erklärung |

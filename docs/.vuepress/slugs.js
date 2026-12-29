@@ -15,6 +15,7 @@ export const pageSlugs = [
   ['configuratie-algemeen/stille-modus', 'settings-general/silent-mode', 'einstellungen-allgemein/fluestermodus'],
   ['configuratie-algemeen/opties', 'settings-general/options', 'einstellungen-allgemein/optionen'],
   ['configuratie-algemeen/analytics', 'settings-general/analytics', 'einstellungen-allgemein/analytics'],
+  ['configuratie-algemeen/automatisch-herstel', 'settings-general/automatic-recovery', 'einstellungen-allgemein/automatischer-neustart'],
   ['configuratie-thermostaat/algemeen', 'settings-thermostat/general', 'einstellungen-thermostat/allgemein'],
   ['configuratie-thermostaat/verwarmen', 'settings-thermostat/heating', 'einstellungen-thermostat/heizen'],
   ['configuratie-thermostaat/koelen', 'settings-thermostat/cooling', 'einstellungen-thermostat/kuehlen'],
