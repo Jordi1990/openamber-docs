@@ -25,8 +25,9 @@ Een P1-meter of een meter op de hoofdaansluiting meet het hele huis. Gebruik als
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Gekoppelde meter** | – | – | `Energiemeter type`, `Energiemeter adres` | De gekoppelde meter met zijn type, IP-adres en laatste meting. Met **Ontkoppelen** haal je de meter weg; stond hij als vermogensbron, dan gaat die terug naar `Geschat`. Een meter kun je ook vanuit Home Assistant instellen: kies het type en vul het IP-adres in (eventueel met `:poort`). |
-| **Kanaal** | Totaal / L1 / kanaal 1 / L2 / kanaal 2 / L3 / kanaal 3 | Totaal | `Energiemeter kanaal` | Welke waarde van de meter de warmtepomp is. `Totaal` telt alle fasen of kanalen op. Kies een fase of kanaal als de meter ook andere groepen meet. |
-| **Gevonden meters** | – | – | – | Bij het openen van de pagina en met **Zoeken** zoekt OpenAmber 10 seconden naar meters in je netwerk (mDNS). Tik bij een gevonden meter op **Koppelen**. Een nieuwe meter vervangt de vorige. |
+| **Gevonden meters** | – | – | – | Bij het openen van de pagina en met **Zoeken** zoekt OpenAmber 10 seconden naar meters in je netwerk (mDNS) en toont er maximaal drie, zodat de pagina niet hoeft te scrollen. Tik bij een gevonden meter op **Koppelen**. Een nieuwe meter vervangt de vorige. |
+
+Het kanaal van de meter (totaal of één fase) kies je onder [Algemeen › Opties](../configuratie-algemeen/opties.html), bij **Kanaal energiemeter**.
 
 De meting staat in Home Assistant in de sensor `Energiemeter vermogen`.
 

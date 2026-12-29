@@ -25,8 +25,9 @@ Ein P1-Zähler oder ein Zähler am Hausanschluss misst das ganze Haus. Verwende 
 | Einstellung | Optionen / Bereich | Standard | Home-Assistant-Entität | Beschreibung |
 | :-- | :-- | :-- | :-- | :-- |
 | **Gekoppelter Zähler** | – | – | `Energiemeter type`, `Energiemeter adres` | Der gekoppelte Zähler mit Typ, IP-Adresse und letztem Messwert. Mit **Entkoppeln** entfernst du den Zähler; war er die Leistungsquelle, geht diese zurück auf `Geschätzt`. Einen Zähler kannst du auch in Home Assistant einstellen: Typ wählen und IP-Adresse eintragen (optional mit `:Port`). |
-| **Kanal** | Summe / L1 / Kanal 1 / L2 / Kanal 2 / L3 / Kanal 3 | Summe | `Energiemeter kanaal` | Welcher Wert des Zählers die Wärmepumpe ist. `Summe` addiert alle Phasen oder Kanäle. Wähle eine Phase oder einen Kanal, wenn der Zähler auch andere Stromkreise misst. |
-| **Gefundene Zähler** | – | – | – | Beim Öffnen der Seite und mit **Suchen** sucht OpenAmber 10 Sekunden lang nach Zählern im Netzwerk (mDNS). Tippe bei einem gefundenen Zähler auf **Koppeln**. Ein neuer Zähler ersetzt den vorherigen. |
+| **Gefundene Zähler** | – | – | – | Beim Öffnen der Seite und mit **Suchen** sucht OpenAmber 10 Sekunden lang nach Zählern im Netzwerk (mDNS) und zeigt höchstens drei, damit die Seite nicht scrollen muss. Tippe bei einem gefundenen Zähler auf **Koppeln**. Ein neuer Zähler ersetzt den vorherigen. |
+
+Den Kanal des Zählers (Summe oder eine Phase) wählst du unter [Allgemein › Optionen](../einstellungen-allgemein/optionen.html) bei **Kanal Energiezähler**.
 
 Home Assistant zeigt den Messwert im Sensor `Energiemeter vermogen`.
 

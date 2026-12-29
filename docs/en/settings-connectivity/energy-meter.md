@@ -25,8 +25,9 @@ A P1 meter or a meter on the main supply measures the whole house. Only use a me
 | Setting | Options / range | Default | Home Assistant entity | Description |
 | :-- | :-- | :-- | :-- | :-- |
 | **Paired meter** | – | – | `Energiemeter type`, `Energiemeter adres` | The paired meter with its type, IP address and last reading. **Unpair** removes the meter; if it was the power source, that goes back to `Estimated`. You can also set a meter from Home Assistant: choose the type and enter the IP address (optionally with `:port`). |
-| **Channel** | Total / L1 / channel 1 / L2 / channel 2 / L3 / channel 3 | Total | `Energiemeter kanaal` | Which value of the meter is the heat pump. `Total` adds up all phases or channels. Choose a phase or channel if the meter also measures other circuits. |
-| **Meters found** | – | – | – | When the page opens and with **Search**, OpenAmber looks for meters on your network for 10 seconds (mDNS). Tap **Pair** next to a meter found. A new meter replaces the previous one. |
+| **Meters found** | – | – | – | When the page opens and with **Search**, OpenAmber looks for meters on your network for 10 seconds (mDNS) and shows up to three, so the page needs no scrolling. Tap **Pair** next to a meter found. A new meter replaces the previous one. |
+
+You choose the meter's channel (total or one phase) under [General › Options](../settings-general/options.html), at **Energy meter channel**.
 
 Home Assistant shows the reading in the sensor `Energiemeter vermogen`.
 
