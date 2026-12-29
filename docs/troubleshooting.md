@@ -12,6 +12,8 @@ Actieve fouten en waarschuwingen staan op het display onder **Service > Foutmeld
 
 Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorzaak weg is. Los eerst de oorzaak op en reset dan de fout met de knop **Reset timeout-fouten** bij de foutmeldingen op het display, of met de schakelaar *Reset systeem timeout fouten* (*Reset systeem timeout fouten*) in Home Assistant.
 
+Met [automatisch herstel](./configuratie-algemeen/automatisch-herstel.html) (standaard aan) reset OpenAmber de meeste TO-fouten zelf na 15 minuten, maximaal 3 keer per fout per 24 uur. TO04 en TO11 reset je altijd zelf.
+
 ## Foutcodes van OpenAmber
 
 | Code | Melding | Uitleg |

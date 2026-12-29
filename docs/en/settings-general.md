@@ -10,7 +10,7 @@ The general settings control the system setup of the heat pump, such as whether 
 All settings below can be changed on the touchscreen and in Home Assistant. Changes take effect immediately and are saved.
 :::
 
-On the display these settings are under **Settings > General**, split over the tiles System, Display, Analytics, Mixing valves, Sensor calibration, Silent mode and Options.
+On the display these settings are under **Settings > General**, split over the tiles System, Display, Analytics, Mixing valves, Sensor calibration, Silent mode, Options and Automatic recovery.
 
 ![Settings › General](/images/instellingen/en/general.jpg)
 
@@ -24,4 +24,5 @@ Tap a tile on the display to open its settings. Each tile has its own page:
 - [Sensor calibration](./settings-general/sensor-calibration.html)
 - [Silent mode](./settings-general/silent-mode.html)
 - [Options](./settings-general/options.html)
+- [Automatic recovery](./settings-general/automatic-recovery.html)
 - [Analytics](./settings-general/analytics.html)

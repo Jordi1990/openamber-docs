@@ -10,7 +10,7 @@ De algemene instellingen beheren de systeemopzet van de warmtepomp, zoals de aan
 Alle onderstaande instellingen zijn via het touchscreen en via Home Assistant aanpasbaar. Wijzigingen worden direct doorgevoerd en opgeslagen.
 :::
 
-Op het display staan deze instellingen onder **Instellingen > Algemeen**, verdeeld over de tegels Systeem, Display, Analytics, Mengventielen, Sensor kalibratie, Stille modus en Opties.
+Op het display staan deze instellingen onder **Instellingen > Algemeen**, verdeeld over de tegels Systeem, Display, Analytics, Mengventielen, Sensor kalibratie, Stille modus, Opties en Automatisch herstel.
 
 ![Instellingen › Algemeen](/images/instellingen/nl/general.jpg)
 
@@ -24,4 +24,5 @@ Tik op het display op een tegel om de instellingen te openen. Elke tegel heeft h
 - [Sensor kalibratie](./configuratie-algemeen/sensor-kalibratie.html)
 - [Stille modus](./configuratie-algemeen/stille-modus.html)
 - [Opties](./configuratie-algemeen/opties.html)
+- [Automatisch herstel](./configuratie-algemeen/automatisch-herstel.html)
 - [Analytics](./configuratie-algemeen/analytics.html)

@@ -12,6 +12,8 @@ Active errors and warnings are shown on the display under **Service > Errors** a
 
 A TO error stops control and stays until you reset it, even when the cause is gone. Fix the cause first, then reset the error with the button **Reset timeout errors** next to the errors on the display, or with the switch *Reset systeem timeout fouten* in Home Assistant.
 
+With [automatic recovery](./settings-general/automatic-recovery.html) (on by default) OpenAmber resets most TO errors itself after 15 minutes, at most 3 times per error per 24 hours. You always reset TO04 and TO11 yourself.
+
 ## OpenAmber error codes
 
 | Code | Message | Explanation |
