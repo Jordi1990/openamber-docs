@@ -12,6 +12,7 @@ Am Display: **Einstellungen › Allgemein › Optionen**
 | :-- | :-- | :-- | :-- | :-- |
 | **Durchflussquelle** | Keine / Externer Durchflusssensor (GPIO) / Pumpenkennlinie (Durchflusskalibrierung) / Pumpen-Rückmeldung | Keine | `Debietbron` | Woher OpenAmber den Durchfluss bezieht. Damit berechnet es den aktuellen Durchfluss (l/min), die abgegebene Wärmeleistung (kW) und den Echtzeit-COP. Siehe [Durchflussquelle wählen](./optionen.html#durchflussquelle-wahlen) unten. Ersetzt den alten Schalter *Flow sensor aanwezig*: War er eingeschaltet, setzt die Firmware die Quelle beim ersten Start einmalig auf `Externer Durchflusssensor (GPIO)`. |
 | **Kalibrierung externer Durchflusssensor** | 1 bis 1000 p/l (Schritt 1) | 476 p/l | `Flow sensor calibration` | Nur für die Quelle `Externer Durchflusssensor (GPIO)`: Impulse pro Liter des eingebauten Durchflussmessers. Der Standardwert von 476 p/l gehört zu den Grundfos-VFS- und Sika-Vortex-Sensoren. Für die YF-Sensoren steht der Wert in der Tabelle [Impulse pro Liter von YF-Durchflusssensoren](./optionen.html#impulse-pro-liter-von-yf-durchflusssensoren); bei anderen Typen siehe Datenblatt. Anschluss: siehe [Durchflusssensor anschließen](../waveshare-5-zoll.html#durchflusssensor-anschliessen-optional). |
+| **Leistungsquelle** | Geschätzt / *gekoppelter Energiezähler* / Extern | Geschätzt | `Vermogensbron` | Woher der Stromverbrauch (**Stroomverbruik**) kommt, den OpenAmber für COP, Energiezähler, Analytics und EEBUS verwendet. Siehe [Leistungsquelle wählen](./optionen.html#leistungsquelle-wahlen) unten. |
 
 ## Durchflussquelle wählen
 
@@ -24,6 +25,43 @@ Am Display: **Einstellungen › Allgemein › Optionen**
 | **Pumpen-Rückmeldung** | Keine zusätzliche Hardware | Eine Schätzung anhand der PWM-Rückmeldung von Pumpe P0. Experimentell und grob; nutze diese Quelle nur, wenn du keinen Durchflusssensor hast und keine Kalibrierung durchführen willst. |
 
 Der Durchfluss der gewählten Quelle steht im Sensor **Durchfluss** (*Debiet*). Bei ausgeschalteter Pumpe melden die pumpenbasierten Quellen 0 l/min.
+
+## Leistungsquelle wählen
+
+| Quelle | Was du brauchst | Wie es funktioniert |
+| :-- | :-- | :-- |
+| **Geschätzt** | Nichts | OpenAmber schätzt den Verbrauch aus Spannung und Strom der Außeneinheit, plus Pumpe, Heizstab, Kurbelwannenheizung und Bodenwannenheizung. Gut genug für einen Eindruck; unter anderem fehlt der Verbrauch der Inneneinheit selbst. |
+| ***Gekoppelter Energiezähler*** | Ein Shelly- oder HomeWizard-Zähler im Stromkreis der Wärmepumpe, gekoppelt unter [Verbindung › Energiezähler](../einstellungen-verbindung/energiezaehler.html) | Der Zähler wird alle 5 Sekunden ausgelesen. Die Liste zeigt ihn mit seinem Namen. Ohne gekoppelten Zähler fehlt diese Auswahl. |
+| **Extern** | Ein Zähler in Home Assistant und eine Automation | Der Wert der Number `Stroomverbruik extern`, gefüllt aus Home Assistant. Siehe [Leistung aus Home Assistant](./optionen.html#leistung-aus-home-assistant). |
+
+Bekommt OpenAmber von der gewählten Quelle keinen Wert (der Zähler antwortet seit einer Minute nicht, oder Home Assistant hat nach einem Neustart noch nichts gesendet), verwendet es die Schätzung, bis wieder ein Wert da ist.
+
+In Home Assistant folgt der Sensor `Stroomverbruik` der gewählten Quelle. Die Schätzung steht immer im Sensor `Stroomverbruik geschat`.
+
+### Leistung aus Home Assistant
+
+Hast du einen Zähler, den nur Home Assistant kennt (zum Beispiel über eine andere Integration), stelle **Leistungsquelle** auf `Extern` und sende die Leistung in Watt mit einer Automation an OpenAmber:
+
+```yaml
+automation:
+  - alias: "OpenAmber: Leistung der Wärmepumpe weitergeben"
+    trigger:
+      - platform: state
+        entity_id: sensor.waermepumpe_leistung
+      - platform: homeassistant
+        event: start
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.waermepumpe_leistung') | is_number }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.openamber_stroomverbruik_extern
+        data:
+          value: "{{ states('sensor.waermepumpe_leistung') | float | abs | round(0) }}"
+```
+
+Ersetze `sensor.waermepumpe_leistung` durch deinen eigenen Sensor, in W. Liefert dein Sensor kW, multipliziere mit 1000. Nach einem Neustart von OpenAmber wird die Schätzung verwendet, bis sich der Sensor wieder ändert.
 
 ## Impulse pro Liter von YF-Durchflusssensoren
 

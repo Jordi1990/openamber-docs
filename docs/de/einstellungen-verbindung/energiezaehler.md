@@ -1,0 +1,49 @@
+---
+title: Energiezähler
+---
+
+# Energiezähler
+
+Am Display: **Einstellungen › Verbindung › Energiezähler**
+
+![Einstellungen › Verbindung › Energiezähler](/images/instellingen/de/wifi_power_meter.jpg)
+
+Standardmäßig schätzt OpenAmber den Stromverbrauch der Wärmepumpe aus Spannung und Strom der Außeneinheit, plus Pumpe und Heizstäbe. Hast du einen Energiezähler im Stromkreis der Wärmepumpe, kann OpenAmber ihn über dein Netzwerk auslesen. Stromverbrauch (**Stroomverbruik**), COP und Energiezähler stimmen dann genau. Nach dem Koppeln wählst du den Zähler als **Leistungsquelle** unter [Allgemein › Optionen](../einstellungen-allgemein/optionen.html#leistungsquelle-wahlen).
+
+OpenAmber liest den Zähler lokal alle 5 Sekunden aus, ohne Cloud. Diese Zähler werden unterstützt:
+
+| Typ | Beispiele | Voraussetzung |
+| :-- | :-- | :-- |
+| **Shelly Gen2+** | Shelly Pro 3EM, 3EM-63 Gen3, Pro EM, EM Gen3, PM Mini, Plus 1PM | Kein Passwort auf dem Shelly |
+| **Shelly Gen1** | Shelly 3EM, EM, 1PM, Plug S | Kein Passwort auf dem Shelly |
+| **HomeWizard** | kWh-Zähler (1- und 3-phasig), P1-Zähler, Energy Socket | **Lokale API** in der HomeWizard-Energy-App eingeschaltet |
+
+::: tip Die Wärmepumpe messen, nicht das ganze Haus
+Ein P1-Zähler oder ein Zähler am Hausanschluss misst das ganze Haus. Verwende als Leistungsquelle nur einen Zähler, der den Stromkreis der Wärmepumpe misst, sonst sind COP und Energiezähler falsch.
+:::
+
+| Einstellung | Optionen / Bereich | Standard | Home-Assistant-Entität | Beschreibung |
+| :-- | :-- | :-- | :-- | :-- |
+| **Gekoppelter Zähler** | – | – | `Energiemeter type`, `Energiemeter adres` | Der gekoppelte Zähler mit Typ, IP-Adresse und letztem Messwert. Mit **Entkoppeln** entfernst du den Zähler; war er die Leistungsquelle, geht diese zurück auf `Geschätzt`. Einen Zähler kannst du auch in Home Assistant einstellen: Typ wählen und IP-Adresse eintragen (optional mit `:Port`). |
+| **Kanal** | Summe / L1 / Kanal 1 / L2 / Kanal 2 / L3 / Kanal 3 | Summe | `Energiemeter kanaal` | Welcher Wert des Zählers die Wärmepumpe ist. `Summe` addiert alle Phasen oder Kanäle. Wähle eine Phase oder einen Kanal, wenn der Zähler auch andere Stromkreise misst. |
+| **Gefundene Zähler** | – | – | – | Beim Öffnen der Seite und mit **Suchen** sucht OpenAmber 10 Sekunden lang nach Zählern im Netzwerk (mDNS). Tippe bei einem gefundenen Zähler auf **Koppeln**. Ein neuer Zähler ersetzt den vorherigen. |
+
+Home Assistant zeigt den Messwert im Sensor `Energiemeter vermogen`.
+
+::: tip Niederländische Entitätsnamen
+Die Home-Assistant-Entitäten behalten in jeder Displaysprache ihren niederländischen Namen, damit Automationen beim Sprachwechsel weiter funktionieren.
+:::
+
+## Status des Zählers
+
+| Meldung | Bedeutung |
+| :-- | :-- |
+| **… W · vor …s** | Der Zähler liefert einen aktuellen Messwert. |
+| **Warte auf erste Messung** | Der Zähler wurde gerade gekoppelt oder OpenAmber ist gerade gestartet. |
+| **Nicht erreichbar** | Der Zähler antwortet seit einer Minute nicht. OpenAmber verwendet dann die Schätzung, bis der Zähler wieder antwortet. Bekommt der Zähler eine andere IP-Adresse, findet OpenAmber ihn über seinen Namen wieder. |
+| **Zähler verlangt ein Passwort** | Auf dem Shelly ist ein Passwort gesetzt. Schalte es in der Shelly-App oder auf der Webseite des Shelly aus. |
+| **Keine Leistung in der Antwort** | Die Antwort passt nicht zum gewählten Typ oder Kanal, zum Beispiel Kanal L3 bei einem einphasigen Zähler. |
+
+::: tip Zähler nicht gefunden?
+Der Zähler muss im selben Netzwerk wie das Display sein. Findet die Suche ihn nicht (manche Router lassen mDNS nicht durch), stelle ihn in Home Assistant mit `Energiemeter type` und `Energiemeter adres` ein. Einen Zähler, den nur Home Assistant kennt, kannst du mit der Quelle `Extern` weitergeben, siehe [Leistung aus Home Assistant](../einstellungen-allgemein/optionen.html#leistung-aus-home-assistant).
+:::

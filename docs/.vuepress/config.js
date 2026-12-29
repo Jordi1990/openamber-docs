@@ -168,7 +168,7 @@ export default defineUserConfig({
                   text: 'Connectiviteit',
                   link: '/configuratie-connectiviteit.html',
                   collapsible: true,
-                  children: ['/configuratie-connectiviteit/wifi.html', '/configuratie-connectiviteit/bluetooth.html'],
+                  children: ['/configuratie-connectiviteit/wifi.html', '/configuratie-connectiviteit/bluetooth.html', '/configuratie-connectiviteit/energiemeter.html'],
                 },
                 {
                   text: 'Geavanceerd',
@@ -306,7 +306,7 @@ export default defineUserConfig({
                 text: 'Connectivity',
                 link: '/en/settings-connectivity.html',
                 collapsible: true,
-                children: ['/en/settings-connectivity/wifi.html', '/en/settings-connectivity/bluetooth.html'],
+                children: ['/en/settings-connectivity/wifi.html', '/en/settings-connectivity/bluetooth.html', '/en/settings-connectivity/energy-meter.html'],
               },
               {
                 text: 'Advanced',
@@ -443,7 +443,7 @@ export default defineUserConfig({
                 text: 'Verbindung',
                 link: '/de/einstellungen-verbindung.html',
                 collapsible: true,
-                children: ['/de/einstellungen-verbindung/wlan.html', '/de/einstellungen-verbindung/bluetooth.html'],
+                children: ['/de/einstellungen-verbindung/wlan.html', '/de/einstellungen-verbindung/bluetooth.html', '/de/einstellungen-verbindung/energiezaehler.html'],
               },
               {
                 text: 'Erweitert',

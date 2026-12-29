@@ -49,6 +49,7 @@ export const pageSlugs = [
   ['configuratie-geavanceerd/pomp', 'settings-advanced/pump', 'einstellungen-erweitert/pumpe'],
   ['configuratie-connectiviteit/wifi', 'settings-connectivity/wifi', 'einstellungen-verbindung/wlan'],
   ['configuratie-connectiviteit/bluetooth', 'settings-connectivity/bluetooth', 'einstellungen-verbindung/bluetooth'],
+  ['configuratie-connectiviteit/energiemeter', 'settings-connectivity/energy-meter', 'einstellungen-verbindung/energiezaehler'],
   ['configuratie-geavanceerd', 'settings-advanced', 'einstellungen-erweitert'],
   ['configuratie-koelen', 'settings-cooling', 'einstellungen-kuehlen'],
   ['configuratie-pomp', 'settings-pump', 'einstellungen-pumpe'],
