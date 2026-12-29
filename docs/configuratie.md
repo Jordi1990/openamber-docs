@@ -33,15 +33,15 @@ De pagina's volgen de tegels onder **Instellingen** op het display. Klik op een 
   </a>
   <a class="config-card" href="./configuratie-verwarmen.html">
     <h3>🔥 Verwarmen</h3>
-    <p>Verwarmingsmodus, stooklijn per zone (5 punten), compressorvermogen, start- en stopdelta, maximale aanvoertemperatuur en noodbedrijf.</p>
+    <p>Verwarmingsmodus, stooklijn per zone (5 punten), vermogenscurve per buitentemperatuur, start- en stopdelta, maximale aanvoertemperatuur en noodbedrijf.</p>
   </a>
   <a class="config-card" href="./configuratie-koelen.html">
     <h3>❄️ Koelen</h3>
-    <p>Koelmodus, intern of extern koelsetpoint, compressorvermogen en start- en stopdelta.</p>
+    <p>Koelmodus, intern of extern koelsetpoint, vermogenscurve en start- en stopdelta.</p>
   </a>
   <a class="config-card" href="./configuratie-tapwater.html">
     <h3>🚿 Tapwater</h3>
-    <p>Boilertemperatuur, herstartdelta, weekschema, wintervermogen, ontdooien via het tapwatervat en legionellapreventie.</p>
+    <p>Boilertemperatuur, herstartdelta, weekschema, vermogenscurve, ontdooien via het tapwatervat en legionellapreventie.</p>
   </a>
   <a class="config-card" href="./configuratie-bijverwarmen.html">
     <h3>🔌 Bijverwarmen</h3>

@@ -13,7 +13,7 @@ Open [Instellingen - Tapwater](../configuratie-tapwater.html).
 
 ## Vermogen en pompgedrag
 
-1. *Tapwater basisvermogen* voor basisvermogen.
+1. *Vermogenscurve* voor het maximale compressorvermogen per buitentemperatuur (zie [Vermogenscurve](../configuratie-tapwater/vermogenscurve.html)).
 2. *Tapwater pomp startmodus* voor pompstartstrategie.
 
 ## Schema instellen

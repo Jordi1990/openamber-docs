@@ -19,7 +19,7 @@ OpenAmber is made for the **Itho Daalderop Amber 65, 95 and 120**. The **HP-S** 
 | **Operation** | A responsive 5-inch touchscreen in the original control module, in Dutch, German or English. Or a board without a screen, if you do everything through Home Assistant. |
 | **Efficiency and comfort** | The compressor modulates with a PID controller on the supply temperature and can modulate further down (to 20 Hz) than the original software. In spring and autumn the heat pump therefore runs longer instead of cycling on and off. See [Power and efficiency](./power-and-efficiency.html). |
 | **Heating** | Weather-compensated heating curve or an external setpoint, two zones with their own heating curve and optional mixing valves, and a maximum supply temperature per zone as protection. |
-| **Hot water** | Weekly schedule (for example charging on solar power), winter power and legionella prevention. |
+| **Hot water** | Weekly schedule (for example charging on solar power), power curve per outdoor temperature and legionella prevention. |
 | **Cooling** | Cooling on an internal or external setpoint, with dew point control from Home Assistant. |
 | **Defrost** | Its own defrost algorithm that decides when the outdoor unit defrosts. With an optional outdoor humidity sensor it calculates how much ice grows on the coil. See [Defrost](./defrost.html). |
 | **Energy management** | SG Ready (contacts or software) and EEBUS, so an energy management system can let the heat pump buffer heat on surplus solar or cheap power and throttle it when the grid is full. See [Energy management](./settings-energy-management.html). |
