@@ -13,7 +13,7 @@ title: Warmwasser einstellen
 
 ## Leistung und Pumpenverhalten
 
-1. **Grundleistung** für die Kompressorleistung bei normaler Ladung.
+1. **Leistungskurve** für die maximale Kompressorleistung je Außentemperatur (siehe [Leistungskurve](../einstellungen-warmwasser/leistungskurve.html)).
 2. **Pumpen-Startmodus** für die Pumpenstartstrategie.
 
 ## Zeitplan einstellen

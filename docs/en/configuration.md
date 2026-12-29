@@ -33,15 +33,15 @@ The pages follow the tiles under **Settings** on the display. Click a category f
   </a>
   <a class="config-card" href="./settings-heating.html">
     <h3>🔥 Heating</h3>
-    <p>Heating mode, heating curve per zone (5 points), compressor power, start and stop delta, maximum supply temperature and emergency mode.</p>
+    <p>Heating mode, heating curve per zone (5 points), power curve per outdoor temperature, start and stop delta, maximum supply temperature and emergency mode.</p>
   </a>
   <a class="config-card" href="./settings-cooling.html">
     <h3>❄️ Cooling</h3>
-    <p>Cooling mode, internal or external cooling setpoint, compressor power and start and stop delta.</p>
+    <p>Cooling mode, internal or external cooling setpoint, power curve and start and stop delta.</p>
   </a>
   <a class="config-card" href="./settings-hot-water.html">
     <h3>🚿 Hot water</h3>
-    <p>Tank temperature, restart delta, weekly schedule, winter power, defrosting from the hot water tank and legionella prevention.</p>
+    <p>Tank temperature, restart delta, weekly schedule, power curve, defrosting from the hot water tank and legionella prevention.</p>
   </a>
   <a class="config-card" href="./settings-auxiliary-heating.html">
     <h3>🔌 Auxiliary heating</h3>

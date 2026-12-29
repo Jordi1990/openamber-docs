@@ -13,7 +13,7 @@ Open [Settings - Hot water](../settings-hot-water.html).
 
 ## Power and pump behaviour
 
-1. **Base power** for the compressor power during normal charging.
+1. **Power curve** for the maximum compressor power per outdoor temperature (see [Power curve](../settings-hot-water/power-curve.html)).
 2. **Pump start mode** for the pump start strategy.
 
 ## Set up the schedule

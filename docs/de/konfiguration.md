@@ -33,15 +33,15 @@ Die Seiten folgen den Kacheln unter **Einstellungen** auf dem Display. Klicke au
   </a>
   <a class="config-card" href="./einstellungen-heizen.html">
     <h3>🔥 Heizen</h3>
-    <p>Heizmodus, Heizkurve pro Zone (5 Punkte), Kompressorleistung, Start- und Stoppdelta, maximale Vorlauftemperatur und Notbetrieb.</p>
+    <p>Heizmodus, Heizkurve pro Zone (5 Punkte), Leistungskurve je Außentemperatur, Start- und Stoppdelta, maximale Vorlauftemperatur und Notbetrieb.</p>
   </a>
   <a class="config-card" href="./einstellungen-kuehlen.html">
     <h3>❄️ Kühlen</h3>
-    <p>Kühlmodus, interner oder externer Kühlsollwert, Kompressorleistung sowie Start- und Stoppdelta.</p>
+    <p>Kühlmodus, interner oder externer Kühlsollwert, Leistungskurve sowie Start- und Stoppdelta.</p>
   </a>
   <a class="config-card" href="./einstellungen-warmwasser.html">
     <h3>🚿 Warmwasser</h3>
-    <p>Speichertemperatur, Neustartdelta, Wochenplan, Winterleistung, Abtauen über den Warmwasserspeicher und Legionellenschutz.</p>
+    <p>Speichertemperatur, Neustartdelta, Wochenplan, Leistungskurve, Abtauen über den Warmwasserspeicher und Legionellenschutz.</p>
   </a>
   <a class="config-card" href="./einstellungen-zusatzheizung.html">
     <h3>🔌 Zusatzheizung</h3>
