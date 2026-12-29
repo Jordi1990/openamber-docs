@@ -76,6 +76,19 @@ Reken op ruim een half uur. De kalibratie stopt vanzelf als de aanvoertemperatuu
 - De kalibratie gebruikt het interne backup-element. Zonder werkend element kan ze niet meten.
 :::
 
+### Pompcurve op het display
+
+Na een geslaagde kalibratie tekent het display onder **Laatste resultaat** de pompcurve: het debiet in L/min tegen de pompstand (PWM) van pomp P0. Scroll op het scherm naar beneden om de grafiek te zien.
+
+![Service › Onderhoud › Flowkalibratie met pompcurve](/images/instellingen/nl/service_flowkalibratie.jpg)
+
+- **Punten:** het gemeten debiet per pompstand. Een overgeslagen pompstand heeft geen punt.
+- **Donkere lijn:** het debiet dat de debietbron `Pompcurve (flowkalibratie)` gebruikt. Tussen twee gemeten pompstanden loopt die recht, boven de hoogste gemeten stand blijft het debiet gelijk.
+- **Lichte lijn:** het stuk tussen de minimale pompstand en de laagste gemeten stand. Daar is niet gemeten en wordt het debiet doorgetrokken langs de twee laagste punten.
+- **Oranje stippellijn:** de minimale pompstand waarbij de flowschakelaar doorstroming meldde.
+
+Zonder opgeslagen kalibratie is de grafiek verborgen.
+
 :::: details De formule achter de flowkalibratie
 
 Het backup-element zet een bekend vermogen om in warmte, en al die warmte gaat in het water dat langs het element stroomt. Hoe meer water er per minuut langskomt, hoe minder het opwarmt. Daaruit volgt het debiet:

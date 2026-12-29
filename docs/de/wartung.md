@@ -76,6 +76,19 @@ Rechne mit gut einer halben Stunde. Die Kalibrierung stoppt von selbst, wenn die
 - Die Kalibrierung nutzt den internen Heizstab. Ohne funktionierenden Heizstab kann sie nicht messen.
 :::
 
+### Pumpenkennlinie am Display
+
+Nach einer erfolgreichen Kalibrierung zeichnet das Display unter **Letztes Ergebnis** die Pumpenkennlinie: den Durchfluss in L/min über der Pumpenstufe (PWM) von Pumpe P0. Scrolle auf dem Bildschirm nach unten, um das Diagramm zu sehen.
+
+![Service › Wartung › Durchflusskalibrierung mit Pumpenkennlinie](/images/instellingen/de/service_flowkalibratie.jpg)
+
+- **Punkte:** der gemessene Durchfluss je Pumpenstufe. Eine übersprungene Pumpenstufe hat keinen Punkt.
+- **Dunkle Linie:** der Durchfluss, den die Durchflussquelle `Pumpenkennlinie (Durchflusskalibrierung)` verwendet. Zwischen zwei gemessenen Pumpenstufen verläuft sie gerade, oberhalb der höchsten gemessenen Stufe bleibt der Durchfluss gleich.
+- **Helle Linie:** der Abschnitt zwischen der minimalen Pumpenstufe und der niedrigsten gemessenen Stufe. Dort wurde nicht gemessen, der Durchfluss wird entlang der zwei niedrigsten Punkte verlängert.
+- **Orange gestrichelte Linie:** die minimale Pumpenstufe, bei der der Strömungsschalter Durchfluss meldete.
+
+Ohne gespeicherte Kalibrierung ist das Diagramm ausgeblendet.
+
 :::: details Die Formel hinter der Durchflusskalibrierung
 
 Der Heizstab wandelt eine bekannte Leistung in Wärme um, und diese Wärme geht vollständig in das Wasser, das am Heizstab vorbeiströmt. Je mehr Wasser pro Minute vorbeikommt, desto weniger erwärmt es sich. Daraus folgt der Durchfluss:
