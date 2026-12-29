@@ -10,7 +10,7 @@ Active errors and warnings are shown on the display under **Service > Errors** a
 
 ### Resetting an error
 
-A TO error stops control and stays until you reset it, even when the cause is gone. Fix the cause first, then reset the error with the button **Reset timeout errors** next to the errors on the display, or with the switch *Reset systeem timeout fouten* in Home Assistant.
+A TO error stops control and stays until you reset it, even when the cause is gone. TO03 is the exception: it is a warning that clears itself. Fix the cause first, then reset the error with the button **Reset timeout errors** next to the errors on the display, or with the switch *Reset systeem timeout fouten* in Home Assistant.
 
 ## OpenAmber error codes
 
@@ -18,7 +18,7 @@ A TO error stops control and stays until you reset it, even when the cause is go
 | :-- | :-- | :-- |
 | **TO01** | Pump start timeout | The pump did not start within the expected time. Check pump control, relays, operating state and the flow (flow switch), because this timeout is based on flow detection. |
 | **TO02** | Compressor start timeout | The compressor did not start within the expected time. Check permissions, protections and start conditions. |
-| **TO03** | Pump stop timeout | The pump did not stop within the expected time. Check relay status, control logic and the flow (flow switch), because this timeout is based on flow detection. |
+| **TO03** | Flow switch drops out slowly (warning) | The flow switch still reported flow 2 minutes after the pump stopped. This is a warning, not an error: the pump has stopped and the heat pump starts again as usual. The warning clears itself once the flow switch drops out. If this happens often, check the flow switch for dirt or magnetite. |
 | **TO04** | 3-way valve state error | The 3-way valve is not in the expected position (relay feedback missing or temperature deviation exceeded). Check valve control, wiring and valve motor. |
 | **TO05** | Modbus connection timeout | Modbus communication with the indoor or outdoor unit could not be restored within the expected time. Check cabling, power and Modbus settings. |
 | **TO06** | Indoor unit failsafe / restart | The indoor unit is in failsafe or has restarted. One or more output registers (1099-1113) differ from the expected state. Control has stopped. |

@@ -10,7 +10,7 @@ Actieve fouten en waarschuwingen staan op het display onder **Service > Foutmeld
 
 ### Een fout resetten
 
-Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorzaak weg is. Los eerst de oorzaak op en reset dan de fout met de knop **Reset timeout-fouten** bij de foutmeldingen op het display, of met de schakelaar *Reset systeem timeout fouten* (*Reset systeem timeout fouten*) in Home Assistant.
+Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorzaak weg is. TO03 is de uitzondering: dat is een waarschuwing die vanzelf verdwijnt. Los eerst de oorzaak op en reset dan de fout met de knop **Reset timeout-fouten** bij de foutmeldingen op het display, of met de schakelaar *Reset systeem timeout fouten* (*Reset systeem timeout fouten*) in Home Assistant.
 
 ## Foutcodes van OpenAmber
 
@@ -18,7 +18,7 @@ Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorza
 | :-- | :-- | :-- |
 | **TO01** | Pomp start timeout | De pomp startte niet binnen de verwachte tijd. Controleer pompaansturing, relais, bedrijfstoestand en de flow (flow switch), omdat deze timeout op flow-detectie wordt bepaald. |
 | **TO02** | Compressor start timeout | De compressor startte niet binnen de verwachte tijd. Controleer permissies, beveiligingen en startcondities. |
-| **TO03** | Pomp stop timeout | De pomp stopte niet binnen de verwachte tijd. Controleer relaisstatus, besturingslogica en de flow (flow switch), omdat deze timeout op flow-detectie wordt bepaald. |
+| **TO03** | Flow switch valt traag af (waarschuwing) | De flow switch meldde 2 minuten na het stoppen van de pomp nog flow. Dit is een waarschuwing, geen fout: de pomp is gestopt en de warmtepomp start gewoon weer. De melding verdwijnt vanzelf zodra de flow switch afvalt. Komt dit vaak voor, controleer dan de flow switch op vuil of magnetiet. |
 | **TO04** | 3-weg klep status fout | De 3-weg klep bevindt zich niet in de verwachte stand (relaisterugmelding ontbreekt of temperatuurafwijking overschreden). Controleer klepaansturing, bedrading en klepmotor. |
 | **TO05** | Modbus verbinding timeout | De Modbus-communicatie met de binnen- of buitenunit kon niet worden hersteld binnen de verwachte tijd. Controleer bekabeling, voeding en Modbus-instellingen. |
 | **TO06** | Binnenunit failsafe / herstart | De binnenunit bevindt zich in failsafe of is herstart. Een of meer uitgangsregisters (1099-1113) wijken af van de verwachte status. De regeling is gestopt. |
