@@ -62,6 +62,7 @@ export const pageSlugs = [
   ['hardware', 'hardware', 'hardware'],
   ['home-assistant', 'home-assistant', 'home-assistant'],
   ['installatie', 'installation', 'installation'],
+  ['homescherm', 'home-screen', 'startbildschirm'],
   ['installatie/basiscontrole', 'installation/basic-check', 'installation/grundpruefung'],
   ['installatie/controle-na-eerste-week', 'installation/check-after-first-week', 'installation/pruefung-nach-erster-woche'],
   ['installatie/eerste-opstart', 'installation/first-start', 'installation/erster-start'],

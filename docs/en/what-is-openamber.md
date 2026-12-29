@@ -6,7 +6,7 @@ title: What is OpenAmber?
 
 OpenAmber is a replacement controller for the Itho Daalderop Amber heat pump. It replaces the original WinCE controller (the screen in the control module of the indoor unit) with an ESP32 board running firmware based on [ESPHome](https://esphome.io). The indoor and outdoor units stay as they are: OpenAmber talks to both units over Modbus (RS485) and only takes over the control.
 
-![OpenAmber home screen](/images/home.jpg)
+![OpenAmber home screen](/images/instellingen/en/home_heating.jpg)
 
 ## Which heat pumps?
 
