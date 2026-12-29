@@ -78,11 +78,11 @@ Reken op ruim een half uur. De kalibratie stopt vanzelf als de aanvoertemperatuu
 
 ### Pompcurve op het display
 
-Na een geslaagde kalibratie tekent het display onder **Laatste resultaat** de pompcurve: het debiet in L/min tegen de pompstand (PWM) van pomp P0. Scroll op het scherm naar beneden om de grafiek te zien.
+Na een geslaagde kalibratie tekent het display rechts op het scherm, onder **Laatste resultaat**, de pompcurve: het debiet in L/min tegen de pompstand (PWM) van pomp P0. Boven de grafiek staan de gevonden minimale pompstand en de nieuwe *Pomp P0 PID minimum PWM*.
 
 ![Service › Onderhoud › Flowkalibratie met pompcurve](/images/instellingen/nl/service_flowkalibratie.jpg)
 
-- **Punten:** het gemeten debiet per pompstand. Een overgeslagen pompstand heeft geen punt.
+- **Punten:** het gemeten debiet per pompstand, met de waarde in L/min erboven. Een overgeslagen pompstand heeft geen punt.
 - **Donkere lijn:** het debiet dat de debietbron `Pompcurve (flowkalibratie)` gebruikt. Tussen twee gemeten pompstanden loopt die recht, boven de hoogste gemeten stand blijft het debiet gelijk.
 - **Lichte lijn:** het stuk tussen de minimale pompstand en de laagste gemeten stand. Daar is niet gemeten en wordt het debiet doorgetrokken langs de twee laagste punten.
 - **Oranje stippellijn:** de minimale pompstand waarbij de flowschakelaar doorstroming meldde.

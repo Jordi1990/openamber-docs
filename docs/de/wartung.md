@@ -78,11 +78,11 @@ Rechne mit gut einer halben Stunde. Die Kalibrierung stoppt von selbst, wenn die
 
 ### Pumpenkennlinie am Display
 
-Nach einer erfolgreichen Kalibrierung zeichnet das Display unter **Letztes Ergebnis** die Pumpenkennlinie: den Durchfluss in L/min über der Pumpenstufe (PWM) von Pumpe P0. Scrolle auf dem Bildschirm nach unten, um das Diagramm zu sehen.
+Nach einer erfolgreichen Kalibrierung zeichnet das Display rechts auf dem Bildschirm, unter **Letztes Ergebnis**, die Pumpenkennlinie: den Durchfluss in L/min über der Pumpenstufe (PWM) von Pumpe P0. Über dem Diagramm stehen die gefundene minimale Pumpenstufe und die neue *Pomp P0 PID minimum PWM*.
 
 ![Service › Wartung › Durchflusskalibrierung mit Pumpenkennlinie](/images/instellingen/de/service_flowkalibratie.jpg)
 
-- **Punkte:** der gemessene Durchfluss je Pumpenstufe. Eine übersprungene Pumpenstufe hat keinen Punkt.
+- **Punkte:** der gemessene Durchfluss je Pumpenstufe, mit dem Wert in L/min darüber. Eine übersprungene Pumpenstufe hat keinen Punkt.
 - **Dunkle Linie:** der Durchfluss, den die Durchflussquelle `Pumpenkennlinie (Durchflusskalibrierung)` verwendet. Zwischen zwei gemessenen Pumpenstufen verläuft sie gerade, oberhalb der höchsten gemessenen Stufe bleibt der Durchfluss gleich.
 - **Helle Linie:** der Abschnitt zwischen der minimalen Pumpenstufe und der niedrigsten gemessenen Stufe. Dort wurde nicht gemessen, der Durchfluss wird entlang der zwei niedrigsten Punkte verlängert.
 - **Orange gestrichelte Linie:** die minimale Pumpenstufe, bei der der Strömungsschalter Durchfluss meldete.

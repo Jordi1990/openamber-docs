@@ -78,11 +78,11 @@ Count on a little over half an hour. The calibration stops by itself if the supp
 
 ### Pump curve on the display
 
-After a successful calibration the display draws the pump curve under **Last result**: the flow in L/min against the pump level (PWM) of pump P0. Scroll down on the screen to see the chart.
+After a successful calibration the display draws the pump curve on the right of the screen, under **Last result**: the flow in L/min against the pump level (PWM) of pump P0. Above the chart are the minimum pump level that was found and the new *Pomp P0 PID minimum PWM*.
 
 ![Service › Maintenance › Flow calibration with pump curve](/images/instellingen/en/service_flowkalibratie.jpg)
 
-- **Dots:** the measured flow per pump level. A skipped pump level has no dot.
+- **Dots:** the measured flow per pump level, with the value in L/min above it. A skipped pump level has no dot.
 - **Dark line:** the flow that the flow source `Pump curve (flow calibration)` uses. It runs straight between two measured pump levels, and above the highest measured level the flow stays the same.
 - **Light line:** the part between the minimum pump level and the lowest measured level. Nothing was measured there, so the flow is extended along the two lowest points.
 - **Orange dashed line:** the minimum pump level at which the flow switch reported flow.
