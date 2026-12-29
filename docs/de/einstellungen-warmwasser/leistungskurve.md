@@ -17,4 +17,4 @@ Die Kurve ersetzt *Grundleistung*, *Winterleistung* und die *Winter-Temperatursc
 | **Außentemperatur** (Punkt 1 bis 5) | -25 bis 50 °C (Schritt 1) | -10 / 0 / 5 / 6 / 15 °C | `Vermogenscurve tapwater punt 1 buitentemperatuur` bis `punt 5` | Außentemperatur des Punkts. |
 | **Max. Frequenz** (Punkt 1 bis 5) | 20 bis 90 Hz (Schritt 1) | 72 / 72 / 72 / 43 / 43 Hz | `Vermogenscurve tapwater punt 1 max frequentie` bis `punt 5` | Höchste Kompressorfrequenz bei dieser Außentemperatur. |
 
-Der [Flüstermodus](../einstellungen-allgemein/fluestermodus.html) begrenzt das Warmwasser weiterhin zusätzlich.
+Der [Flüstermodus](../einstellungen-allgemein/fluestermodus.html) begrenzt das Warmwasser weiterhin zusätzlich. Auch für Warmwasser gilt die [feste Grenze](../einstellungen-heizen/leistungskurve.html#feste-grenze) je Außentemperatur (die orange Linie).

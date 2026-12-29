@@ -12,7 +12,7 @@ The power curve limits the compressor per outdoor temperature. You enter five po
 
 The curve replaces the former *Heating power* setting. On the first start after the update OpenAmber fills the curve with the frequency of your former choice (a flat line), so nothing changes until you adjust the curve.
 
-At the top you see the limit that applies at the current outdoor temperature. Tap a point (P1 to P5) to change it:
+At the top you see the limit that applies at the current outdoor temperature: the lowest of your curve and the fixed limit (the orange line, see [Fixed limit](#fixed-limit)). Tap a point (P1 to P5) to change it:
 
 ![Settings › Heating › Power curve › Curve point](/images/instellingen/en/vermogenscurve_punt.jpg)
 
@@ -30,7 +30,7 @@ The entities keep their Dutch names in Home Assistant: *buitentemperatuur* is ou
 - **From Hz to compressor level:** the compressor runs in 10 levels with fixed frequencies: 20, 28, 36, 43, 55, 63, 72, 79, 85 and 90 Hz (the table OpenAmber writes to the outdoor unit). The limit becomes the highest level that stays within the curve. A curve value of 50 Hz therefore gives level 4 (43 Hz).
 - **PID range:** the PID controller spreads its demand over level 1 up to the limit, so the compressor still modulates finely with a low limit.
 - **Hysteresis:** the curve only follows the outdoor temperature after a change of 1 °C, so the limit does not jump back and forth.
-- **Other limits come first:** the outdoor unit's own limit per outdoor temperature, [silent mode](../settings-general/silent-mode.html) and the discharge limiter can limit the compressor further.
+- **Other limits come first:** the [fixed limit](#fixed-limit) per outdoor temperature, [silent mode](../settings-general/silent-mode.html) and the discharge limiter can limit the compressor further.
 - **Defrost and EEBUS:** the recovery after a defrost and the power estimate for EEBUS use the same limit.
 
 ::: tip Example
@@ -38,3 +38,17 @@ For a well insulated house with underfloor heating: -10 °C 90 Hz, 0 °C 79 Hz, 
 :::
 
 Hz is not kW: at the same frequency the compressor draws more power the higher the supply temperature. See [Power and efficiency](../power-and-efficiency.html) for the power per model.
+
+## Fixed limit
+
+The curve cannot make the compressor run faster than the fixed limit per outdoor temperature. That limit is the same as in the original software and cannot be changed. If you enter a higher value, the fixed limit applies. Hot water uses the same table as heating.
+
+| Outdoor temperature | Fixed limit |
+| :-- | :-- |
+| -25 to 12 °C | 90 Hz |
+| 12 to 20 °C | 74 Hz |
+| 20 to 24 °C | 55 Hz |
+| 24 to 28 °C | 43 Hz |
+| 28 to 46 °C | 36 Hz |
+
+Outside this range the compressor runs at its lowest level. Around each transition there is a margin of 1 to 2 °C, so the limit does not jump back and forth.

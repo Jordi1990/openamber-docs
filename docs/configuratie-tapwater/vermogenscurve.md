@@ -17,4 +17,4 @@ De curve vervangt *Basisvermogen*, *Wintervermogen* en de *Wintertemperatuurdrem
 | **Buitentemperatuur** (punt 1 t/m 5) | -25 t/m 50 °C (stap 1) | -10 / 0 / 5 / 6 / 15 °C | `Vermogenscurve tapwater punt 1 buitentemperatuur` t/m `punt 5` | Buitentemperatuur van het punt. |
 | **Max frequentie** (punt 1 t/m 5) | 20 t/m 90 Hz (stap 1) | 72 / 72 / 72 / 43 / 43 Hz | `Vermogenscurve tapwater punt 1 max frequentie` t/m `punt 5` | Hoogste compressorfrequentie bij die buitentemperatuur. |
 
-[Stille modus](../configuratie-algemeen/stille-modus.html) begrenst tapwater daarnaast nog steeds.
+[Stille modus](../configuratie-algemeen/stille-modus.html) begrenst tapwater daarnaast nog steeds. Ook voor tapwater geldt de [vaste grens](../configuratie-verwarmen/vermogenscurve.html#vaste-grens) per buitentemperatuur (de oranje lijn).

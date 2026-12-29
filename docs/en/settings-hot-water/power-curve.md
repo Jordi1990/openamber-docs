@@ -17,4 +17,4 @@ The curve replaces *Base power*, *Winter power* and the *Winter temperature thre
 | **Outside temperature** (point 1 to 5) | -25 to 50 °C (step 1) | -10 / 0 / 5 / 6 / 15 °C | `Vermogenscurve tapwater punt 1 buitentemperatuur` to `punt 5` | Outdoor temperature of the point. |
 | **Max frequency** (point 1 to 5) | 20 to 90 Hz (step 1) | 72 / 72 / 72 / 43 / 43 Hz | `Vermogenscurve tapwater punt 1 max frequentie` to `punt 5` | Highest compressor frequency at that outdoor temperature. |
 
-[Silent mode](../settings-general/silent-mode.html) still limits hot water as well.
+[Silent mode](../settings-general/silent-mode.html) still limits hot water as well. The [fixed limit](../settings-heating/power-curve.html#fixed-limit) per outdoor temperature (the orange line) applies to hot water too.
