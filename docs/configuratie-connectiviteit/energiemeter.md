@@ -8,7 +8,7 @@ Op het display: **Instellingen › Connectiviteit › Energiemeter**
 
 ![Instellingen › Connectiviteit › Energiemeter](/images/instellingen/nl/wifi_power_meter.jpg)
 
-Standaard schat OpenAmber het stroomverbruik van de warmtepomp uit de spanning en stroom van de buitenunit, plus de pomp en de verwarmingselementen. Heb je een energiemeter op de groep van de warmtepomp, dan kan OpenAmber die meter uitlezen over je netwerk. Het **Stroomverbruik**, de COP en de energietellers kloppen dan precies. Na het koppelen kies je de meter als **Vermogensbron** onder [Algemeen › Opties](../configuratie-algemeen/opties.html#vermogensbron-kiezen).
+Standaard schat OpenAmber het stroomverbruik van de warmtepomp uit de spanning en stroom van de buitenunit, plus de pomp en de verwarmingselementen. Heb je een energiemeter op de groep van de warmtepomp, dan kan OpenAmber die meter uitlezen over je netwerk. Het **Stroomverbruik**, de COP en de energietellers kloppen dan precies. Na het koppelen kies je de meter als **Vermogensbron** onder [Algemeen › Meetbronnen](../configuratie-algemeen/meetbronnen.html#vermogensbron-kiezen).
 
 OpenAmber leest de meter lokaal uit, elke 5 seconden, zonder cloud. Deze meters worden ondersteund:
 
@@ -27,7 +27,11 @@ Een P1-meter of een meter op de hoofdaansluiting meet het hele huis. Gebruik als
 | **Gekoppelde meter** | – | – | `Energiemeter type`, `Energiemeter adres` | De gekoppelde meter met zijn type, IP-adres en laatste meting. Met **Ontkoppelen** haal je de meter weg; stond hij als vermogensbron, dan gaat die terug naar `Geschat`. Een meter kun je ook vanuit Home Assistant instellen: kies het type en vul het IP-adres in (eventueel met `:poort`). |
 | **Gevonden meters** | – | – | – | Bij het openen van de pagina en met **Zoeken** zoekt OpenAmber 10 seconden naar meters in je netwerk (mDNS) en toont er maximaal drie, zodat de pagina niet hoeft te scrollen. Tik bij een gevonden meter op **Koppelen**. Een nieuwe meter vervangt de vorige. |
 
-Het kanaal van de meter (totaal of één fase) kies je onder [Algemeen › Opties](../configuratie-algemeen/opties.html), bij **Kanaal energiemeter**.
+Het kanaal van de meter (totaal of één fase) kies je onder [Algemeen › Meetbronnen](../configuratie-algemeen/meetbronnen.html), bij **Kanaal energiemeter**.
+
+::: tip Zonder display
+Op een board zonder display (Leejow) werkt de energiemeter ook: stel in Home Assistant `Energiemeter type` en `Energiemeter adres` in en kies de meter met `Vermogensbron`. Zoeken kan alleen op het display.
+:::
 
 De meting staat in Home Assistant in de sensor `Energiemeter vermogen`.
 
@@ -42,5 +46,5 @@ De meting staat in Home Assistant in de sensor `Energiemeter vermogen`.
 | **Geen vermogen in het antwoord** | Het antwoord past niet bij het gekozen type of kanaal, bijvoorbeeld kanaal L3 op een 1-fase meter. |
 
 ::: tip Meter niet gevonden?
-De meter moet in hetzelfde netwerk zitten als het display. Vindt het zoeken hem niet (sommige routers laten mDNS niet door), stel hem dan in Home Assistant in met `Energiemeter type` en `Energiemeter adres`. Een meter die alleen in Home Assistant bekend is, kun je doorsturen met de bron `Extern`, zie [Vermogen uit Home Assistant](../configuratie-algemeen/opties.html#vermogen-uit-home-assistant).
+De meter moet in hetzelfde netwerk zitten als het display. Vindt het zoeken hem niet (sommige routers laten mDNS niet door), stel hem dan in Home Assistant in met `Energiemeter type` en `Energiemeter adres`. Een meter die alleen in Home Assistant bekend is, kun je doorsturen met de bron `Extern`, zie [Vermogen uit Home Assistant](../configuratie-algemeen/meetbronnen.html#vermogen-uit-home-assistant).
 :::

@@ -8,7 +8,7 @@ Am Display: **Einstellungen › Verbindung › Energiezähler**
 
 ![Einstellungen › Verbindung › Energiezähler](/images/instellingen/de/wifi_power_meter.jpg)
 
-Standardmäßig schätzt OpenAmber den Stromverbrauch der Wärmepumpe aus Spannung und Strom der Außeneinheit, plus Pumpe und Heizstäbe. Hast du einen Energiezähler im Stromkreis der Wärmepumpe, kann OpenAmber ihn über dein Netzwerk auslesen. Stromverbrauch (**Stroomverbruik**), COP und Energiezähler stimmen dann genau. Nach dem Koppeln wählst du den Zähler als **Leistungsquelle** unter [Allgemein › Optionen](../einstellungen-allgemein/optionen.html#leistungsquelle-wahlen).
+Standardmäßig schätzt OpenAmber den Stromverbrauch der Wärmepumpe aus Spannung und Strom der Außeneinheit, plus Pumpe und Heizstäbe. Hast du einen Energiezähler im Stromkreis der Wärmepumpe, kann OpenAmber ihn über dein Netzwerk auslesen. Stromverbrauch (**Stroomverbruik**), COP und Energiezähler stimmen dann genau. Nach dem Koppeln wählst du den Zähler als **Leistungsquelle** unter [Allgemein › Messquellen](../einstellungen-allgemein/messquellen.html#leistungsquelle-wahlen).
 
 OpenAmber liest den Zähler lokal alle 5 Sekunden aus, ohne Cloud. Diese Zähler werden unterstützt:
 
@@ -27,7 +27,11 @@ Ein P1-Zähler oder ein Zähler am Hausanschluss misst das ganze Haus. Verwende 
 | **Gekoppelter Zähler** | – | – | `Energiemeter type`, `Energiemeter adres` | Der gekoppelte Zähler mit Typ, IP-Adresse und letztem Messwert. Mit **Entkoppeln** entfernst du den Zähler; war er die Leistungsquelle, geht diese zurück auf `Geschätzt`. Einen Zähler kannst du auch in Home Assistant einstellen: Typ wählen und IP-Adresse eintragen (optional mit `:Port`). |
 | **Gefundene Zähler** | – | – | – | Beim Öffnen der Seite und mit **Suchen** sucht OpenAmber 10 Sekunden lang nach Zählern im Netzwerk (mDNS) und zeigt höchstens drei, damit die Seite nicht scrollen muss. Tippe bei einem gefundenen Zähler auf **Koppeln**. Ein neuer Zähler ersetzt den vorherigen. |
 
-Den Kanal des Zählers (Summe oder eine Phase) wählst du unter [Allgemein › Optionen](../einstellungen-allgemein/optionen.html) bei **Kanal Energiezähler**.
+Den Kanal des Zählers (Summe oder eine Phase) wählst du unter [Allgemein › Messquellen](../einstellungen-allgemein/messquellen.html) bei **Kanal Energiezähler**.
+
+::: tip Ohne Display
+Auf einem Board ohne Display (Leejow) funktioniert der Energiezähler auch: Stelle in Home Assistant `Energiemeter type` und `Energiemeter adres` ein und wähle den Zähler mit `Vermogensbron`. Suchen geht nur am Display.
+:::
 
 Home Assistant zeigt den Messwert im Sensor `Energiemeter vermogen`.
 
@@ -46,5 +50,5 @@ Die Home-Assistant-Entitäten behalten in jeder Displaysprache ihren niederländ
 | **Keine Leistung in der Antwort** | Die Antwort passt nicht zum gewählten Typ oder Kanal, zum Beispiel Kanal L3 bei einem einphasigen Zähler. |
 
 ::: tip Zähler nicht gefunden?
-Der Zähler muss im selben Netzwerk wie das Display sein. Findet die Suche ihn nicht (manche Router lassen mDNS nicht durch), stelle ihn in Home Assistant mit `Energiemeter type` und `Energiemeter adres` ein. Einen Zähler, den nur Home Assistant kennt, kannst du mit der Quelle `Extern` weitergeben, siehe [Leistung aus Home Assistant](../einstellungen-allgemein/optionen.html#leistung-aus-home-assistant).
+Der Zähler muss im selben Netzwerk wie das Display sein. Findet die Suche ihn nicht (manche Router lassen mDNS nicht durch), stelle ihn in Home Assistant mit `Energiemeter type` und `Energiemeter adres` ein. Einen Zähler, den nur Home Assistant kennt, kannst du mit der Quelle `Extern` weitergeben, siehe [Leistung aus Home Assistant](../einstellungen-allgemein/messquellen.html#leistung-aus-home-assistant).
 :::

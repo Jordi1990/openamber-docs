@@ -8,7 +8,7 @@ On the display: **Settings › Connectivity › Energy meter**
 
 ![Settings › Connectivity › Energy meter](/images/instellingen/en/wifi_power_meter.jpg)
 
-By default OpenAmber estimates the heat pump's power use from the voltage and current of the outdoor unit, plus the pump and the heating elements. If you have an energy meter on the heat pump's circuit, OpenAmber can read it over your network. The power use (**Stroomverbruik**), the COP and the energy totals are then exact. After pairing, choose the meter as **Power source** under [General › Options](../settings-general/options.html#choosing-the-power-source).
+By default OpenAmber estimates the heat pump's power use from the voltage and current of the outdoor unit, plus the pump and the heating elements. If you have an energy meter on the heat pump's circuit, OpenAmber can read it over your network. The power use (**Stroomverbruik**), the COP and the energy totals are then exact. After pairing, choose the meter as **Power source** under [General › Measurement sources](../settings-general/measurement-sources.html#choosing-the-power-source).
 
 OpenAmber reads the meter locally every 5 seconds, without a cloud. These meters are supported:
 
@@ -27,7 +27,11 @@ A P1 meter or a meter on the main supply measures the whole house. Only use a me
 | **Paired meter** | – | – | `Energiemeter type`, `Energiemeter adres` | The paired meter with its type, IP address and last reading. **Unpair** removes the meter; if it was the power source, that goes back to `Estimated`. You can also set a meter from Home Assistant: choose the type and enter the IP address (optionally with `:port`). |
 | **Meters found** | – | – | – | When the page opens and with **Search**, OpenAmber looks for meters on your network for 10 seconds (mDNS) and shows up to three, so the page needs no scrolling. Tap **Pair** next to a meter found. A new meter replaces the previous one. |
 
-You choose the meter's channel (total or one phase) under [General › Options](../settings-general/options.html), at **Energy meter channel**.
+You choose the meter's channel (total or one phase) under [General › Measurement sources](../settings-general/measurement-sources.html), at **Energy meter channel**.
+
+::: tip Without a display
+On a board without a display (Leejow) the energy meter works too: set `Energiemeter type` and `Energiemeter adres` in Home Assistant and choose the meter with `Vermogensbron`. Searching only works on the display.
+:::
 
 Home Assistant shows the reading in the sensor `Energiemeter vermogen`.
 
@@ -46,5 +50,5 @@ The Home Assistant entities keep their Dutch names in every display language, so
 | **No power in the answer** | The answer does not match the chosen type or channel, for example channel L3 on a single-phase meter. |
 
 ::: tip Meter not found?
-The meter must be on the same network as the display. If the search does not find it (some routers block mDNS), set it in Home Assistant with `Energiemeter type` and `Energiemeter adres`. A meter that only Home Assistant knows can be passed on with the source `External`, see [Power from Home Assistant](../settings-general/options.html#power-from-home-assistant).
+The meter must be on the same network as the display. If the search does not find it (some routers block mDNS), set it in Home Assistant with `Energiemeter type` and `Energiemeter adres`. A meter that only Home Assistant knows can be passed on with the source `External`, see [Power from Home Assistant](../settings-general/measurement-sources.html#power-from-home-assistant).
 :::

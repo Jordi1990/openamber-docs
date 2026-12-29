@@ -14,6 +14,7 @@ export const pageSlugs = [
   ['configuratie-algemeen/sensor-kalibratie', 'settings-general/sensor-calibration', 'einstellungen-allgemein/fuehlerabgleich'],
   ['configuratie-algemeen/stille-modus', 'settings-general/silent-mode', 'einstellungen-allgemein/fluestermodus'],
   ['configuratie-algemeen/opties', 'settings-general/options', 'einstellungen-allgemein/optionen'],
+  ['configuratie-algemeen/meetbronnen', 'settings-general/measurement-sources', 'einstellungen-allgemein/messquellen'],
   ['configuratie-algemeen/analytics', 'settings-general/analytics', 'einstellungen-allgemein/analytics'],
   ['configuratie-thermostaat/algemeen', 'settings-thermostat/general', 'einstellungen-thermostat/allgemein'],
   ['configuratie-thermostaat/verwarmen', 'settings-thermostat/heating', 'einstellungen-thermostat/heizen'],
