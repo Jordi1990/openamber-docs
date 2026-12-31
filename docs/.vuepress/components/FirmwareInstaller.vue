@@ -1,27 +1,34 @@
 <!--
-  FirmwareInstaller: zet OpenAmber via USB op een bord.
-  1. Verbinden: de pagina leest welke chip op het bord zit (esptool-js) en kiest in het
+  FirmwareInstaller: zet OpenAmber via USB op een board.
+  1. Verbinden: de pagina leest welke chip op het board zit (esptool-js) en kiest in het
      keuzemenu de firmware voor die chip. Je kunt zelf een andere kiezen.
   2. Installeren: het venster van ESP Web Tools opent met alleen de gekozen firmware. Daarin
      gaan ook het wissen, het schrijven en de WiFi-stap via Improv (zie firmwareManifest.js).
-  Het manifest en de firmware komen van openamber.nl; elke download wordt tegen de
-  sha256 van de GitHub-release gecontroleerd.
+  Met het vinkje Beta komt de firmware uit het bètamanifest, hetzelfde dat het display
+  gebruikt op het updatekanaal Beta. Beide manifesten komen van openamber.nl; elke download
+  wordt tegen de sha256 van de GitHub-release gecontroleerd.
 -->
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { bewaakDownloads, laadManifest } from './firmwareManifest.js'
 
-const MANIFEST = 'https://openamber.nl/openamber.manifest.json'
+const MANIFESTEN = {
+  stabiel: 'https://openamber.nl/openamber.manifest.json',
+  beta: 'https://openamber.nl/openamber.beta.manifest.json',
+}
 
-// Het bord bij elke chip. Een chip die hier niet staat, krijgt de chipnaam als label.
-const BORDEN = {
+// Het board bij elke chip. Een chip die hier niet staat, krijgt de chipnaam als label.
+const BOARDS = {
   ESP32: 'Amber Control Module',
   'ESP32-S3': 'Waveshare ESP32-S3 Touch LCD 5 inch',
   'ESP32-P4': 'Waveshare ESP32-P4 Touch LCD 7 inch',
 }
 
 const status = ref('laden')
-const manifest = ref(null)
+const manifesten = ref({})
+const beta = ref(false)
+const betaLaden = ref(false)
+const betaFout = ref(false)
 const ondersteund = ref(true)
 const veilig = ref(true)
 
@@ -32,15 +39,26 @@ const chipFout = ref('')
 const gekozen = ref('')
 const venster = ref(false)
 
+// Verwachte sha256 per download-URL, van beide kanalen. De URL's bevatten ?v=<versie>,
+// dus stabiel en beta zitten elkaar niet in de weg.
+const hashes = new Map()
 let stopBewaking = () => {}
 let manifestUrl = ''
 let serieel
 
+const manifest = computed(() => manifesten.value[beta.value ? 'beta' : 'stabiel'])
 const builds = computed(() => manifest.value?.builds ?? [])
-const bordNaam = (chipFamily) => BORDEN[chipFamily] ?? chipFamily
+const boardNaam = (chipFamily) => BOARDS[chipFamily] ?? chipFamily
 const keuze = computed(() => builds.value.find((b) => b.chipFamily === gekozen.value))
 const past = computed(() => !chip.value || chip.value === gekozen.value)
 const geenFirmware = computed(() => chip.value && !builds.value.some((b) => b.chipFamily === chip.value))
+const betaGelijk = computed(() => beta.value && manifest.value?.version === manifesten.value.stabiel?.version)
+
+const laad = async (kanaal) => {
+  const geladen = await laadManifest(MANIFESTEN[kanaal])
+  for (const [url, hash] of geladen.hashes) hashes.set(url, hash)
+  manifesten.value = { ...manifesten.value, [kanaal]: geladen.manifest }
+}
 
 onMounted(async () => {
   try {
@@ -48,10 +66,9 @@ onMounted(async () => {
     serieel = await import('esp-web-tools/dist/util/serial.js')
     ondersteund.value = serieel.isSerialSupported()
     veilig.value = window.isSecureContext
-    const geladen = await laadManifest(MANIFEST)
     // ESP Web Tools controleert de firmware niet zelf: dat doen wij bij het downloaden.
-    stopBewaking = bewaakDownloads(geladen.hashes)
-    manifest.value = geladen.manifest
+    stopBewaking = bewaakDownloads(hashes)
+    await laad('stabiel')
     status.value = 'klaar'
   } catch (e) {
     console.error(e)
@@ -64,7 +81,23 @@ onBeforeUnmount(() => {
   if (manifestUrl) URL.revokeObjectURL(manifestUrl)
 })
 
-// Vraagt de browser om de poort en leest de chip uit. Het bord gaat daarvoor even in de
+// De beta pas ophalen als iemand hem aanvinkt: dat scheelt een opvraging bij GitHub.
+const kiesBeta = async () => {
+  betaFout.value = false
+  if (!beta.value || manifesten.value.beta) return
+  betaLaden.value = true
+  try {
+    await laad('beta')
+  } catch (e) {
+    console.error(e)
+    betaFout.value = true
+    beta.value = false
+  } finally {
+    betaLaden.value = false
+  }
+}
+
+// Vraagt de browser om de poort en leest de chip uit. Het board gaat daarvoor even in de
 // downloadmodus en start daarna opnieuw op; er wordt niets geschreven.
 const verbind = async () => {
   let port
@@ -112,7 +145,7 @@ const installeer = async () => {
     await port.open({ baudRate: 115200, bufferSize: 8192 })
   } catch (e) {
     console.error(e)
-    alert('Het bord is niet meer bereikbaar. Controleer de kabel en klik opnieuw op "Verbind met je bord".')
+    alert('Het board is niet meer bereikbaar. Controleer de kabel en klik opnieuw op "Verbind met je board".')
     poort.value = null
     return
   }
@@ -134,37 +167,48 @@ const installeer = async () => {
       <p v-if="!veilig">Installeren kan alleen via een beveiligde verbinding (https).</p>
       <p v-else-if="!ondersteund">Deze browser kan geen firmware via USB installeren. Open deze pagina op een computer in Chrome, Edge of Firefox (versie 151 of nieuwer).</p>
 
-      <template v-else-if="!poort">
-        <button type="button" @click="verbind">Verbind met je bord</button>
-        <p class="klein">Nieuwste versie: OpenAmber {{ manifest.version }}</p>
-      </template>
-
-      <p v-else-if="verbinden">Chip op het bord lezen…</p>
-
       <template v-else>
-        <p v-if="geenFirmware" class="let-op">Gevonden: <strong>{{ chip }}</strong>. Daarvoor is geen OpenAmber-firmware.</p>
-        <p v-else-if="chip">Gevonden: <strong>{{ chip }}</strong>. De firmware hieronder is daarop gekozen.</p>
-        <p v-else class="let-op">{{ chipFout }} Kies zelf de firmware, of zie de tips hieronder.</p>
+        <template v-if="!poort">
+          <button type="button" @click="verbind">Verbind met je board</button>
+        </template>
 
-        <label>
-          Firmware voor
-          <select v-model="gekozen">
-            <option disabled value="">Kies je bord</option>
-            <option v-for="b in builds" :key="b.chipFamily" :value="b.chipFamily">
-              {{ bordNaam(b.chipFamily) }} ({{ b.chipFamily }}){{ b.chipFamily === chip ? ' – aanbevolen' : '' }}
-            </option>
-          </select>
+        <p v-else-if="verbinden">Chip op het board lezen…</p>
+
+        <template v-else>
+          <p v-if="geenFirmware" class="let-op">Gevonden: <strong>{{ chip }}</strong>. Daarvoor is geen OpenAmber-firmware.</p>
+          <p v-else-if="chip">Gevonden: <strong>{{ chip }}</strong>. De firmware hieronder is daarop gekozen.</p>
+          <p v-else class="let-op">{{ chipFout }} Kies zelf de firmware, of zie de tips hieronder.</p>
+
+          <label class="keuze">
+            Firmware voor
+            <select v-model="gekozen">
+              <option disabled value="">Kies je board</option>
+              <option v-for="b in builds" :key="b.chipFamily" :value="b.chipFamily">
+                {{ boardNaam(b.chipFamily) }} ({{ b.chipFamily }}){{ b.chipFamily === chip ? ' – aanbevolen' : '' }}
+              </option>
+            </select>
+          </label>
+
+          <p v-if="gekozen && !past" class="let-op">
+            Deze firmware is voor een {{ gekozen }}, maar op je board zit een {{ chip }}. Daarop start ze niet, dus installeren kan niet.
+          </p>
+        </template>
+
+        <label class="vinkje">
+          <input v-model="beta" type="checkbox" :disabled="betaLaden || venster" @change="kiesBeta" />
+          Beta installeren in plaats van de stabiele versie
         </label>
+        <p v-if="betaLaden" class="klein">Beta ophalen…</p>
+        <p v-else-if="betaFout" class="let-op">De beta kon niet worden geladen. Je installeert de stabiele versie.</p>
+        <p v-else-if="betaGelijk" class="klein">Er is nu geen nieuwere beta: de beta is gelijk aan de stabiele versie.</p>
+        <p v-else-if="beta" class="let-op">Een beta is nieuwer en kan nog fouten bevatten.</p>
+        <p class="klein">Versie: OpenAmber {{ manifest.version }}</p>
 
-        <p v-if="gekozen && !past" class="let-op">
-          Deze firmware is voor een {{ gekozen }}, maar op je bord zit een {{ chip }}. Daarop start ze niet, dus installeren kan niet.
-        </p>
-
-        <div class="knoppen">
-          <button type="button" :disabled="!keuze || !past || venster" @click="installeer">
+        <div v-if="poort && !verbinden" class="knoppen">
+          <button type="button" :disabled="!keuze || !past || venster || betaLaden" @click="installeer">
             Installeer OpenAmber {{ manifest.version }}
           </button>
-          <button type="button" class="tweede" :disabled="venster" @click="verbind">Ander bord verbinden</button>
+          <button type="button" class="tweede" :disabled="venster" @click="verbind">Ander board verbinden</button>
         </div>
       </template>
     </template>
@@ -174,13 +218,15 @@ const installeer = async () => {
 </template>
 
 <style scoped>
+/* Kleuren van het thema, zodat de knop ook in dark mode klopt. */
 .firmware-installer {
   margin: 1.5rem 0;
   padding: 1.5rem;
   text-align: center;
-  border: 1px solid var(--c-border, #e2e8f0);
+  color: var(--vp-c-text);
+  border: 1px solid var(--vp-c-border);
   border-radius: 8px;
-  background: var(--c-bg-light, #f8fafc);
+  background: var(--vp-c-bg-alt);
 }
 
 .firmware-installer p {
@@ -189,16 +235,29 @@ const installeer = async () => {
 
 .klein {
   font-size: 0.9em;
-  opacity: 0.8;
+  color: var(--vp-c-text-mute);
 }
 
 .let-op {
-  color: var(--c-warning-text, #b45309);
+  color: var(--vp-c-yellow-text, #b45309);
 }
 
 label {
   display: block;
+}
+
+.keuze {
   margin: 1rem 0;
+}
+
+.vinkje {
+  margin: 1rem 0 0.25rem;
+  cursor: pointer;
+}
+
+.vinkje input {
+  margin-right: 0.4rem;
+  accent-color: var(--vp-c-accent-bg);
 }
 
 select {
@@ -206,6 +265,10 @@ select {
   padding: 0.4rem 0.5rem;
   font: inherit;
   max-width: 100%;
+  color: var(--vp-c-text);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
 }
 
 .knoppen {
@@ -213,21 +276,23 @@ select {
   flex-wrap: wrap;
   gap: 0.75rem;
   justify-content: center;
+  margin-top: 1rem;
 }
 
 button {
   padding: 0.75rem 1.5rem;
   font: inherit;
   font-weight: 600;
-  color: #fff;
-  background: #1d4ed8;
-  border: 0;
+  color: var(--vp-c-white, #fff);
+  background: var(--vp-c-accent-bg);
+  border: 1px solid var(--vp-c-accent-bg);
   border-radius: 8px;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  background: #1e40af;
+  background: var(--vp-c-accent-hover);
+  border-color: var(--vp-c-accent-hover);
 }
 
 button:disabled {
@@ -236,17 +301,17 @@ button:disabled {
 }
 
 button:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--vp-c-accent-soft);
   outline-offset: 2px;
 }
 
 button.tweede {
-  color: #1d4ed8;
+  color: var(--vp-c-accent);
   background: transparent;
-  border: 1px solid #1d4ed8;
+  border-color: var(--vp-c-accent);
 }
 
 button.tweede:hover:not(:disabled) {
-  background: rgba(29, 78, 216, 0.08);
+  background: var(--vp-c-accent-soft);
 }
 </style>
