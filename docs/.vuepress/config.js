@@ -150,7 +150,7 @@ export default defineUserConfig({
                   text: 'Tapwater',
                   link: '/configuratie-tapwater.html',
                   collapsible: true,
-                  children: ['/configuratie-tapwater/algemeen.html', '/configuratie-tapwater/schema.html', '/configuratie-tapwater/legionella.html', '/configuratie-tapwater/winter.html', '/configuratie-tapwater/ontdooien.html'],
+                  children: ['/configuratie-tapwater/algemeen.html', '/configuratie-tapwater/schema.html', '/configuratie-tapwater/legionella.html', '/configuratie-tapwater/winter.html', '/configuratie-tapwater/boost.html', '/configuratie-tapwater/ontdooien.html'],
                 },
                 {
                   text: 'Bijverwarmen',
@@ -288,7 +288,7 @@ export default defineUserConfig({
                 text: 'Hot water',
                 link: '/en/settings-hot-water.html',
                 collapsible: true,
-                children: ['/en/settings-hot-water/general.html', '/en/settings-hot-water/schedule.html', '/en/settings-hot-water/legionella.html', '/en/settings-hot-water/winter.html', '/en/settings-hot-water/defrosting.html'],
+                children: ['/en/settings-hot-water/general.html', '/en/settings-hot-water/schedule.html', '/en/settings-hot-water/legionella.html', '/en/settings-hot-water/winter.html', '/en/settings-hot-water/boost.html', '/en/settings-hot-water/defrosting.html'],
               },
               {
                 text: 'Auxiliary heating',
@@ -425,7 +425,7 @@ export default defineUserConfig({
                 text: 'Warmwasser',
                 link: '/de/einstellungen-warmwasser.html',
                 collapsible: true,
-                children: ['/de/einstellungen-warmwasser/allgemein.html', '/de/einstellungen-warmwasser/zeitplan.html', '/de/einstellungen-warmwasser/legionellen.html', '/de/einstellungen-warmwasser/winter.html', '/de/einstellungen-warmwasser/abtauen.html'],
+                children: ['/de/einstellungen-warmwasser/allgemein.html', '/de/einstellungen-warmwasser/zeitplan.html', '/de/einstellungen-warmwasser/legionellen.html', '/de/einstellungen-warmwasser/winter.html', '/de/einstellungen-warmwasser/boost.html', '/de/einstellungen-warmwasser/abtauen.html'],
               },
               {
                 text: 'Zusatzheizung',

@@ -4,7 +4,7 @@ title: Warmwasser
 
 # Warmwasser
 
-Die Einstellungen für Trinkwarmwasser (DHW) steuern das Aufheizen des Warmwasserspeichers. OpenAmber bietet viele Möglichkeiten für sparsames Aufheizen, Zeitpläne (z. B. für eigenen Solarstrom), Winter-Boost und automatischen Legionellenschutz.
+Die Einstellungen für Trinkwarmwasser (DHW) steuern das Aufheizen des Warmwasserspeichers. OpenAmber bietet viele Möglichkeiten für sparsames Aufheizen, Zeitpläne (z. B. für eigenen Solarstrom), Winter-Boost, einen Warmwasser-Boost auf Abruf und automatischen Legionellenschutz.
 
 ::: tip Empfohlene Reihenfolge
 1. Stelle einen realistischen Grundkomfort ein (`Sollwert` und `Wiederstart-Delta`).
@@ -24,4 +24,5 @@ Tippe am Display auf eine Kachel, um ihre Einstellungen zu öffnen. Jede Kachel 
 - [Zeitplan](./einstellungen-warmwasser/zeitplan.html)
 - [Legionellen](./einstellungen-warmwasser/legionellen.html)
 - [Winter](./einstellungen-warmwasser/winter.html)
+- [Boost](./einstellungen-warmwasser/boost.html)
 - [Abtauen](./einstellungen-warmwasser/abtauen.html)
