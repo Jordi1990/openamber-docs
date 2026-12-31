@@ -13,6 +13,9 @@
 // toont het daarna een link naar het board. Firmware zonder improv_serial reageert niet;
 // dan gaat ESP Web Tools na ongeveer 10 seconden verder zonder WiFi-stap.
 
+// De fetch van de browser, vastgelegd voordat bewaakDownloads() hem vervangt.
+const kaleFetch = globalThis.fetch.bind(globalThis)
+
 const GITHUB_RELEASES = 'https://api.github.com/repos/Jordi1990/openamber/releases/tags/'
 
 // sha256 per bestandsnaam volgens GitHub, voor één release. Faalt als GitHub niet te
@@ -32,8 +35,10 @@ const githubHashes = async (versie) => {
 
 // Controleert of de factory.bin er is, zonder het hele bestand op te halen. Negeert de
 // server het Range-verzoek, dan komt het hele bestand terug; dat werkt ook.
+// Gebruikt de fetch van de browser zelf, buiten bewaakDownloads() om: die zou deze ene byte
+// tegen de hash van het hele bestand houden en afkeuren.
 const bestaat = async (url) => {
-  const res = await fetch(url, { headers: { Range: 'bytes=0-0' } })
+  const res = await kaleFetch(url, { headers: { Range: 'bytes=0-0' } })
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
   await res.body?.cancel()
 }
