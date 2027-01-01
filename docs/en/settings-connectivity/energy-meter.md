@@ -29,7 +29,7 @@ A P1 meter or a meter on the main supply measures the whole house. Only use a me
 | **Paired meter** | – | – | `Energiemeter type`, `Energiemeter adres` | The paired meter with its type, IP address and last reading. **Unpair** removes the meter; if it was the power source, that goes back to `Estimated`. You can also set a meter from Home Assistant: choose the type and enter the IP address (optionally with `:port`). |
 | **Meters found** | – | – | – | When the page opens and with **Search**, OpenAmber looks for meters on your network for 10 seconds (mDNS) and shows up to three (two when a meter is already paired), so the page needs no scrolling. Tap **Pair** next to a meter found. A new meter replaces the previous one. |
 
-You choose the meter's channel (total or one phase) under [General › Measurement sources](../settings-general/measurement-sources.html), at **Energy meter channel**. This setting appears once the meter is the power source.
+OpenAmber always uses the total of all phases or channels of the meter, so do not connect other circuits to it.
 
 ::: tip Without a display
 On a board without a display (Leejow) the energy meter works too: set `Energiemeter type` and `Energiemeter adres` in Home Assistant and choose the meter with `Vermogensbron`. Searching only works on the display.
@@ -49,7 +49,7 @@ The Home Assistant entities keep their Dutch names in every display language, so
 | **Waiting for first reading** | The meter was just paired or OpenAmber just started. |
 | **Not reachable** | The meter has not answered for a minute. OpenAmber then uses the estimate until the meter answers again. If a meter paired on the display gets another IP address, OpenAmber finds it again by its name. |
 | **Meter asks for a password** | A password is set on the Shelly. Turn it off in the Shelly app or on the Shelly's web page. |
-| **No power in the answer** | The answer does not match the chosen type or channel, for example channel L3 on a single-phase meter. |
+| **No power in the answer** | The answer does not match the chosen type, or a phase or channel of the meter gives no value. |
 
 ::: tip Meter not found?
 The meter must be on the same network as the display. If the search does not find it (some routers block mDNS), set it in Home Assistant with `Energiemeter type` and `Energiemeter adres`. A meter that only Home Assistant knows can be passed on with the source `External`, see [Power from Home Assistant](../settings-general/measurement-sources.html#power-from-home-assistant).

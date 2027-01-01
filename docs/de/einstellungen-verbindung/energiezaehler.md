@@ -29,7 +29,7 @@ Ein P1-Zähler oder ein Zähler am Hausanschluss misst das ganze Haus. Verwende 
 | **Gekoppelter Zähler** | – | – | `Energiemeter type`, `Energiemeter adres` | Der gekoppelte Zähler mit Typ, IP-Adresse und letztem Messwert. Mit **Entkoppeln** entfernst du den Zähler; war er die Leistungsquelle, geht diese zurück auf `Geschätzt`. Einen Zähler kannst du auch in Home Assistant einstellen: Typ wählen und IP-Adresse eintragen (optional mit `:Port`). |
 | **Gefundene Zähler** | – | – | – | Beim Öffnen der Seite und mit **Suchen** sucht OpenAmber 10 Sekunden lang nach Zählern im Netzwerk (mDNS) und zeigt höchstens drei (zwei, wenn schon ein Zähler gekoppelt ist), damit die Seite nicht scrollen muss. Tippe bei einem gefundenen Zähler auf **Koppeln**. Ein neuer Zähler ersetzt den vorherigen. |
 
-Den Kanal des Zählers (Summe oder eine Phase) wählst du unter [Allgemein › Messquellen](../einstellungen-allgemein/messquellen.html) bei **Kanal Energiezähler**. Die Einstellung erscheint, sobald der Zähler die Leistungsquelle ist.
+OpenAmber verwendet immer die Summe aller Phasen oder Kanäle des Zählers. Schließe also keine anderen Stromkreise daran an.
 
 ::: tip Ohne Display
 Auf einem Board ohne Display (Leejow) funktioniert der Energiezähler auch: Stelle in Home Assistant `Energiemeter type` und `Energiemeter adres` ein und wähle den Zähler mit `Vermogensbron`. Suchen geht nur am Display.
@@ -49,7 +49,7 @@ Die Home-Assistant-Entitäten behalten in jeder Displaysprache ihren niederländ
 | **Warte auf erste Messung** | Der Zähler wurde gerade gekoppelt oder OpenAmber ist gerade gestartet. |
 | **Nicht erreichbar** | Der Zähler antwortet seit einer Minute nicht. OpenAmber verwendet dann die Schätzung, bis der Zähler wieder antwortet. Bekommt ein am Display gekoppelter Zähler eine andere IP-Adresse, findet OpenAmber ihn über seinen Namen wieder. |
 | **Zähler verlangt ein Passwort** | Auf dem Shelly ist ein Passwort gesetzt. Schalte es in der Shelly-App oder auf der Webseite des Shelly aus. |
-| **Keine Leistung in der Antwort** | Die Antwort passt nicht zum gewählten Typ oder Kanal, zum Beispiel Kanal L3 bei einem einphasigen Zähler. |
+| **Keine Leistung in der Antwort** | Die Antwort passt nicht zum gewählten Typ, oder eine Phase oder ein Kanal des Zählers liefert keinen Wert. |
 
 ::: tip Zähler nicht gefunden?
 Der Zähler muss im selben Netzwerk wie das Display sein. Findet die Suche ihn nicht (manche Router lassen mDNS nicht durch), stelle ihn in Home Assistant mit `Energiemeter type` und `Energiemeter adres` ein. Einen Zähler, den nur Home Assistant kennt, kannst du mit der Quelle `Extern` weitergeben, siehe [Leistung aus Home Assistant](../einstellungen-allgemein/messquellen.html#leistung-aus-home-assistant).

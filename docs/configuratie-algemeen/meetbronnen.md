@@ -13,15 +13,14 @@ Onder Meetbronnen kies je waar OpenAmber het stroomverbruik van de warmtepomp va
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Vermogensbron** | Geschat / *gekoppelde energiemeter* / Extern | Geschat | `Vermogensbron` | Waar het **Stroomverbruik** vandaan komt dat OpenAmber gebruikt voor de COP, de energietellers, analytics en EEBUS. Zie [Vermogensbron kiezen](#vermogensbron-kiezen) hieronder. |
-| **Kanaal energiemeter** | Totaal / L1 / kanaal 1 / L2 / kanaal 2 / L3 / kanaal 3 | Totaal | `Energiemeter kanaal` | Op het display alleen zichtbaar als een gekoppelde [energiemeter](../configuratie-connectiviteit/energiemeter.html) de vermogensbron is. Welke waarde van de meter de warmtepomp is. `Totaal` telt alle fasen of kanalen op. Kies een fase of kanaal als de meter ook andere groepen meet. |
-| **Stroomverbruik nu** | – | – | `Stroomverbruik` | Het actuele vermogen van de gekozen bron. Zo zie je direct wat een andere bron of een ander kanaal doet. Eronder staat waar de waarde vandaan komt, ook als OpenAmber de schatting gebruikt omdat de bron geen actuele waarde heeft. |
+| **Stroomverbruik nu** | – | – | `Stroomverbruik` | Het actuele vermogen van de gekozen bron. Zo zie je direct wat een andere bron doet. Eronder staat waar de waarde vandaan komt, ook als OpenAmber de schatting gebruikt omdat de bron geen actuele waarde heeft. |
 
 ## Vermogensbron kiezen
 
 | Bron | Wat je nodig hebt | Hoe het werkt |
 | :-- | :-- | :-- |
 | **Geschat** | Niets | OpenAmber schat het verbruik uit de spanning en stroom van de buitenunit, plus de pomp, het verwarmingselement, de carterverwarming en de bodemplaatverwarming. Goed genoeg voor een indruk; de schatting mist onder meer het verbruik van de binnenunit zelf. |
-| ***Gekoppelde energiemeter*** | Een Shelly- of HomeWizard-meter op de groep van de warmtepomp, gekoppeld onder [Connectiviteit › Energiemeter](../configuratie-connectiviteit/energiemeter.html) | De meter wordt elke 5 seconden uitgelezen. In de lijst staat hij met zijn naam. Zonder gekoppelde meter staat deze keuze er niet. |
+| ***Gekoppelde energiemeter*** | Een Shelly- of HomeWizard-meter op de groep van de warmtepomp, gekoppeld onder [Connectiviteit › Energiemeter](../configuratie-connectiviteit/energiemeter.html) | De meter wordt elke 5 seconden uitgelezen. OpenAmber gebruikt het totaal van alle fasen of kanalen, dus de meter mag alleen de warmtepomp meten. In de lijst staat hij met zijn naam. Zonder gekoppelde meter staat deze keuze er niet. |
 | **Extern** | Een meter in Home Assistant en een automatisering | De waarde van het number `Stroomverbruik extern`, gevuld vanuit Home Assistant. Zie [Vermogen uit Home Assistant](#vermogen-uit-home-assistant). |
 
 Krijgt OpenAmber van de gekozen bron geen waarde (de meter antwoordt een minuut niet, of na een herstart heeft Home Assistant nog niets gestuurd), dan gebruikt het de schatting tot er weer een waarde is.

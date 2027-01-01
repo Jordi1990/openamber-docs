@@ -29,7 +29,7 @@ Een P1-meter of een meter op de hoofdaansluiting meet het hele huis. Gebruik als
 | **Gekoppelde meter** | – | – | `Energiemeter type`, `Energiemeter adres` | De gekoppelde meter met zijn type, IP-adres en laatste meting. Met **Ontkoppelen** haal je de meter weg; stond hij als vermogensbron, dan gaat die terug naar `Geschat`. Een meter kun je ook vanuit Home Assistant instellen: kies het type en vul het IP-adres in (eventueel met `:poort`). |
 | **Gevonden meters** | – | – | – | Bij het openen van de pagina en met **Zoeken** zoekt OpenAmber 10 seconden naar meters in je netwerk (mDNS) en toont er maximaal drie (twee als er al een meter gekoppeld is), zodat de pagina niet hoeft te scrollen. Tik bij een gevonden meter op **Koppelen**. Een nieuwe meter vervangt de vorige. |
 
-Het kanaal van de meter (totaal of één fase) kies je onder [Algemeen › Meetbronnen](../configuratie-algemeen/meetbronnen.html), bij **Kanaal energiemeter**. Die instelling verschijnt zodra de meter de vermogensbron is.
+OpenAmber gebruikt altijd het totaal van alle fasen of kanalen van de meter. Sluit er dus geen andere groepen op aan.
 
 ::: tip Zonder display
 Op een board zonder display (Leejow) werkt de energiemeter ook: stel in Home Assistant `Energiemeter type` en `Energiemeter adres` in en kies de meter met `Vermogensbron`. Zoeken kan alleen op het display.
@@ -45,7 +45,7 @@ De meting staat in Home Assistant in de sensor `Energiemeter vermogen`.
 | **Wacht op eerste meting** | De meter is net gekoppeld of OpenAmber is net gestart. |
 | **Niet bereikbaar** | De meter antwoordt al een minuut niet. OpenAmber gebruikt dan de schatting tot de meter weer antwoordt. Krijgt een op het display gekoppelde meter een ander IP-adres, dan zoekt OpenAmber hem op zijn naam terug. |
 | **Meter vraagt een wachtwoord** | Op de Shelly staat een wachtwoord. Zet het uit in de Shelly-app of de webpagina van de Shelly. |
-| **Geen vermogen in het antwoord** | Het antwoord past niet bij het gekozen type of kanaal, bijvoorbeeld kanaal L3 op een 1-fase meter. |
+| **Geen vermogen in het antwoord** | Het antwoord past niet bij het gekozen type, of een fase of kanaal van de meter geeft geen waarde. |
 
 ::: tip Meter niet gevonden?
 De meter moet in hetzelfde netwerk zitten als het display. Vindt het zoeken hem niet (sommige routers laten mDNS niet door), stel hem dan in Home Assistant in met `Energiemeter type` en `Energiemeter adres`. Een meter die alleen in Home Assistant bekend is, kun je doorsturen met de bron `Extern`, zie [Vermogen uit Home Assistant](../configuratie-algemeen/meetbronnen.html#vermogen-uit-home-assistant).
