@@ -29,7 +29,7 @@ Een P1-meter of een meter op de hoofdaansluiting meet het hele huis. Gebruik als
 | **Gekoppelde meter** | – | – | `Energiemeter type`, `Energiemeter adres` | De gekoppelde meter met zijn type, IP-adres en laatste meting. Met **Ontkoppelen** haal je de meter weg; stond hij als vermogensbron, dan gaat die terug naar `Geschat`. Een meter kun je ook vanuit Home Assistant instellen: kies het type en vul het IP-adres in (eventueel met `:poort`). |
 | **Gevonden meters** | – | – | – | Bij het openen van de pagina en met **Zoeken** zoekt OpenAmber 10 seconden naar meters in je netwerk (mDNS) en toont er maximaal drie (twee als er al een meter gekoppeld is), zodat de pagina niet hoeft te scrollen. Tik bij een gevonden meter op **Koppelen**. Een nieuwe meter vervangt de vorige. |
 
-OpenAmber gebruikt altijd het totaal van alle fasen of kanalen van de meter. Sluit er dus geen andere groepen op aan.
+OpenAmber gebruikt altijd het totaal van alle fasen of kanalen van de meter. Sluit er dus geen andere groepen op aan. Alleen voor de [flowkalibratie](../onderhoud.html#vermogen-van-het-element) kies je een kanaal: dat van het backup-element.
 
 ::: tip Zonder display
 Op een board zonder display (Leejow) werkt de energiemeter ook: stel in Home Assistant `Energiemeter type` en `Energiemeter adres` in en kies de meter met `Vermogensbron`. Zoeken kan alleen op het display.

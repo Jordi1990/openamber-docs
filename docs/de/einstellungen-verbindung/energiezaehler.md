@@ -29,7 +29,7 @@ Ein P1-Zähler oder ein Zähler am Hausanschluss misst das ganze Haus. Verwende 
 | **Gekoppelter Zähler** | – | – | `Energiemeter type`, `Energiemeter adres` | Der gekoppelte Zähler mit Typ, IP-Adresse und letztem Messwert. Mit **Entkoppeln** entfernst du den Zähler; war er die Leistungsquelle, geht diese zurück auf `Geschätzt`. Einen Zähler kannst du auch in Home Assistant einstellen: Typ wählen und IP-Adresse eintragen (optional mit `:Port`). |
 | **Gefundene Zähler** | – | – | – | Beim Öffnen der Seite und mit **Suchen** sucht OpenAmber 10 Sekunden lang nach Zählern im Netzwerk (mDNS) und zeigt höchstens drei (zwei, wenn schon ein Zähler gekoppelt ist), damit die Seite nicht scrollen muss. Tippe bei einem gefundenen Zähler auf **Koppeln**. Ein neuer Zähler ersetzt den vorherigen. |
 
-OpenAmber verwendet immer die Summe aller Phasen oder Kanäle des Zählers. Schließe also keine anderen Stromkreise daran an.
+OpenAmber verwendet immer die Summe aller Phasen oder Kanäle des Zählers. Schließe also keine anderen Stromkreise daran an. Nur für die [Durchflusskalibrierung](../wartung.html#leistung-des-heizstabs) wählst du einen Kanal: den des Heizstabs.
 
 ::: tip Ohne Display
 Auf einem Board ohne Display (Leejow) funktioniert der Energiezähler auch: Stelle in Home Assistant `Energiemeter type` und `Energiemeter adres` ein und wähle den Zähler mit `Vermogensbron`. Suchen geht nur am Display.
