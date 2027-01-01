@@ -83,6 +83,17 @@ Rechne mit gut einer halben Stunde. Die Kalibrierung stoppt von selbst, wenn die
 - Die Kalibrierung nutzt den internen Heizstab. Ohne funktionierenden Heizstab kann sie nicht messen.
 :::
 
+### Pumpenkennlinie am Display
+
+Nach einer erfolgreichen Kalibrierung zeichnet das Display rechts auf dem Bildschirm, unter **Letztes Ergebnis**, die Pumpenkennlinie: den Durchfluss in L/min über der Pumpenstufe (PWM) von Pumpe P0. Über dem Diagramm stehen die gefundene minimale Pumpenstufe, die neue *Pomp P0 PID minimum PWM* und die Leistung des Heizstabs, mit der gerechnet wurde. Das Diagramm ist auch auf den Screenshots oben zu sehen.
+
+- **Punkte:** der gemessene Durchfluss je Pumpenstufe, mit dem Wert in L/min darüber. Eine übersprungene Pumpenstufe hat keinen Punkt.
+- **Dunkle Linie:** der Durchfluss, den die Durchflussquelle `Pumpenkennlinie (Durchflusskalibrierung)` verwendet. Zwischen zwei gemessenen Pumpenstufen verläuft sie gerade, oberhalb der höchsten gemessenen Stufe bleibt der Durchfluss gleich.
+- **Helle Linie:** der Abschnitt zwischen der minimalen Pumpenstufe und der niedrigsten gemessenen Stufe. Dort wurde nicht gemessen, der Durchfluss wird entlang der zwei niedrigsten Punkte verlängert.
+- **Orange gestrichelte Linie:** die minimale Pumpenstufe, bei der der Strömungsschalter Durchfluss meldete.
+
+Ohne gespeicherte Kalibrierung ist das Diagramm ausgeblendet.
+
 ### Leistung des Heizstabs
 
 Die Kalibrierung berechnet den Durchfluss aus der Leistung des Heizstabs. Je genauer diese Leistung ist, desto genauer ist der Durchfluss. Du stellst sie auf der Seite Durchflusskalibrierung oder in Home Assistant ein.
