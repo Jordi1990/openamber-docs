@@ -25,7 +25,7 @@ Een P1-meter of een meter op de hoofdaansluiting meet het hele huis. Gebruik als
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Gekoppelde meter** | – | – | `Energiemeter type`, `Energiemeter adres` | De gekoppelde meter met zijn type, IP-adres en laatste meting. Met **Ontkoppelen** haal je de meter weg; stond hij als vermogensbron, dan gaat die terug naar `Geschat`. Een meter kun je ook vanuit Home Assistant instellen: kies het type en vul het IP-adres in (eventueel met `:poort`). |
-| **Gevonden meters** | – | – | – | Bij het openen van de pagina en met **Zoeken** zoekt OpenAmber 10 seconden naar meters in je netwerk (mDNS) en toont er maximaal drie, zodat de pagina niet hoeft te scrollen. Tik bij een gevonden meter op **Koppelen**. Een nieuwe meter vervangt de vorige. |
+| **Gevonden meters** | – | – | – | Bij het openen van de pagina en met **Zoeken** zoekt OpenAmber 10 seconden naar meters in je netwerk (mDNS) en toont er maximaal drie (twee als er al een meter gekoppeld is), zodat de pagina niet hoeft te scrollen. Tik bij een gevonden meter op **Koppelen**. Een nieuwe meter vervangt de vorige. |
 
 Het kanaal van de meter (totaal of één fase) kies je onder [Algemeen › Meetbronnen](../configuratie-algemeen/meetbronnen.html), bij **Kanaal energiemeter**.
 
@@ -41,7 +41,7 @@ De meting staat in Home Assistant in de sensor `Energiemeter vermogen`.
 | :-- | :-- |
 | **… W · …s geleden** | De meter geeft een actuele meting. |
 | **Wacht op eerste meting** | De meter is net gekoppeld of OpenAmber is net gestart. |
-| **Niet bereikbaar** | De meter antwoordt al een minuut niet. OpenAmber gebruikt dan de schatting tot de meter weer antwoordt. Krijgt de meter een ander IP-adres, dan zoekt OpenAmber hem op zijn naam terug. |
+| **Niet bereikbaar** | De meter antwoordt al een minuut niet. OpenAmber gebruikt dan de schatting tot de meter weer antwoordt. Krijgt een op het display gekoppelde meter een ander IP-adres, dan zoekt OpenAmber hem op zijn naam terug. |
 | **Meter vraagt een wachtwoord** | Op de Shelly staat een wachtwoord. Zet het uit in de Shelly-app of de webpagina van de Shelly. |
 | **Geen vermogen in het antwoord** | Het antwoord past niet bij het gekozen type of kanaal, bijvoorbeeld kanaal L3 op een 1-fase meter. |
 

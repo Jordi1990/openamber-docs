@@ -25,7 +25,7 @@ A P1 meter or a meter on the main supply measures the whole house. Only use a me
 | Setting | Options / range | Default | Home Assistant entity | Description |
 | :-- | :-- | :-- | :-- | :-- |
 | **Paired meter** | – | – | `Energiemeter type`, `Energiemeter adres` | The paired meter with its type, IP address and last reading. **Unpair** removes the meter; if it was the power source, that goes back to `Estimated`. You can also set a meter from Home Assistant: choose the type and enter the IP address (optionally with `:port`). |
-| **Meters found** | – | – | – | When the page opens and with **Search**, OpenAmber looks for meters on your network for 10 seconds (mDNS) and shows up to three, so the page needs no scrolling. Tap **Pair** next to a meter found. A new meter replaces the previous one. |
+| **Meters found** | – | – | – | When the page opens and with **Search**, OpenAmber looks for meters on your network for 10 seconds (mDNS) and shows up to three (two when a meter is already paired), so the page needs no scrolling. Tap **Pair** next to a meter found. A new meter replaces the previous one. |
 
 You choose the meter's channel (total or one phase) under [General › Measurement sources](../settings-general/measurement-sources.html), at **Energy meter channel**.
 
@@ -45,7 +45,7 @@ The Home Assistant entities keep their Dutch names in every display language, so
 | :-- | :-- |
 | **… W · …s ago** | The meter gives a current reading. |
 | **Waiting for first reading** | The meter was just paired or OpenAmber just started. |
-| **Not reachable** | The meter has not answered for a minute. OpenAmber then uses the estimate until the meter answers again. If the meter gets another IP address, OpenAmber finds it again by its name. |
+| **Not reachable** | The meter has not answered for a minute. OpenAmber then uses the estimate until the meter answers again. If a meter paired on the display gets another IP address, OpenAmber finds it again by its name. |
 | **Meter asks for a password** | A password is set on the Shelly. Turn it off in the Shelly app or on the Shelly's web page. |
 | **No power in the answer** | The answer does not match the chosen type or channel, for example channel L3 on a single-phase meter. |
 
