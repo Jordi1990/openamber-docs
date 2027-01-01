@@ -112,6 +112,7 @@ export default defineUserConfig({
                 '/installatie/controle-na-eerste-week.html',
               ],
             },
+            '/homescherm.html',
             {
               text: 'Configuratie & instellingen',
               link: '/configuratie.html',
@@ -250,6 +251,7 @@ export default defineUserConfig({
               '/en/installation/check-after-first-week.html',
             ],
           },
+          '/en/home-screen.html',
           {
             text: 'Configuration & settings',
             link: '/en/configuration.html',
@@ -387,6 +389,7 @@ export default defineUserConfig({
               '/de/installation/pruefung-nach-erster-woche.html',
             ],
           },
+          '/de/startbildschirm.html',
           {
             text: 'Konfiguration & Einstellungen',
             link: '/de/konfiguration.html',

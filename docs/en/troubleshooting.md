@@ -8,9 +8,18 @@ title: Troubleshooting & FAQ
 
 Active errors and warnings are shown on the display under **Service > Errors** and **Service > Warnings**, and in Home Assistant as sensors. The outdoor unit codes (P, F and E) are the same as in the Amber manual; the TO codes come from OpenAmber itself.
 
+Every alert has its own card with the code, the name and the explanation. The bar above them counts the active alerts. In the service menu, the icon of **Errors** turns red and the icon of **Warnings** turns orange while something is active.
+
+<div class="screen-grid">
+
+![Errors with a TO error](/images/instellingen/en/service_errors.jpg)
+![Warnings](/images/instellingen/en/service_warnings.jpg)
+
+</div>
+
 ### Resetting an error
 
-A TO error stops control and stays until you reset it, even when the cause is gone. Fix the cause first, then reset the error with the button **Reset timeout errors** next to the errors on the display, or with the switch *Reset systeem timeout fouten* in Home Assistant.
+A TO error stops control and stays until you reset it, even when the cause is gone. Fix the cause first, then reset the error with the button **Reset** next to the errors on the display, or with the switch *Reset systeem timeout fouten* in Home Assistant.
 
 ## OpenAmber error codes
 

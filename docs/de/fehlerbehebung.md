@@ -8,9 +8,18 @@ title: Probleme & FAQ
 
 Aktive Störungen und Warnungen stehen am Display unter **Service > Störungen** und **Service > Warnungen** sowie in Home Assistant als Sensoren. Die Codes der Außeneinheit (P, F und E) sind dieselben wie in der Anleitung der Amber; die TO-Codes kommen von OpenAmber selbst.
 
+Jede Meldung hat eine eigene Karte mit Code, Name und Erklärung. Die Leiste darüber zählt die aktiven Meldungen. Im Servicemenü wird das Symbol von **Störungen** rot und das von **Warnungen** orange, solange etwas aktiv ist.
+
+<div class="screen-grid">
+
+![Störungen mit einer TO-Störung](/images/instellingen/de/service_errors.jpg)
+![Warnungen](/images/instellingen/de/service_warnings.jpg)
+
+</div>
+
 ### Eine Störung zurücksetzen
 
-Eine TO-Störung stoppt die Regelung und bleibt stehen, bis du sie zurücksetzt, auch wenn die Ursache weg ist. Behebe zuerst die Ursache und setze die Störung dann mit der Taste **Timeout-Fehler zurücksetzen** bei den Störungen am Display zurück oder mit dem Schalter *Reset systeem timeout fouten* in Home Assistant.
+Eine TO-Störung stoppt die Regelung und bleibt stehen, bis du sie zurücksetzt, auch wenn die Ursache weg ist. Behebe zuerst die Ursache und setze die Störung dann mit der Taste **Zurücksetzen** bei den Störungen am Display zurück oder mit dem Schalter *Reset systeem timeout fouten* in Home Assistant.
 
 ## Fehlercodes von OpenAmber
 

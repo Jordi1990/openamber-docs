@@ -55,4 +55,4 @@ footerHtml: true
   </a>
 </div>
 
-![OpenAmber-Startbildschirm](/images/home.jpg)
+![OpenAmber-Startbildschirm](/images/instellingen/de/home_heating.jpg)

@@ -8,9 +8,18 @@ title: Problemen & FAQ
 
 Actieve fouten en waarschuwingen staan op het display onder **Service > Foutmeldingen** en **Service > Waarschuwingen**, en in Home Assistant als sensoren. De codes van de buitenunit (P, F en E) zijn dezelfde als in de handleiding van de Amber; de TO-codes komen van OpenAmber zelf.
 
+Elke melding heeft een eigen kaart met de code, de naam en de uitleg. De balk erboven telt de actieve meldingen. In het servicemenu wordt het icoon van **Foutmeldingen** rood en dat van **Waarschuwingen** oranje zolang er iets actief is.
+
+<div class="screen-grid">
+
+![Foutmeldingen met een TO-fout](/images/instellingen/nl/service_errors.jpg)
+![Waarschuwingen](/images/instellingen/nl/service_warnings.jpg)
+
+</div>
+
 ### Een fout resetten
 
-Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorzaak weg is. Los eerst de oorzaak op en reset dan de fout met de knop **Reset timeout-fouten** bij de foutmeldingen op het display, of met de schakelaar *Reset systeem timeout fouten* (*Reset systeem timeout fouten*) in Home Assistant.
+Een TO-fout stopt de regeling en blijft staan tot je hem reset, ook als de oorzaak weg is. Los eerst de oorzaak op en reset dan de fout met de knop **Resetten** bij de foutmeldingen op het display, of met de schakelaar *Reset systeem timeout fouten* (*Reset systeem timeout fouten*) in Home Assistant.
 
 ## Foutcodes van OpenAmber
 
