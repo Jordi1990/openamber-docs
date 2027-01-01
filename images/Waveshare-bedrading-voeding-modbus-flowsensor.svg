@@ -1,0 +1,1161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144mm" height="187mm" viewBox="-12 -12 144 187" xmlns:c2pa="http://c2pa.org/manifest">
+<title>ESP32-S3-Touch-LCD-5 + YF-DN50-S wiring (mm)</title>
+<defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9da2a7"/><stop offset=".35" stop-color="#eef0f1"/><stop offset=".6" stop-color="#c3c7cb"/><stop offset="1" stop-color="#8c9196"/></linearGradient><linearGradient id="hexg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe2e4"/><stop offset="1" stop-color="#c9cdd0"/></linearGradient></defs>
+<style>
+*{stroke-width:.15}
+.lcd{fill:#dcc29a;stroke:#7a6a52;stroke-width:.25}.lcdframe{fill:#2a2a2c}
+.black{fill:#1b1b1d}.weave{stroke:#2c2c30;stroke-width:.18}.gold{fill:#c98d3a}.flexblk{fill:#121214}
+.pcb{fill:#1f4f86;stroke:#0f2f55;stroke-width:.25}.trace{fill:none;stroke:#2a5d96;stroke-width:.35}
+.padring{fill:#eceef0;stroke:#9aa}.padinner{fill:#d4d7da}.drill{fill:#4a4d52}.smallhole{fill:#6f7a86;stroke:#4f5862}
+.pcbmod{fill:#2b3a4e}.antenna{fill:#22303f}.antline{fill:none;stroke:#3a4c62;stroke-width:.45}
+.shield{fill:#c9cdd2;stroke:#8d939a}.tin{fill:#e8eaec;stroke:#9aa0a6;stroke-width:.06}
+.modtxt{fill:#8d939a;font-family:Arial,Helvetica,sans-serif}.modtxt2{fill:#a4a9ae;font-family:Arial}
+.qr{fill:#4a4f55}.mark{fill:#888}
+.metal{fill:#c6c9cc;stroke:#7b8187}.metal2{fill:#b5b9bd;stroke:#7b8187}.metalline{fill:none;stroke:#7b8187;stroke-width:.25}
+.silk{fill:none;stroke:#e9eef4;stroke-width:.18}.silkln{stroke:#e9eef4;stroke-width:.2}.silkfill{fill:#e9eef4}
+.silkcirc{fill:none;stroke:#f4f6f8;stroke-width:.3}
+.silktxt{fill:#f2f5f8;font-family:Arial,Helvetica,sans-serif}
+.chiptxt{fill:#cfd3d7;font-family:Arial}.chiptxt2{fill:#8d939a;font-family:Arial;font-weight:bold}
+.res{fill:#1d1d1f}.cap{fill:#a9785a}.tan{fill:#e3c79b}.led{fill:#f3f3ef}.ic{fill:#1f1f22}.band{fill:#9aa0a6}
+.white{fill:#f3f3f0;stroke:#9a9a95}.whitedk{fill:#d9d9d4}.stiff{fill:#b8b2a6}
+.ribbon{fill:#d98a2b}.ribline{stroke:#b06a18;stroke-width:.12}.ribtxt{fill:#5a3208;font-family:Arial;font-weight:bold}
+.btn{fill:#202022;stroke:#555}.dipslot{fill:#3a3a3e}
+.tb{fill:#6fcf5b;stroke:#3f8f33}.tbtop{fill:#86dd72}.tbedge{fill:#5fbd4d}.tbsep{stroke:#69c556;stroke-width:.12}
+.screwring{fill:#4f9f40}.screw{fill:#d8dcdf;stroke:#888}.slot{stroke:#6b7076;stroke-width:.3}.tbwin{fill:none;stroke:#2f6f27;stroke-width:.2}
+.buzzer{fill:#d8dadc;stroke:#888}
+
+.steelv{fill:url(#steel);stroke:#8b9095}.steeldk{fill:#9aa0a5}.steelend{fill:#e6e8ea}
+.thread{stroke:#8e9398;stroke-width:.45}.threadhi{stroke:#f2f3f4;stroke-width:.25}
+.hextop{fill:url(#hexg);stroke:#8b9095}.hexside{fill:#b7bbbf;stroke:#8b9095}.hexside2{fill:#a3a8ac;stroke:#8b9095}
+.brush{stroke:#cfd2d5;stroke-width:.12}
+.housing{fill:#1b1b1d}.label{fill:#e0262b}.arrow{fill:#ffffff;stroke:#b31b1f;stroke-width:.1}
+.labtxt{fill:#c41c21;font-family:Arial,Helvetica,sans-serif}.labtxt2{fill:#ffffff;font-family:Arial,Helvetica,sans-serif}
+.screwhd{fill:#d9dcdf;stroke:#6b7076}.screwx{stroke:#5d6267;stroke-width:.3}
+.sheath{fill:none;stroke:#1d1d1f;stroke-width:4;stroke-linecap:round}.shrink{fill:#e8c400}
+.wout{fill:none;stroke:#111;stroke-width:1.7;stroke-linecap:round}
+.wy{fill:none;stroke:#f1cc12;stroke-width:1.3;stroke-linecap:round}
+.wr{fill:none;stroke:#d8241f;stroke-width:1.3;stroke-linecap:round}
+.wk{fill:none;stroke:#2b2b2e;stroke-width:1.3;stroke-linecap:round}
+.copper{fill:#c8803a}
+.unit{fill:#eef0f2;stroke:#8c9399;stroke-width:.3}.ustrip{fill:#3a3f44;stroke:#22262a;stroke-width:.2}.vent{stroke:#c3c8cd;stroke-width:.4}.unitlbl{fill:#2b2f33;font-family:Arial,Helvetica,sans-serif}.unitlbl2{fill:#57606a;font-family:Arial,Helvetica,sans-serif}.unittitle{fill:#1f2328;font-family:Arial,Helvetica,sans-serif}
+.wfg{fill:none;stroke:#f1cc12;stroke-width:1.3;stroke-linecap:round}.capend{fill:#5b6066;stroke:#2e3236;stroke-width:.2}.wnote{fill:#555;font-family:Arial,Helvetica,sans-serif;font-style:italic}
+.wbr{fill:none;stroke:#7a4a24;stroke-width:1.3;stroke-linecap:round}
+.wbl{fill:none;stroke:#2f63c8;stroke-width:1.3;stroke-linecap:round}
+.wwh{fill:none;stroke:#f4f4f2;stroke-width:1.3;stroke-linecap:round}
+.wgn{fill:none;stroke:#d8241f;stroke-width:1.3;stroke-linecap:round}
+.kout{fill:none;stroke:#2a0f3a;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.kynar{fill:none;stroke:#b56be0;stroke-width:1.0;stroke-linecap:round;stroke-linejoin:round}.lead{fill:none;stroke:#d4d8dc;stroke-width:.7;stroke-linecap:round}.leadout{fill:none;stroke:#3d4247;stroke-width:1.05;stroke-linecap:round}.rbody{fill:#e3c891;stroke:#6e5a2e;stroke-width:.25}
+.solder{fill:#c9ccd0;stroke:#7d8287}.wlbl{fill:#222;font-family:Arial,Helvetica,sans-serif}
+</style>
+<rect x="-12" y="-12" width="144" height="187" fill="#ffffff"/>
+<g id="LCD">
+<rect x="-3.6" y="-6.2" width="126.5" height="87.7" rx="3" class="lcd"/>
+<rect x="-1" y="75.5" width="122" height="1.2" class="lcdframe"/>
+<rect x="9.7" y="60.5" width="90.3" height="16" class="black"/>
+<rect x="16.5" y="51.5" width="6.5" height="10" class="black"/>
+<line x1="10.2" y1="61.6" x2="10.2" y2="75.3" class="weave"/>
+<line x1="10.7" y1="61.6" x2="10.7" y2="75.3" class="weave"/>
+<line x1="11.2" y1="61.6" x2="11.2" y2="75.3" class="weave"/>
+<line x1="11.7" y1="61.6" x2="11.7" y2="75.3" class="weave"/>
+<line x1="12.2" y1="61.6" x2="12.2" y2="75.3" class="weave"/>
+<line x1="12.7" y1="61.6" x2="12.7" y2="75.3" class="weave"/>
+<line x1="13.2" y1="61.6" x2="13.2" y2="75.3" class="weave"/>
+<line x1="13.7" y1="61.6" x2="13.7" y2="75.3" class="weave"/>
+<line x1="14.2" y1="61.6" x2="14.2" y2="75.3" class="weave"/>
+<line x1="14.7" y1="61.6" x2="14.7" y2="75.3" class="weave"/>
+<line x1="15.2" y1="61.6" x2="15.2" y2="75.3" class="weave"/>
+<line x1="15.7" y1="61.6" x2="15.7" y2="75.3" class="weave"/>
+<line x1="16.2" y1="61.6" x2="16.2" y2="75.3" class="weave"/>
+<line x1="16.7" y1="61.6" x2="16.7" y2="75.3" class="weave"/>
+<line x1="17.2" y1="61.6" x2="17.2" y2="75.3" class="weave"/>
+<line x1="17.7" y1="61.6" x2="17.7" y2="75.3" class="weave"/>
+<line x1="18.2" y1="61.6" x2="18.2" y2="75.3" class="weave"/>
+<line x1="18.7" y1="61.6" x2="18.7" y2="75.3" class="weave"/>
+<line x1="19.2" y1="61.6" x2="19.2" y2="75.3" class="weave"/>
+<line x1="19.7" y1="61.6" x2="19.7" y2="75.3" class="weave"/>
+<line x1="20.2" y1="61.6" x2="20.2" y2="75.3" class="weave"/>
+<line x1="20.7" y1="61.6" x2="20.7" y2="75.3" class="weave"/>
+<line x1="21.2" y1="61.6" x2="21.2" y2="75.3" class="weave"/>
+<line x1="21.7" y1="61.6" x2="21.7" y2="75.3" class="weave"/>
+<line x1="22.2" y1="61.6" x2="22.2" y2="75.3" class="weave"/>
+<line x1="22.7" y1="61.6" x2="22.7" y2="75.3" class="weave"/>
+<line x1="23.2" y1="61.6" x2="23.2" y2="75.3" class="weave"/>
+<line x1="23.7" y1="61.6" x2="23.7" y2="75.3" class="weave"/>
+<line x1="24.2" y1="61.6" x2="24.2" y2="75.3" class="weave"/>
+<line x1="24.7" y1="61.6" x2="24.7" y2="75.3" class="weave"/>
+<line x1="25.2" y1="61.6" x2="25.2" y2="75.3" class="weave"/>
+<line x1="25.7" y1="61.6" x2="25.7" y2="75.3" class="weave"/>
+<line x1="26.2" y1="61.6" x2="26.2" y2="75.3" class="weave"/>
+<line x1="26.7" y1="61.6" x2="26.7" y2="75.3" class="weave"/>
+<line x1="27.2" y1="61.6" x2="27.2" y2="75.3" class="weave"/>
+<line x1="27.7" y1="61.6" x2="27.7" y2="75.3" class="weave"/>
+<line x1="28.2" y1="61.6" x2="28.2" y2="75.3" class="weave"/>
+<line x1="28.7" y1="61.6" x2="28.7" y2="75.3" class="weave"/>
+<line x1="29.2" y1="61.6" x2="29.2" y2="75.3" class="weave"/>
+<line x1="29.7" y1="61.6" x2="29.7" y2="75.3" class="weave"/>
+<line x1="30.2" y1="61.6" x2="30.2" y2="75.3" class="weave"/>
+<line x1="30.7" y1="61.6" x2="30.7" y2="75.3" class="weave"/>
+<line x1="31.2" y1="61.6" x2="31.2" y2="75.3" class="weave"/>
+<line x1="31.7" y1="61.6" x2="31.7" y2="75.3" class="weave"/>
+<line x1="32.2" y1="61.6" x2="32.2" y2="75.3" class="weave"/>
+<line x1="32.7" y1="61.6" x2="32.7" y2="75.3" class="weave"/>
+<line x1="33.2" y1="61.6" x2="33.2" y2="75.3" class="weave"/>
+<line x1="33.7" y1="61.6" x2="33.7" y2="75.3" class="weave"/>
+<line x1="34.2" y1="61.6" x2="34.2" y2="75.3" class="weave"/>
+<line x1="34.7" y1="61.6" x2="34.7" y2="75.3" class="weave"/>
+<line x1="35.2" y1="61.6" x2="35.2" y2="75.3" class="weave"/>
+<line x1="35.7" y1="61.6" x2="35.7" y2="75.3" class="weave"/>
+<line x1="36.2" y1="61.6" x2="36.2" y2="75.3" class="weave"/>
+<line x1="36.7" y1="61.6" x2="36.7" y2="75.3" class="weave"/>
+<line x1="37.2" y1="61.6" x2="37.2" y2="75.3" class="weave"/>
+<line x1="37.7" y1="61.6" x2="37.7" y2="75.3" class="weave"/>
+<line x1="38.2" y1="61.6" x2="38.2" y2="75.3" class="weave"/>
+<line x1="38.7" y1="61.6" x2="38.7" y2="75.3" class="weave"/>
+<line x1="39.2" y1="61.6" x2="39.2" y2="75.3" class="weave"/>
+<line x1="39.7" y1="61.6" x2="39.7" y2="75.3" class="weave"/>
+<line x1="40.2" y1="61.6" x2="40.2" y2="75.3" class="weave"/>
+<line x1="40.7" y1="61.6" x2="40.7" y2="75.3" class="weave"/>
+<line x1="41.2" y1="61.6" x2="41.2" y2="75.3" class="weave"/>
+<line x1="41.7" y1="61.6" x2="41.7" y2="75.3" class="weave"/>
+<line x1="42.2" y1="61.6" x2="42.2" y2="75.3" class="weave"/>
+<line x1="42.7" y1="61.6" x2="42.7" y2="75.3" class="weave"/>
+<line x1="43.2" y1="61.6" x2="43.2" y2="75.3" class="weave"/>
+<line x1="43.7" y1="61.6" x2="43.7" y2="75.3" class="weave"/>
+<line x1="44.2" y1="61.6" x2="44.2" y2="75.3" class="weave"/>
+<line x1="44.7" y1="61.6" x2="44.7" y2="75.3" class="weave"/>
+<line x1="45.2" y1="61.6" x2="45.2" y2="75.3" class="weave"/>
+<line x1="45.7" y1="61.6" x2="45.7" y2="75.3" class="weave"/>
+<line x1="46.2" y1="61.6" x2="46.2" y2="75.3" class="weave"/>
+<line x1="46.7" y1="61.6" x2="46.7" y2="75.3" class="weave"/>
+<line x1="47.2" y1="61.6" x2="47.2" y2="75.3" class="weave"/>
+<line x1="47.7" y1="61.6" x2="47.7" y2="75.3" class="weave"/>
+<line x1="48.2" y1="61.6" x2="48.2" y2="75.3" class="weave"/>
+<line x1="48.7" y1="61.6" x2="48.7" y2="75.3" class="weave"/>
+<line x1="49.2" y1="61.6" x2="49.2" y2="75.3" class="weave"/>
+<line x1="49.7" y1="61.6" x2="49.7" y2="75.3" class="weave"/>
+<line x1="50.2" y1="61.6" x2="50.2" y2="75.3" class="weave"/>
+<line x1="50.7" y1="61.6" x2="50.7" y2="75.3" class="weave"/>
+<line x1="51.2" y1="61.6" x2="51.2" y2="75.3" class="weave"/>
+<line x1="51.7" y1="61.6" x2="51.7" y2="75.3" class="weave"/>
+<line x1="52.2" y1="61.6" x2="52.2" y2="75.3" class="weave"/>
+<line x1="52.7" y1="61.6" x2="52.7" y2="75.3" class="weave"/>
+<line x1="53.2" y1="61.6" x2="53.2" y2="75.3" class="weave"/>
+<line x1="53.7" y1="61.6" x2="53.7" y2="75.3" class="weave"/>
+<line x1="54.2" y1="61.6" x2="54.2" y2="75.3" class="weave"/>
+<line x1="54.7" y1="61.6" x2="54.7" y2="75.3" class="weave"/>
+<line x1="55.2" y1="61.6" x2="55.2" y2="75.3" class="weave"/>
+<line x1="55.7" y1="61.6" x2="55.7" y2="75.3" class="weave"/>
+<line x1="56.2" y1="61.6" x2="56.2" y2="75.3" class="weave"/>
+<line x1="56.7" y1="61.6" x2="56.7" y2="75.3" class="weave"/>
+<line x1="57.2" y1="61.6" x2="57.2" y2="75.3" class="weave"/>
+<line x1="57.7" y1="61.6" x2="57.7" y2="75.3" class="weave"/>
+<line x1="58.2" y1="61.6" x2="58.2" y2="75.3" class="weave"/>
+<line x1="58.7" y1="61.6" x2="58.7" y2="75.3" class="weave"/>
+<line x1="59.2" y1="61.6" x2="59.2" y2="75.3" class="weave"/>
+<line x1="59.7" y1="61.6" x2="59.7" y2="75.3" class="weave"/>
+<line x1="60.2" y1="61.6" x2="60.2" y2="75.3" class="weave"/>
+<line x1="60.7" y1="61.6" x2="60.7" y2="75.3" class="weave"/>
+<line x1="61.2" y1="61.6" x2="61.2" y2="75.3" class="weave"/>
+<line x1="61.7" y1="61.6" x2="61.7" y2="75.3" class="weave"/>
+<line x1="62.2" y1="61.6" x2="62.2" y2="75.3" class="weave"/>
+<line x1="62.7" y1="61.6" x2="62.7" y2="75.3" class="weave"/>
+<line x1="63.2" y1="61.6" x2="63.2" y2="75.3" class="weave"/>
+<line x1="63.7" y1="61.6" x2="63.7" y2="75.3" class="weave"/>
+<line x1="64.2" y1="61.6" x2="64.2" y2="75.3" class="weave"/>
+<line x1="64.7" y1="61.6" x2="64.7" y2="75.3" class="weave"/>
+<line x1="65.2" y1="61.6" x2="65.2" y2="75.3" class="weave"/>
+<line x1="65.7" y1="61.6" x2="65.7" y2="75.3" class="weave"/>
+<line x1="66.2" y1="61.6" x2="66.2" y2="75.3" class="weave"/>
+<line x1="66.7" y1="61.6" x2="66.7" y2="75.3" class="weave"/>
+<line x1="67.2" y1="61.6" x2="67.2" y2="75.3" class="weave"/>
+<line x1="67.7" y1="61.6" x2="67.7" y2="75.3" class="weave"/>
+<line x1="68.2" y1="61.6" x2="68.2" y2="75.3" class="weave"/>
+<line x1="68.7" y1="61.6" x2="68.7" y2="75.3" class="weave"/>
+<line x1="69.2" y1="61.6" x2="69.2" y2="75.3" class="weave"/>
+<line x1="69.7" y1="61.6" x2="69.7" y2="75.3" class="weave"/>
+<line x1="70.2" y1="61.6" x2="70.2" y2="75.3" class="weave"/>
+<line x1="70.7" y1="61.6" x2="70.7" y2="75.3" class="weave"/>
+<line x1="71.2" y1="61.6" x2="71.2" y2="75.3" class="weave"/>
+<line x1="71.7" y1="61.6" x2="71.7" y2="75.3" class="weave"/>
+<line x1="72.2" y1="61.6" x2="72.2" y2="75.3" class="weave"/>
+<line x1="72.7" y1="61.6" x2="72.7" y2="75.3" class="weave"/>
+<line x1="73.2" y1="61.6" x2="73.2" y2="75.3" class="weave"/>
+<line x1="73.7" y1="61.6" x2="73.7" y2="75.3" class="weave"/>
+<line x1="74.2" y1="61.6" x2="74.2" y2="75.3" class="weave"/>
+<line x1="74.7" y1="61.6" x2="74.7" y2="75.3" class="weave"/>
+<line x1="75.2" y1="61.6" x2="75.2" y2="75.3" class="weave"/>
+<line x1="75.7" y1="61.6" x2="75.7" y2="75.3" class="weave"/>
+<line x1="76.2" y1="61.6" x2="76.2" y2="75.3" class="weave"/>
+<line x1="76.7" y1="61.6" x2="76.7" y2="75.3" class="weave"/>
+<line x1="77.2" y1="61.6" x2="77.2" y2="75.3" class="weave"/>
+<line x1="77.7" y1="61.6" x2="77.7" y2="75.3" class="weave"/>
+<line x1="78.2" y1="61.6" x2="78.2" y2="75.3" class="weave"/>
+<line x1="78.7" y1="61.6" x2="78.7" y2="75.3" class="weave"/>
+<line x1="79.2" y1="61.6" x2="79.2" y2="75.3" class="weave"/>
+<line x1="79.7" y1="61.6" x2="79.7" y2="75.3" class="weave"/>
+<line x1="80.2" y1="61.6" x2="80.2" y2="75.3" class="weave"/>
+<line x1="80.7" y1="61.6" x2="80.7" y2="75.3" class="weave"/>
+<line x1="81.2" y1="61.6" x2="81.2" y2="75.3" class="weave"/>
+<line x1="81.7" y1="61.6" x2="81.7" y2="75.3" class="weave"/>
+<line x1="82.2" y1="61.6" x2="82.2" y2="75.3" class="weave"/>
+<line x1="82.7" y1="61.6" x2="82.7" y2="75.3" class="weave"/>
+<line x1="83.2" y1="61.6" x2="83.2" y2="75.3" class="weave"/>
+<line x1="83.7" y1="61.6" x2="83.7" y2="75.3" class="weave"/>
+<line x1="84.2" y1="61.6" x2="84.2" y2="75.3" class="weave"/>
+<line x1="84.7" y1="61.6" x2="84.7" y2="75.3" class="weave"/>
+<line x1="85.2" y1="61.6" x2="85.2" y2="75.3" class="weave"/>
+<line x1="85.7" y1="61.6" x2="85.7" y2="75.3" class="weave"/>
+<line x1="86.2" y1="61.6" x2="86.2" y2="75.3" class="weave"/>
+<line x1="86.7" y1="61.6" x2="86.7" y2="75.3" class="weave"/>
+<line x1="87.2" y1="61.6" x2="87.2" y2="75.3" class="weave"/>
+<line x1="87.7" y1="61.6" x2="87.7" y2="75.3" class="weave"/>
+<line x1="88.2" y1="61.6" x2="88.2" y2="75.3" class="weave"/>
+<line x1="88.7" y1="61.6" x2="88.7" y2="75.3" class="weave"/>
+<line x1="89.2" y1="61.6" x2="89.2" y2="75.3" class="weave"/>
+<line x1="89.7" y1="61.6" x2="89.7" y2="75.3" class="weave"/>
+<line x1="90.2" y1="61.6" x2="90.2" y2="75.3" class="weave"/>
+<line x1="90.7" y1="61.6" x2="90.7" y2="75.3" class="weave"/>
+<line x1="91.2" y1="61.6" x2="91.2" y2="75.3" class="weave"/>
+<line x1="91.7" y1="61.6" x2="91.7" y2="75.3" class="weave"/>
+<line x1="92.2" y1="61.6" x2="92.2" y2="75.3" class="weave"/>
+<line x1="92.7" y1="61.6" x2="92.7" y2="75.3" class="weave"/>
+<line x1="93.2" y1="61.6" x2="93.2" y2="75.3" class="weave"/>
+<line x1="93.7" y1="61.6" x2="93.7" y2="75.3" class="weave"/>
+<line x1="94.2" y1="61.6" x2="94.2" y2="75.3" class="weave"/>
+<line x1="94.7" y1="61.6" x2="94.7" y2="75.3" class="weave"/>
+<line x1="95.2" y1="61.6" x2="95.2" y2="75.3" class="weave"/>
+<line x1="95.7" y1="61.6" x2="95.7" y2="75.3" class="weave"/>
+<line x1="96.2" y1="61.6" x2="96.2" y2="75.3" class="weave"/>
+<line x1="96.7" y1="61.6" x2="96.7" y2="75.3" class="weave"/>
+<line x1="97.2" y1="61.6" x2="97.2" y2="75.3" class="weave"/>
+<line x1="97.7" y1="61.6" x2="97.7" y2="75.3" class="weave"/>
+<line x1="98.2" y1="61.6" x2="98.2" y2="75.3" class="weave"/>
+<line x1="98.7" y1="61.6" x2="98.7" y2="75.3" class="weave"/>
+<line x1="99.2" y1="61.6" x2="99.2" y2="75.3" class="weave"/>
+<rect x="12" y="73.6" width="86" height="0.7" class="gold"/>
+</g>
+<g id="PCB">
+<path d="M0,0 L120.5,0 L120.5,75.5 L100,75.5 L100,61.5 L23,61.5 L23,52 L16.5,52 L16.5,61 L9.7,61 L9.7,75.5 L0,75.5 Z" class="pcb"/>
+<path d="M40,23 L48,15 L66,15" class="trace"/>
+<path d="M44,28 L52,20 L64,20 L70,26" class="trace"/>
+<path d="M92,17 L103,17 L108,12 L113,12" class="trace"/>
+<path d="M40.9,22.1 L48.9,14.1 L66,14.1" class="trace"/>
+<path d="M44.9,28 L52.9,20.18 L64.9,20.18 L70.9,26" class="trace"/>
+<path d="M91.1,17.9 L103,17.9 L108,12.9 L113,12.9" class="trace"/>
+<path d="M41.8,21.2 L49.8,13.2 L66,13.2" class="trace"/>
+<path d="M45.8,28 L53.8,20.36 L65.8,20.36 L71.8,26" class="trace"/>
+<path d="M90.2,18.8 L103,18.8 L108,13.8 L113,13.8" class="trace"/>
+<path d="M42.7,20.3 L50.7,12.3 L66,12.3" class="trace"/>
+<path d="M46.7,28 L54.7,20.54 L66.7,20.54 L72.7,26" class="trace"/>
+<path d="M89.3,19.7 L103,19.7 L108,14.7 L113,14.7" class="trace"/>
+<path d="M43.6,19.4 L51.6,11.4 L66,11.4" class="trace"/>
+<path d="M47.6,28 L55.6,20.72 L67.6,20.72 L73.6,26" class="trace"/>
+<path d="M88.4,20.6 L103,20.6 L108,15.6 L113,15.6" class="trace"/>
+<path d="M44.5,18.5 L52.5,10.5 L66,10.5" class="trace"/>
+<path d="M48.5,28 L56.5,20.9 L68.5,20.9 L74.5,26" class="trace"/>
+<path d="M87.5,21.5 L103,21.5 L108,16.5 L113,16.5" class="trace"/>
+</g>
+<g id="touch_flex">
+<rect x="17.2" y="46" width="5.6" height="10.5" rx="0.3" class="flexblk"/>
+<rect x="17.6" y="55" width="4.8" height="1.3" class="gold"/>
+<rect x="18.2" y="48.8" width="3.6" height="3.2" class="ic"/>
+<text x="20" y="51" font-size="0.9" text-anchor="middle" class="chiptxt">6∩3</text>
+</g>
+<g id="holes">
+<circle cx="4.75" cy="6.25" r="2.8" class="padring"/>
+<circle cx="4.75" cy="6.25" r="2" class="padinner"/>
+<circle cx="4.75" cy="6.25" r="1.35" class="drill"/>
+<circle cx="115.75" cy="6.25" r="2.8" class="padring"/>
+<circle cx="115.75" cy="6.25" r="2" class="padinner"/>
+<circle cx="115.75" cy="6.25" r="1.35" class="drill"/>
+<circle cx="4.75" cy="69.25" r="2.8" class="padring"/>
+<circle cx="4.75" cy="69.25" r="2" class="padinner"/>
+<circle cx="4.75" cy="69.25" r="1.35" class="drill"/>
+<circle cx="115.75" cy="69.25" r="2.8" class="padring"/>
+<circle cx="115.75" cy="69.25" r="2" class="padinner"/>
+<circle cx="115.75" cy="69.25" r="1.35" class="drill"/>
+<circle cx="10.75" cy="6.25" r="0.8" class="smallhole"/>
+<circle cx="109.75" cy="6.25" r="0.8" class="smallhole"/>
+<circle cx="115.75" cy="63.25" r="0.8" class="smallhole"/>
+<circle cx="4.75" cy="63.5" r="0.8" class="smallhole"/>
+</g>
+<g id="ESP32-S3-WROOM-1">
+<rect x="19.8" y="0" width="18" height="25.5" class="pcbmod"/>
+<rect x="19.8" y="0" width="18" height="6.8" class="antenna"/>
+<path d="M21,5.6 L21,1.2 L22.6,1.2 L22.6,5.6 L24.2,5.6" class="antline"/>
+<path d="M24.2,5.6 L24.2,1.2 L25.8,1.2 L25.8,5.6 L27.4,5.6" class="antline"/>
+<path d="M27.4,5.6 L27.4,1.2 L29,1.2 L29,5.6 L30.6,5.6" class="antline"/>
+<path d="M30.6,5.6 L30.6,1.2 L32.2,1.2 L32.2,5.6 L33.8,5.6" class="antline"/>
+<path d="M33.8,5.6 L33.8,1.2 L35.4,1.2 L35.4,5.6 L37,5.6" class="antline"/>
+<rect x="20.6" y="7.2" width="16.4" height="17.4" rx="0.6" class="shield"/>
+<rect x="19.35" y="7.35" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="7.35" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="8.62" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="8.62" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="9.89" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="9.89" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="11.16" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="11.16" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="12.43" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="12.43" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="13.7" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="13.7" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="14.97" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="14.97" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="16.24" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="16.24" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="17.51" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="17.51" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="18.78" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="18.78" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="20.05" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="20.05" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="21.32" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="21.32" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="22.59" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="22.59" width="1.1" height="0.8" class="tin"/>
+<rect x="19.35" y="23.86" width="1.1" height="0.8" class="tin"/>
+<rect x="37.15" y="23.86" width="1.1" height="0.8" class="tin"/>
+<rect x="21.45" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="22.72" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="23.99" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="25.26" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="26.53" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="27.8" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="29.07" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="30.34" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="31.61" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="32.88" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="34.15" y="24.95" width="0.8" height="1.1" class="tin"/>
+<rect x="35.42" y="24.95" width="0.8" height="1.1" class="tin"/>
+<text x="28.8" y="10" font-size="1.2" text-anchor="middle" font-weight="bold" class="modtxt">ESP32-S3-WROOM-1</text>
+<text x="22.3" y="13.6" font-size="1.6" text-anchor="start" class="modtxt">CE</text>
+<text x="21.6" y="17.4" font-size="0.55" text-anchor="start" class="modtxt2">━━━━━━━━━━</text>
+<text x="21.6" y="18.4" font-size="0.55" text-anchor="start" class="modtxt2">━━━━━━━━━━</text>
+<text x="21.6" y="19.4" font-size="0.55" text-anchor="start" class="modtxt2">━━━━━━━━━━</text>
+<text x="21.6" y="20.4" font-size="0.55" text-anchor="start" class="modtxt2">━━━━━━━━━━</text>
+<text x="21.6" y="21.4" font-size="0.55" text-anchor="start" class="modtxt2">━━━━━━━━━━</text>
+<rect x="32.3" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="19.59" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="19.92" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="20.58" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="21.24" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="21.57" width="0.33" height="0.33" class="qr"/>
+<rect x="32.3" y="21.9" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="19.59" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="19.92" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="20.58" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="20.91" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="21.24" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="21.57" width="0.33" height="0.33" class="qr"/>
+<rect x="32.63" y="21.9" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="19.59" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="19.92" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="20.25" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="20.91" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="21.24" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="21.57" width="0.33" height="0.33" class="qr"/>
+<rect x="32.96" y="21.9" width="0.33" height="0.33" class="qr"/>
+<rect x="33.29" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="33.29" y="19.92" width="0.33" height="0.33" class="qr"/>
+<rect x="33.29" y="20.58" width="0.33" height="0.33" class="qr"/>
+<rect x="33.29" y="21.24" width="0.33" height="0.33" class="qr"/>
+<rect x="33.29" y="21.57" width="0.33" height="0.33" class="qr"/>
+<rect x="33.29" y="21.9" width="0.33" height="0.33" class="qr"/>
+<rect x="33.62" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="33.62" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="33.62" y="20.25" width="0.33" height="0.33" class="qr"/>
+<rect x="33.62" y="20.91" width="0.33" height="0.33" class="qr"/>
+<rect x="33.62" y="21.24" width="0.33" height="0.33" class="qr"/>
+<rect x="33.62" y="21.57" width="0.33" height="0.33" class="qr"/>
+<rect x="33.95" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="33.95" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="33.95" y="19.92" width="0.33" height="0.33" class="qr"/>
+<rect x="33.95" y="20.91" width="0.33" height="0.33" class="qr"/>
+<rect x="34.28" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="34.28" y="19.59" width="0.33" height="0.33" class="qr"/>
+<rect x="34.28" y="19.92" width="0.33" height="0.33" class="qr"/>
+<rect x="34.28" y="20.58" width="0.33" height="0.33" class="qr"/>
+<rect x="34.28" y="21.24" width="0.33" height="0.33" class="qr"/>
+<rect x="34.61" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="34.94" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="34.94" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="34.94" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="34.94" y="19.59" width="0.33" height="0.33" class="qr"/>
+<rect x="34.94" y="21.24" width="0.33" height="0.33" class="qr"/>
+<rect x="34.94" y="21.57" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="19.59" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="20.25" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="20.58" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="20.91" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="21.57" width="0.33" height="0.33" class="qr"/>
+<rect x="35.27" y="21.9" width="0.33" height="0.33" class="qr"/>
+<rect x="35.6" y="18.6" width="0.33" height="0.33" class="qr"/>
+<rect x="35.6" y="18.93" width="0.33" height="0.33" class="qr"/>
+<rect x="35.6" y="19.26" width="0.33" height="0.33" class="qr"/>
+<rect x="35.6" y="19.59" width="0.33" height="0.33" class="qr"/>
+<rect x="35.6" y="20.25" width="0.33" height="0.33" class="qr"/>
+<rect x="35.6" y="20.58" width="0.33" height="0.33" class="qr"/>
+<circle cx="22.3" cy="23.3" r="0.3" class="mark"/>
+</g>
+<g id="TF_card">
+<rect x="0" y="11.2" width="14.3" height="15.8" class="metal"/>
+<path d="M0.6,24 L2.7,24 L2.7,23.4 L4.3,23.4 L4.3,25.6 L0.6,25.6" class="metalline"/>
+<path d="M9.8,12.3 L10.8,11.9 L13.6,11.9" class="metalline"/>
+<rect x="14.3" y="12.4" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="13.5" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="14.6" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="15.7" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="16.8" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="17.9" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="19" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="20.1" width="0.8" height="0.6" class="tin"/>
+<rect x="14.3" y="21.2" width="0.8" height="0.6" class="tin"/>
+<rect x="2.6" y="10.6" width="1.4" height="0.7" class="tin"/>
+<rect x="13.4" y="10.5" width="1" height="0.9" class="tin"/>
+<rect x="3.4" y="27" width="1.8" height="1" class="tin"/>
+<rect x="13.3" y="25.6" width="1.2" height="1.8" class="tin"/>
+<text x="9.2" y="10.4" font-size="1.25" text-anchor="middle" font-weight="bold" class="silktxt">TF CARD</text>
+</g>
+<g id="passives_misc">
+<rect x="15.65" y="7.7" width="1.7" height="1.2" rx="0.25" class="silk"/>
+<rect x="16" y="8.05" width="1" height="0.5" class="res"/>
+<rect x="16" y="8.05" width="0.3" height="0.5" class="tin"/>
+<rect x="16.7" y="8.05" width="0.3" height="0.5" class="tin"/>
+<rect x="15.65" y="9.1" width="1.7" height="1.2" rx="0.25" class="silk"/>
+<rect x="16" y="9.45" width="1" height="0.5" class="res"/>
+<rect x="16" y="9.45" width="0.3" height="0.5" class="tin"/>
+<rect x="16.7" y="9.45" width="0.3" height="0.5" class="tin"/>
+<rect x="2.85" y="29.45" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="3.2" y="29.8" width="0.8" height="1.6" class="res"/>
+<rect x="3.2" y="29.8" width="0.8" height="0.48" class="tin"/>
+<rect x="3.2" y="30.92" width="0.8" height="0.48" class="tin"/>
+<rect x="4.75" y="29.45" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="5.1" y="29.8" width="0.8" height="1.6" class="res"/>
+<rect x="5.1" y="29.8" width="0.8" height="0.48" class="tin"/>
+<rect x="5.1" y="30.92" width="0.8" height="0.48" class="tin"/>
+<rect x="6.65" y="29.45" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="7" y="29.8" width="0.8" height="1.6" class="res"/>
+<rect x="7" y="29.8" width="0.8" height="0.48" class="tin"/>
+<rect x="7" y="30.92" width="0.8" height="0.48" class="tin"/>
+<rect x="8.55" y="29.45" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="8.9" y="29.8" width="0.8" height="1.6" class="res"/>
+<rect x="8.9" y="29.8" width="0.8" height="0.48" class="tin"/>
+<rect x="8.9" y="30.92" width="0.8" height="0.48" class="tin"/>
+<rect x="19.2" y="27.6" width="5.4" height="4.9" rx="0.2" class="silk"/>
+<path d="M19.2,29 L24.6,29" class="silkln"/>
+<text x="21.9" y="28.8" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt">I2C</text>
+<text x="20.6" y="30.4" font-size="0.9" text-anchor="middle" class="silktxt">3V3</text>
+<text x="23.4" y="30.4" font-size="0.9" text-anchor="middle" class="silktxt">5V</text>
+<rect x="19.9" y="31" width="0.9" height="1" class="tin"/>
+<rect x="21.3" y="31" width="0.9" height="1" class="tin"/>
+<rect x="22.7" y="31" width="0.9" height="1" class="tin"/>
+<rect x="7.95" y="35.45" width="1.7" height="1.3" rx="0.25" class="silk"/>
+<rect x="8.3" y="35.8" width="1" height="0.6" class="ic"/>
+<rect x="8.3" y="35.8" width="0.3" height="0.6" class="tin"/>
+<rect x="9" y="35.8" width="0.3" height="0.6" class="tin"/>
+<rect x="7.95" y="37.45" width="1.7" height="1.3" rx="0.25" class="silk"/>
+<rect x="8.3" y="37.8" width="1" height="0.6" class="ic"/>
+<rect x="8.3" y="37.8" width="0.3" height="0.6" class="tin"/>
+<rect x="9" y="37.8" width="0.3" height="0.6" class="tin"/>
+<rect x="7.95" y="39.55" width="1.7" height="1.3" rx="0.25" class="silk"/>
+<rect x="8.3" y="39.9" width="1" height="0.6" class="ic"/>
+<rect x="8.3" y="39.9" width="0.3" height="0.6" class="tin"/>
+<rect x="9" y="39.9" width="0.3" height="0.6" class="tin"/>
+<rect x="15.7" y="32.95" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="15.2" y="33.725" width="0.5" height="0.4" class="tin"/>
+<rect x="15.2" y="34.675" width="0.5" height="0.4" class="tin"/>
+<rect x="17.3" y="34.2" width="0.5" height="0.4" class="tin"/>
+<rect x="15.7" y="36.55" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="15.2" y="37.325" width="0.5" height="0.4" class="tin"/>
+<rect x="15.2" y="38.275" width="0.5" height="0.4" class="tin"/>
+<rect x="17.3" y="37.8" width="0.5" height="0.4" class="tin"/>
+<rect x="21" y="36.55" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="20.5" y="37.325" width="0.5" height="0.4" class="tin"/>
+<rect x="20.5" y="38.275" width="0.5" height="0.4" class="tin"/>
+<rect x="22.6" y="37.8" width="0.5" height="0.4" class="tin"/>
+<rect x="19.05" y="33.15" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="19.4" y="33.5" width="0.8" height="1.6" class="res"/>
+<rect x="19.4" y="33.5" width="0.8" height="0.48" class="tin"/>
+<rect x="19.4" y="34.62" width="0.8" height="0.48" class="tin"/>
+<rect x="20.95" y="33.15" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="21.3" y="33.5" width="0.8" height="1.6" class="res"/>
+<rect x="21.3" y="33.5" width="0.8" height="0.48" class="tin"/>
+<rect x="21.3" y="34.62" width="0.8" height="0.48" class="tin"/>
+<rect x="7.45" y="48.05" width="2.3" height="1.5" rx="0.25" class="silk"/>
+<rect x="7.8" y="48.4" width="1.6" height="0.8" class="res"/>
+<rect x="7.8" y="48.4" width="0.48" height="0.8" class="tin"/>
+<rect x="8.92" y="48.4" width="0.48" height="0.8" class="tin"/>
+<rect x="7.45" y="49.75" width="2.3" height="1.5" rx="0.25" class="silk"/>
+<rect x="7.8" y="50.1" width="1.6" height="0.8" class="res"/>
+<rect x="7.8" y="50.1" width="0.48" height="0.8" class="tin"/>
+<rect x="8.92" y="50.1" width="0.48" height="0.8" class="tin"/>
+<rect x="7.45" y="51.55" width="2.3" height="1.5" rx="0.25" class="silk"/>
+<rect x="7.8" y="51.9" width="1.6" height="0.8" class="res"/>
+<rect x="7.8" y="51.9" width="0.48" height="0.8" class="tin"/>
+<rect x="8.92" y="51.9" width="0.48" height="0.8" class="tin"/>
+<rect x="7.45" y="53.25" width="2.3" height="1.5" rx="0.25" class="silk"/>
+<rect x="7.8" y="53.6" width="1.6" height="0.8" class="res"/>
+<rect x="7.8" y="53.6" width="0.48" height="0.8" class="tin"/>
+<rect x="8.92" y="53.6" width="0.48" height="0.8" class="tin"/>
+<rect x="7.45" y="54.95" width="2.3" height="1.5" rx="0.25" class="silk"/>
+<rect x="7.8" y="55.3" width="1.6" height="0.8" class="res"/>
+<rect x="7.8" y="55.3" width="0.48" height="0.8" class="tin"/>
+<rect x="8.92" y="55.3" width="0.48" height="0.8" class="tin"/>
+<rect x="11.8" y="49.45" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="11.3" y="49.75" width="0.5" height="0.4" class="tin"/>
+<rect x="11.3" y="50.7" width="0.5" height="0.4" class="tin"/>
+<rect x="11.3" y="51.65" width="0.5" height="0.4" class="tin"/>
+<rect x="13.4" y="49.75" width="0.5" height="0.4" class="tin"/>
+<rect x="13.4" y="50.7" width="0.5" height="0.4" class="tin"/>
+<rect x="13.4" y="51.65" width="0.5" height="0.4" class="tin"/>
+<rect x="11.45" y="54.65" width="2.3" height="1.5" rx="0.25" class="silk"/>
+<rect x="11.8" y="55" width="1.6" height="0.8" class="res"/>
+<rect x="11.8" y="55" width="0.48" height="0.8" class="tin"/>
+<rect x="12.92" y="55" width="0.48" height="0.8" class="tin"/>
+<rect x="11.45" y="56.05" width="2.3" height="1.5" rx="0.25" class="silk"/>
+<rect x="11.8" y="56.4" width="1.6" height="0.8" class="res"/>
+<rect x="11.8" y="56.4" width="0.48" height="0.8" class="tin"/>
+<rect x="12.92" y="56.4" width="0.48" height="0.8" class="tin"/>
+<rect x="25" y="33.2" width="6.6" height="6.9" rx="0.4" class="metal"/>
+<text x="28.3" y="37.4" font-size="2" text-anchor="middle" class="chiptxt2" transform="rotate(-90 28.3 37.4)">4R7</text>
+<rect x="24.6" y="32.8" width="7.4" height="7.7" rx="0.3" class="silk"/>
+<rect x="32.25" y="33.05" width="2.3" height="3.9" rx="0.25" class="silk"/>
+<rect x="32.6" y="33.4" width="1.6" height="3.2" class="cap"/>
+<rect x="32.6" y="33.4" width="1.6" height="0.96" class="tin"/>
+<rect x="32.6" y="35.64" width="1.6" height="0.96" class="tin"/>
+<rect x="35.25" y="33.05" width="2.3" height="3.9" rx="0.25" class="silk"/>
+<rect x="35.6" y="33.4" width="1.6" height="3.2" class="cap"/>
+<rect x="35.6" y="33.4" width="1.6" height="0.96" class="tin"/>
+<rect x="35.6" y="35.64" width="1.6" height="0.96" class="tin"/>
+<rect x="25.5" y="41.4" width="6" height="2.4" rx="0.3" class="silk"/>
+<rect x="25.8" y="41.7" width="5.4" height="1.8" rx="0.15" class="ic"/>
+<rect x="25.55" y="41.9" width="0.9" height="1.4" class="tin"/>
+<rect x="30.55" y="41.9" width="0.9" height="1.4" class="tin"/>
+<rect x="26.7" y="41.7" width="0.35" height="1.8" class="band"/>
+<rect x="25.55" y="44.35" width="6.1" height="2.3" rx="0.25" class="silk"/>
+<rect x="25.9" y="44.7" width="5.4" height="1.6" class="tan"/>
+<rect x="25.9" y="44.7" width="1.62" height="1.6" class="tin"/>
+<rect x="29.68" y="44.7" width="1.62" height="1.6" class="tin"/>
+<rect x="25.55" y="47.15" width="6.1" height="2.3" rx="0.25" class="silk"/>
+<rect x="25.9" y="47.5" width="5.4" height="1.6" class="tan"/>
+<rect x="25.9" y="47.5" width="1.62" height="1.6" class="tin"/>
+<rect x="29.68" y="47.5" width="1.62" height="1.6" class="tin"/>
+<rect x="23.7" y="51.9" width="2.8" height="6.8" rx="0.3" class="silk"/>
+<rect x="24" y="52.2" width="2.2" height="6.2" rx="0.15" class="ic"/>
+<rect x="24.2" y="51.95" width="1.8" height="0.9" class="tin"/>
+<rect x="24.2" y="57.75" width="1.8" height="0.9" class="tin"/>
+<rect x="24" y="53.1" width="2.2" height="0.35" class="band"/>
+<rect x="27.2" y="51.9" width="2.8" height="6.8" rx="0.3" class="silk"/>
+<rect x="27.5" y="52.2" width="2.2" height="6.2" rx="0.15" class="ic"/>
+<rect x="27.7" y="51.95" width="1.8" height="0.9" class="tin"/>
+<rect x="27.7" y="57.75" width="1.8" height="0.9" class="tin"/>
+<rect x="27.5" y="53.1" width="2.2" height="0.35" class="band"/>
+<rect x="32.35" y="37.35" width="1.3" height="1.9" rx="0.25" class="silk"/>
+<rect x="32.7" y="37.7" width="0.6" height="1.2" class="res"/>
+<rect x="32.7" y="37.7" width="0.6" height="0.36" class="tin"/>
+<rect x="32.7" y="38.54" width="0.6" height="0.36" class="tin"/>
+<rect x="32.35" y="40.25" width="1.3" height="1.9" rx="0.25" class="silk"/>
+<rect x="32.7" y="40.6" width="0.6" height="1.2" class="res"/>
+<rect x="32.7" y="40.6" width="0.6" height="0.36" class="tin"/>
+<rect x="32.7" y="41.44" width="0.6" height="0.36" class="tin"/>
+<rect x="37.3" y="39.6" width="3.6" height="3.9" rx="0.15" class="ic"/>
+<rect x="36.6" y="39.425" width="0.7" height="0.44" class="tin"/>
+<rect x="40.9" y="39.425" width="0.7" height="0.44" class="tin"/>
+<rect x="36.6" y="40.695" width="0.7" height="0.44" class="tin"/>
+<rect x="40.9" y="40.695" width="0.7" height="0.44" class="tin"/>
+<rect x="36.6" y="41.965" width="0.7" height="0.44" class="tin"/>
+<rect x="40.9" y="41.965" width="0.7" height="0.44" class="tin"/>
+<rect x="36.6" y="43.235" width="0.7" height="0.44" class="tin"/>
+<rect x="40.9" y="43.235" width="0.7" height="0.44" class="tin"/>
+<circle cx="37.9" cy="40.2" r="0.25" class="mark"/>
+<rect x="32.05" y="44.95" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="32.4" y="45.3" width="0.8" height="1.6" class="res"/>
+<rect x="32.4" y="45.3" width="0.8" height="0.48" class="tin"/>
+<rect x="32.4" y="46.42" width="0.8" height="0.48" class="tin"/>
+<rect x="34.05" y="44.95" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="34.4" y="45.3" width="0.8" height="1.6" class="res"/>
+<rect x="34.4" y="45.3" width="0.8" height="0.48" class="tin"/>
+<rect x="34.4" y="46.42" width="0.8" height="0.48" class="tin"/>
+<rect x="36.05" y="44.95" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="36.4" y="45.3" width="0.8" height="1.6" class="res"/>
+<rect x="36.4" y="45.3" width="0.8" height="0.48" class="tin"/>
+<rect x="36.4" y="46.42" width="0.8" height="0.48" class="tin"/>
+<rect x="38.05" y="44.95" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="38.4" y="45.3" width="0.8" height="1.6" class="res"/>
+<rect x="38.4" y="45.3" width="0.8" height="0.48" class="tin"/>
+<rect x="38.4" y="46.42" width="0.8" height="0.48" class="tin"/>
+<rect x="40.05" y="44.95" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="40.4" y="45.3" width="0.8" height="1.6" class="res"/>
+<rect x="40.4" y="45.3" width="0.8" height="0.48" class="tin"/>
+<rect x="40.4" y="46.42" width="0.8" height="0.48" class="tin"/>
+<rect x="40.5" y="31.15" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="40" y="31.925" width="0.5" height="0.4" class="tin"/>
+<rect x="40" y="32.875" width="0.5" height="0.4" class="tin"/>
+<rect x="42.1" y="32.4" width="0.5" height="0.4" class="tin"/>
+<rect x="40.5" y="34.55" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="40" y="35.325" width="0.5" height="0.4" class="tin"/>
+<rect x="40" y="36.275" width="0.5" height="0.4" class="tin"/>
+<rect x="42.1" y="35.8" width="0.5" height="0.4" class="tin"/>
+<rect x="42.55" y="31.3" width="1.7" height="1.2" rx="0.25" class="silk"/>
+<rect x="42.9" y="31.65" width="1" height="0.5" class="res"/>
+<rect x="42.9" y="31.65" width="0.3" height="0.5" class="tin"/>
+<rect x="43.6" y="31.65" width="0.3" height="0.5" class="tin"/>
+<rect x="42.55" y="32.6" width="1.7" height="1.2" rx="0.25" class="silk"/>
+<rect x="42.9" y="32.95" width="1" height="0.5" class="res"/>
+<rect x="42.9" y="32.95" width="0.3" height="0.5" class="tin"/>
+<rect x="43.6" y="32.95" width="0.3" height="0.5" class="tin"/>
+<rect x="100.9" y="30.3" width="5.8" height="2.8" rx="0.3" class="silk"/>
+<rect x="101.2" y="30.6" width="5.2" height="2.2" rx="0.15" class="ic"/>
+<rect x="100.95" y="30.8" width="0.9" height="1.8" class="tin"/>
+<rect x="105.75" y="30.8" width="0.9" height="1.8" class="tin"/>
+<rect x="102.1" y="30.6" width="0.35" height="2.2" class="band"/>
+<rect x="101.1" y="34.95" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="100.6" y="35.725" width="0.5" height="0.4" class="tin"/>
+<rect x="100.6" y="36.675" width="0.5" height="0.4" class="tin"/>
+<rect x="102.7" y="36.2" width="0.5" height="0.4" class="tin"/>
+<rect x="105.5" y="34.95" width="1.6" height="2.9" rx="0.1" class="ic"/>
+<rect x="105" y="35.725" width="0.5" height="0.4" class="tin"/>
+<rect x="105" y="36.675" width="0.5" height="0.4" class="tin"/>
+<rect x="107.1" y="36.2" width="0.5" height="0.4" class="tin"/>
+<rect x="100.15" y="40.05" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="100.5" y="40.4" width="0.8" height="1.6" class="res"/>
+<rect x="100.5" y="40.4" width="0.8" height="0.48" class="tin"/>
+<rect x="100.5" y="41.52" width="0.8" height="0.48" class="tin"/>
+<rect x="100.15" y="43.15" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="100.5" y="43.5" width="0.8" height="1.6" class="res"/>
+<rect x="100.5" y="43.5" width="0.8" height="0.48" class="tin"/>
+<rect x="100.5" y="44.62" width="0.8" height="0.48" class="tin"/>
+<rect x="102.45" y="40.05" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="102.8" y="40.4" width="0.8" height="1.6" class="res"/>
+<rect x="102.8" y="40.4" width="0.8" height="0.48" class="tin"/>
+<rect x="102.8" y="41.52" width="0.8" height="0.48" class="tin"/>
+<rect x="102.45" y="43.15" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="102.8" y="43.5" width="0.8" height="1.6" class="res"/>
+<rect x="102.8" y="43.5" width="0.8" height="0.48" class="tin"/>
+<rect x="102.8" y="44.62" width="0.8" height="0.48" class="tin"/>
+<rect x="104.75" y="40.05" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="105.1" y="40.4" width="0.8" height="1.6" class="res"/>
+<rect x="105.1" y="40.4" width="0.8" height="0.48" class="tin"/>
+<rect x="105.1" y="41.52" width="0.8" height="0.48" class="tin"/>
+<rect x="104.75" y="43.15" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="105.1" y="43.5" width="0.8" height="1.6" class="res"/>
+<rect x="105.1" y="43.5" width="0.8" height="0.48" class="tin"/>
+<rect x="105.1" y="44.62" width="0.8" height="0.48" class="tin"/>
+<rect x="107.05" y="40.05" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="107.4" y="40.4" width="0.8" height="1.6" class="res"/>
+<rect x="107.4" y="40.4" width="0.8" height="0.48" class="tin"/>
+<rect x="107.4" y="41.52" width="0.8" height="0.48" class="tin"/>
+<rect x="107.05" y="43.15" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="107.4" y="43.5" width="0.8" height="1.6" class="res"/>
+<rect x="107.4" y="43.5" width="0.8" height="0.48" class="tin"/>
+<rect x="107.4" y="44.62" width="0.8" height="0.48" class="tin"/>
+<rect x="101.85" y="46.85" width="3.9" height="2.1" rx="0.25" class="silk"/>
+<rect x="102.2" y="47.2" width="3.2" height="1.4" class="res"/>
+<rect x="102.2" y="47.2" width="0.96" height="1.4" class="tin"/>
+<rect x="104.44" y="47.2" width="0.96" height="1.4" class="tin"/>
+<text x="103.8" y="48.25" font-size="0.8" text-anchor="middle" class="chiptxt">2K</text>
+<rect x="101.85" y="49.35" width="3.9" height="2.1" rx="0.25" class="silk"/>
+<rect x="102.2" y="49.7" width="3.2" height="1.4" class="res"/>
+<rect x="102.2" y="49.7" width="0.96" height="1.4" class="tin"/>
+<rect x="104.44" y="49.7" width="0.96" height="1.4" class="tin"/>
+<text x="103.8" y="50.75" font-size="0.8" text-anchor="middle" class="chiptxt">2K</text>
+<rect x="107.85" y="47.45" width="1.5" height="2.3" rx="0.25" class="silk"/>
+<rect x="108.2" y="47.8" width="0.8" height="1.6" class="res"/>
+<rect x="108.2" y="47.8" width="0.8" height="0.48" class="tin"/>
+<rect x="108.2" y="48.92" width="0.8" height="0.48" class="tin"/>
+</g>
+<g id="connectors">
+<rect x="-0.4" y="33.4" width="6.8" height="8.9" rx="1.2" class="metal"/>
+<rect x="0.6" y="35" width="4.6" height="5.8" rx="0.8" class="metal2"/>
+<circle cx="3.3" cy="37.9" r="0.55" class="drill"/>
+<rect x="6.4" y="34.4" width="0.6" height="0.45" class="tin"/>
+<rect x="6.4" y="35.35" width="0.6" height="0.45" class="tin"/>
+<rect x="6.4" y="36.3" width="0.6" height="0.45" class="tin"/>
+<rect x="6.4" y="37.25" width="0.6" height="0.45" class="tin"/>
+<rect x="6.4" y="38.2" width="0.6" height="0.45" class="tin"/>
+<rect x="6.4" y="39.15" width="0.6" height="0.45" class="tin"/>
+<rect x="6.4" y="40.1" width="0.6" height="0.45" class="tin"/>
+<rect x="6.4" y="41.05" width="0.6" height="0.45" class="tin"/>
+<text x="1.8" y="32.9" font-size="1.1" text-anchor="middle" font-weight="bold" class="silktxt">USB</text>
+<rect x="15.2" y="41" width="8.7" height="5.1" rx="0.3" class="silk"/>
+<rect x="15.6" y="41.4" width="7.9" height="4.3" rx="0.2" class="white"/>
+<rect x="16.6" y="42.1" width="5.9" height="1.6" class="whitedk"/>
+<rect x="15.6" y="41.4" width="0.8" height="1.2" class="tin"/>
+<rect x="22.7" y="41.4" width="0.8" height="1.2" class="tin"/>
+<rect x="115.4" y="30" width="4.1" height="7.6" rx="0.3" class="white"/>
+<rect x="116" y="31.2" width="2.9" height="5.2" class="whitedk"/>
+<rect x="116.6" y="32.1" width="1.6" height="0.6" class="tin"/>
+<rect x="116.6" y="34.7" width="1.6" height="0.6" class="tin"/>
+<text x="114" y="31.6" font-size="1.6" text-anchor="middle" font-weight="bold" class="silktxt">−</text>
+<text x="114" y="36.9" font-size="2" text-anchor="middle" font-weight="bold" class="silktxt">+</text>
+<rect x="69" y="29.7" width="28.2" height="4" rx="0.2" class="silk"/>
+<rect x="70.6" y="29.9" width="25" height="1.2" class="ic"/>
+<rect x="69.3" y="31" width="27.6" height="2.4" class="white"/>
+<rect x="69.4" y="30" width="1.2" height="1.4" class="tin"/>
+<rect x="95.7" y="30" width="1.2" height="1.4" class="tin"/>
+<text x="68.2" y="31" font-size="1.1" text-anchor="middle" class="silktxt">40</text>
+<text x="96.4" y="29.3" font-size="1.1" text-anchor="middle" class="silktxt">1</text>
+<rect x="70.5" y="42" width="3.4" height="4.2" rx="0.3" class="stiff"/>
+<rect x="93.8" y="42" width="2.2" height="4.2" rx="0.3" class="stiff"/>
+<rect x="73.4" y="33.3" width="21" height="13" class="ribbon"/>
+<line x1="73.9" y1="33.5" x2="73.9" y2="46.0" class="ribline"/>
+<line x1="74.4" y1="33.5" x2="74.4" y2="46.0" class="ribline"/>
+<line x1="74.9" y1="33.5" x2="74.9" y2="46.0" class="ribline"/>
+<line x1="75.4" y1="33.5" x2="75.4" y2="46.0" class="ribline"/>
+<line x1="75.9" y1="33.5" x2="75.9" y2="46.0" class="ribline"/>
+<line x1="76.4" y1="33.5" x2="76.4" y2="46.0" class="ribline"/>
+<line x1="76.9" y1="33.5" x2="76.9" y2="46.0" class="ribline"/>
+<line x1="77.4" y1="33.5" x2="77.4" y2="46.0" class="ribline"/>
+<line x1="77.9" y1="33.5" x2="77.9" y2="46.0" class="ribline"/>
+<line x1="78.4" y1="33.5" x2="78.4" y2="46.0" class="ribline"/>
+<line x1="78.9" y1="33.5" x2="78.9" y2="46.0" class="ribline"/>
+<line x1="79.4" y1="33.5" x2="79.4" y2="46.0" class="ribline"/>
+<line x1="79.9" y1="33.5" x2="79.9" y2="46.0" class="ribline"/>
+<line x1="80.4" y1="33.5" x2="80.4" y2="46.0" class="ribline"/>
+<line x1="80.9" y1="33.5" x2="80.9" y2="46.0" class="ribline"/>
+<line x1="81.4" y1="33.5" x2="81.4" y2="46.0" class="ribline"/>
+<line x1="81.9" y1="33.5" x2="81.9" y2="46.0" class="ribline"/>
+<line x1="82.4" y1="33.5" x2="82.4" y2="46.0" class="ribline"/>
+<line x1="82.9" y1="33.5" x2="82.9" y2="46.0" class="ribline"/>
+<line x1="83.4" y1="33.5" x2="83.4" y2="46.0" class="ribline"/>
+<line x1="83.9" y1="33.5" x2="83.9" y2="46.0" class="ribline"/>
+<line x1="84.4" y1="33.5" x2="84.4" y2="46.0" class="ribline"/>
+<line x1="84.9" y1="33.5" x2="84.9" y2="46.0" class="ribline"/>
+<line x1="85.4" y1="33.5" x2="85.4" y2="46.0" class="ribline"/>
+<line x1="85.9" y1="33.5" x2="85.9" y2="46.0" class="ribline"/>
+<line x1="86.4" y1="33.5" x2="86.4" y2="46.0" class="ribline"/>
+<line x1="86.9" y1="33.5" x2="86.9" y2="46.0" class="ribline"/>
+<line x1="87.4" y1="33.5" x2="87.4" y2="46.0" class="ribline"/>
+<line x1="87.9" y1="33.5" x2="87.9" y2="46.0" class="ribline"/>
+<line x1="88.4" y1="33.5" x2="88.4" y2="46.0" class="ribline"/>
+<line x1="88.9" y1="33.5" x2="88.9" y2="46.0" class="ribline"/>
+<line x1="89.4" y1="33.5" x2="89.4" y2="46.0" class="ribline"/>
+<line x1="89.9" y1="33.5" x2="89.9" y2="46.0" class="ribline"/>
+<line x1="90.4" y1="33.5" x2="90.4" y2="46.0" class="ribline"/>
+<line x1="90.9" y1="33.5" x2="90.9" y2="46.0" class="ribline"/>
+<line x1="91.4" y1="33.5" x2="91.4" y2="46.0" class="ribline"/>
+<line x1="91.9" y1="33.5" x2="91.9" y2="46.0" class="ribline"/>
+<line x1="92.4" y1="33.5" x2="92.4" y2="46.0" class="ribline"/>
+<line x1="92.9" y1="33.5" x2="92.9" y2="46.0" class="ribline"/>
+<line x1="93.4" y1="33.5" x2="93.4" y2="46.0" class="ribline"/>
+<text x="75" y="43" font-size="1.1" text-anchor="middle" class="ribtxt" transform="rotate(180 75 43)">40</text>
+<text x="93" y="43" font-size="1.1" text-anchor="middle" class="ribtxt">1</text>
+<text x="70" y="27.2" font-size="0.95" text-anchor="middle" font-weight="bold" class="silktxt">PWM GND</text>
+<circle cx="68.4" cy="28.2" r="0.5" class="tin"/>
+<path d="M71.8,27.7 L72.3,28.2 L71.8,28.7 L71.3,28.2 Z" class="tin"/>
+</g>
+<g id="buttons_switches">
+<rect x="0.4" y="45.7" width="5.3" height="7.1" rx="0.3" class="silk"/>
+<rect x="0.6" y="46" width="3.6" height="6.5" rx="0.3" class="btn"/>
+<rect x="-0.5" y="48.4" width="1.1" height="1.7" rx="0.3" class="white"/>
+<rect x="3" y="46.2" width="0.9" height="0.7" class="tin"/>
+<rect x="3" y="51.6" width="0.9" height="0.7" class="tin"/>
+<text x="6.4" y="49.25" font-size="1.1" text-anchor="middle" font-weight="bold" class="silktxt" transform="rotate(90 6.4 49.25)">BOOT</text>
+<rect x="0.4" y="54.2" width="5.3" height="7.1" rx="0.3" class="silk"/>
+<rect x="0.6" y="54.5" width="3.6" height="6.5" rx="0.3" class="btn"/>
+<rect x="-0.5" y="56.9" width="1.1" height="1.7" rx="0.3" class="white"/>
+<rect x="3" y="54.7" width="0.9" height="0.7" class="tin"/>
+<rect x="3" y="60.1" width="0.9" height="0.7" class="tin"/>
+<text x="6.4" y="57.75" font-size="1.1" text-anchor="middle" font-weight="bold" class="silktxt" transform="rotate(90 6.4 57.75)">RESET</text>
+<rect x="115.4" y="46.9" width="4" height="8.1" rx="0.3" class="metal"/>
+<rect x="116.2" y="47.6" width="2.4" height="6.7" class="metal2"/>
+<rect x="119.4" y="51.4" width="1.2" height="1.1" class="ic"/>
+<rect x="113.9" y="48.15" width="1" height="0.9" class="tin"/>
+<rect x="113.9" y="50.55" width="1" height="0.9" class="tin"/>
+<rect x="113.9" y="52.95" width="1" height="0.9" class="tin"/>
+<text x="117" y="45.4" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt">Battery</text>
+<text x="117" y="46.6" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt">Switch</text>
+<text x="112.8" y="48.7" font-size="0.9" text-anchor="middle" class="silktxt" transform="rotate(-90 112.8 48.7)">ON</text>
+<text x="112.8" y="53.3" font-size="0.9" text-anchor="middle" class="silktxt" transform="rotate(-90 112.8 53.3)">OFF</text>
+<rect x="96.5" y="54.7" width="6" height="3.9" rx="0.2" class="silk"/>
+<rect x="97" y="55.1" width="5" height="3.1" class="ic"/>
+<rect x="97.6" y="55.55" width="3.8" height="0.7" class="dipslot"/>
+<rect x="100.2" y="55.6" width="1" height="0.6" class="white"/>
+<path d="M95,55.9 L96.6,55.9" class="silkln"/>
+<path d="M102.4,55.9 L104,55.9" class="silkln"/>
+<rect x="97.6" y="56.95" width="3.8" height="0.7" class="dipslot"/>
+<rect x="100.2" y="57" width="1" height="0.6" class="white"/>
+<path d="M95,57.3 L96.6,57.3" class="silkln"/>
+<path d="M102.4,57.3 L104,57.3" class="silkln"/>
+<circle cx="94" cy="54.4" r="0.4" class="silkfill"/>
+<text x="99.5" y="54" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt">120R</text>
+<text x="91" y="56" font-size="1" text-anchor="start" font-weight="bold" class="silktxt">CAN</text>
+<text x="91" y="57.4" font-size="1" text-anchor="start" font-weight="bold" class="silktxt">RS-485</text>
+<text x="95.5" y="59.4" font-size="0.95" text-anchor="middle" font-weight="bold" class="silktxt">OFF</text>
+<text x="103.5" y="59.4" font-size="0.95" text-anchor="middle" font-weight="bold" class="silktxt">ON</text>
+</g>
+<g id="RTC_battery">
+<rect x="103.6" y="25.6" width="1.3" height="3.3" rx="0.5" class="metal"/>
+<rect x="111.6" y="25.6" width="1.3" height="3.3" rx="0.5" class="metal"/>
+<circle cx="108.2" cy="27.2" r="3.8" class="metal"/>
+<circle cx="108.2" cy="27.2" r="3.4" class="metalline"/>
+<rect x="107.3" y="25.6" width="1.8" height="3.6" rx="0.5" class="metal2"/>
+<rect x="107.7" y="26.6" width="1" height="1.8" rx="0.2" class="ic"/>
+</g>
+<g id="isolators_strapping">
+<rect x="46.8" y="29.9" width="20.8" height="6.6" rx="0.2" class="silk"/>
+<path d="M46.8,31.5 L67.6,31.5" class="silkln"/>
+<text x="55.5" y="31.2" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt">STRAPPING</text>
+<text x="49" y="32.7" font-size="0.95" text-anchor="middle" font-weight="bold" class="silktxt">IO0</text>
+<rect x="48.5" y="33.65" width="1" height="0.5" class="res"/>
+<rect x="48.5" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="49.2" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="48.5" y="35.25" width="1" height="0.5" class="res"/>
+<rect x="48.5" y="35.25" width="0.3" height="0.5" class="tin"/>
+<rect x="49.2" y="35.25" width="0.3" height="0.5" class="tin"/>
+<path d="M51.45,31.5 L51.45,33" class="silkln"/>
+<text x="53.9" y="32.7" font-size="0.95" text-anchor="middle" font-weight="bold" class="silktxt">IO3</text>
+<rect x="53.4" y="33.65" width="1" height="0.5" class="res"/>
+<rect x="53.4" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="54.1" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="53.4" y="35.25" width="1" height="0.5" class="res"/>
+<rect x="53.4" y="35.25" width="0.3" height="0.5" class="tin"/>
+<rect x="54.1" y="35.25" width="0.3" height="0.5" class="tin"/>
+<path d="M56.35,31.5 L56.35,33" class="silkln"/>
+<text x="58.8" y="32.7" font-size="0.95" text-anchor="middle" font-weight="bold" class="silktxt">IO45</text>
+<rect x="58.3" y="33.65" width="1" height="0.5" class="res"/>
+<rect x="58.3" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="59" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="58.3" y="35.25" width="1" height="0.5" class="res"/>
+<rect x="58.3" y="35.25" width="0.3" height="0.5" class="tin"/>
+<rect x="59" y="35.25" width="0.3" height="0.5" class="tin"/>
+<path d="M61.25,31.5 L61.25,33" class="silkln"/>
+<text x="63.7" y="32.7" font-size="0.95" text-anchor="middle" font-weight="bold" class="silktxt">IO46</text>
+<rect x="63.2" y="33.65" width="1" height="0.5" class="res"/>
+<rect x="63.2" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="63.9" y="33.65" width="0.3" height="0.5" class="tin"/>
+<rect x="63.2" y="35.25" width="1" height="0.5" class="res"/>
+<rect x="63.2" y="35.25" width="0.3" height="0.5" class="tin"/>
+<rect x="63.9" y="35.25" width="0.3" height="0.5" class="tin"/>
+<text x="66.7" y="34" font-size="0.8" text-anchor="middle" class="silktxt">1</text>
+<text x="66.7" y="35.7" font-size="0.8" text-anchor="middle" class="silktxt">0</text>
+<rect x="46.9" y="37.6" width="4.1" height="6.9" rx="0.15" class="ic"/>
+<circle cx="47.5" cy="38.3" r="0.25" class="mark"/>
+<rect x="47.35" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="47.35" y="44.5" width="0.9" height="1.1" class="tin"/>
+<rect x="49.65" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="49.65" y="44.5" width="0.9" height="1.1" class="tin"/>
+<circle cx="46.2" cy="45.2" r="0.3" class="smallhole"/>
+<rect x="52.5" y="37.6" width="4.1" height="6.9" rx="0.15" class="ic"/>
+<circle cx="53.1" cy="38.3" r="0.25" class="mark"/>
+<rect x="52.95" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="52.95" y="44.5" width="0.9" height="1.1" class="tin"/>
+<rect x="55.25" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="55.25" y="44.5" width="0.9" height="1.1" class="tin"/>
+<circle cx="51.8" cy="45.2" r="0.3" class="smallhole"/>
+<rect x="58" y="37.6" width="4.1" height="6.9" rx="0.15" class="ic"/>
+<circle cx="58.6" cy="38.3" r="0.25" class="mark"/>
+<rect x="58.45" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="58.45" y="44.5" width="0.9" height="1.1" class="tin"/>
+<rect x="60.75" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="60.75" y="44.5" width="0.9" height="1.1" class="tin"/>
+<circle cx="57.3" cy="45.2" r="0.3" class="smallhole"/>
+<rect x="63.5" y="37.6" width="4.1" height="6.9" rx="0.15" class="ic"/>
+<circle cx="64.1" cy="38.3" r="0.25" class="mark"/>
+<rect x="63.95" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="63.95" y="44.5" width="0.9" height="1.1" class="tin"/>
+<rect x="66.25" y="36.5" width="0.9" height="1.1" class="tin"/>
+<rect x="66.25" y="44.5" width="0.9" height="1.1" class="tin"/>
+<circle cx="62.8" cy="45.2" r="0.3" class="smallhole"/>
+</g>
+<g id="terminal_block">
+<rect x="31.5" y="51.8" width="56" height="20.8" rx="0.3" class="tb"/>
+<rect x="31.5" y="51.8" width="56" height="10.6" class="tbtop"/>
+<rect x="31.5" y="62.4" width="56" height="1" class="tbedge"/>
+<rect x="31.5" y="70.4" width="56" height="2.2" class="tbedge"/>
+<circle cx="33.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="33.25" cy="66" r="1.15" class="screw"/>
+<path d="M32.4,66.425 L34.1,65.575" class="slot"/>
+<rect x="32.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M32.05,51.3 L34.45,51.3" class="silkln"/>
+<text x="33.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 33.6 50.6)">VIN</text>
+<line x1="35" y1="51.8" x2="35" y2="62.4" class="tbsep"/>
+<circle cx="36.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="36.75" cy="66" r="1.15" class="screw"/>
+<path d="M35.815,66.168 L37.685,65.832" class="slot"/>
+<rect x="36.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M35.55,51.3 L37.95,51.3" class="silkln"/>
+<text x="37.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 37.1 50.6)">GND</text>
+<line x1="38.5" y1="51.8" x2="38.5" y2="62.4" class="tbsep"/>
+<circle cx="40.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="40.25" cy="66" r="1.15" class="screw"/>
+<path d="M39.341,66.277 L41.159,65.723" class="slot"/>
+<rect x="39.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M39.05,51.3 L41.45,51.3" class="silkln"/>
+<text x="40.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 40.6 50.6)">VOUT</text>
+<line x1="42" y1="51.8" x2="42" y2="62.4" class="tbsep"/>
+<circle cx="43.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="43.75" cy="66" r="1.15" class="screw"/>
+<path d="M43.091,65.315 L44.409,66.685" class="slot"/>
+<rect x="43.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M42.55,51.3 L44.95,51.3" class="silkln"/>
+<text x="44.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 44.1 50.6)">GND</text>
+<line x1="45.5" y1="51.8" x2="45.5" y2="62.4" class="tbsep"/>
+<circle cx="47.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="47.25" cy="66" r="1.15" class="screw"/>
+<path d="M46.704,65.222 L47.796,66.778" class="slot"/>
+<rect x="46.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M46.05,51.3 L48.45,51.3" class="silkln"/>
+<text x="47.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 47.6 50.6)">SDA</text>
+<line x1="49" y1="51.8" x2="49" y2="62.4" class="tbsep"/>
+<circle cx="50.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="50.75" cy="66" r="1.15" class="screw"/>
+<path d="M50.043,66.634 L51.457,65.366" class="slot"/>
+<rect x="50.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M49.55,51.3 L51.95,51.3" class="silkln"/>
+<text x="51.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 51.1 50.6)">SCL</text>
+<line x1="52.5" y1="51.8" x2="52.5" y2="62.4" class="tbsep"/>
+<circle cx="54.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="54.25" cy="66" r="1.15" class="screw"/>
+<path d="M53.51,66.596 L54.99,65.404" class="slot"/>
+<rect x="53.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M53.05,51.3 L55.45,51.3" class="silkln"/>
+<text x="54.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 54.6 50.6)">CAN_L</text>
+<line x1="56" y1="51.8" x2="56" y2="62.4" class="tbsep"/>
+<circle cx="57.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="57.75" cy="66" r="1.15" class="screw"/>
+<path d="M56.946,66.506 L58.554,65.494" class="slot"/>
+<rect x="57.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M56.55,51.3 L58.95,51.3" class="silkln"/>
+<text x="58.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 58.1 50.6)">CAN_H</text>
+<line x1="59.5" y1="51.8" x2="59.5" y2="62.4" class="tbsep"/>
+<circle cx="61.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="61.25" cy="66" r="1.15" class="screw"/>
+<path d="M60.444,66.503 L62.056,65.497" class="slot"/>
+<rect x="60.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M60.05,51.3 L62.45,51.3" class="silkln"/>
+<text x="61.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 61.6 50.6)">485_B</text>
+<line x1="63" y1="51.8" x2="63" y2="62.4" class="tbsep"/>
+<circle cx="64.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="64.75" cy="66" r="1.15" class="screw"/>
+<path d="M63.8,66.03 L65.7,65.97" class="slot"/>
+<rect x="64.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M63.55,51.3 L65.95,51.3" class="silkln"/>
+<text x="65.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 65.1 50.6)">485_A</text>
+<line x1="66.5" y1="51.8" x2="66.5" y2="62.4" class="tbsep"/>
+<circle cx="68.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="68.25" cy="66" r="1.15" class="screw"/>
+<path d="M67.317,65.824 L69.183,66.176" class="slot"/>
+<rect x="67.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M67.05,51.3 L69.45,51.3" class="silkln"/>
+<text x="68.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 68.6 50.6)">DO0</text>
+<line x1="70" y1="51.8" x2="70" y2="62.4" class="tbsep"/>
+<circle cx="71.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="71.75" cy="66" r="1.15" class="screw"/>
+<path d="M70.915,66.453 L72.585,65.547" class="slot"/>
+<rect x="71.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M70.55,51.3 L72.95,51.3" class="silkln"/>
+<text x="72.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 72.1 50.6)">DO1</text>
+<line x1="73.5" y1="51.8" x2="73.5" y2="62.4" class="tbsep"/>
+<circle cx="75.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="75.25" cy="66" r="1.15" class="screw"/>
+<path d="M74.768,66.819 L75.732,65.181" class="slot"/>
+<rect x="74.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M74.05,51.3 L76.45,51.3" class="silkln"/>
+<text x="75.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 75.6 50.6)">DI_COM</text>
+<line x1="77" y1="51.8" x2="77" y2="62.4" class="tbsep"/>
+<circle cx="78.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="78.75" cy="66" r="1.15" class="screw"/>
+<path d="M77.814,66.16 L79.686,65.84" class="slot"/>
+<rect x="78.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M77.55,51.3 L79.95,51.3" class="silkln"/>
+<text x="79.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 79.1 50.6)">GND</text>
+<line x1="80.5" y1="51.8" x2="80.5" y2="62.4" class="tbsep"/>
+<circle cx="82.25" cy="66" r="1.4" class="screwring"/>
+<circle cx="82.25" cy="66" r="1.15" class="screw"/>
+<path d="M81.335,66.257 L83.165,65.743" class="slot"/>
+<rect x="81.6" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M81.05,51.3 L83.45,51.3" class="silkln"/>
+<text x="82.6" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 82.6 50.6)">DI0</text>
+<line x1="84" y1="51.8" x2="84" y2="62.4" class="tbsep"/>
+<circle cx="85.75" cy="66" r="1.4" class="screwring"/>
+<circle cx="85.75" cy="66" r="1.15" class="screw"/>
+<path d="M84.809,65.868 L86.691,66.132" class="slot"/>
+<rect x="85.1" y="68.6" width="1.3" height="1" class="tbwin"/>
+<path d="M84.55,51.3 L86.95,51.3" class="silkln"/>
+<text x="86.1" y="50.6" font-size="0.95" text-anchor="start" font-weight="bold" class="silktxt" transform="rotate(-90 86.1 50.6)">DI1</text>
+</g>
+<g id="LEDs_buzzer">
+<rect x="118.2" y="10.4" width="1.4" height="2.4" rx="0.2" class="silk"/>
+<rect x="118.5" y="10.8" width="0.8" height="1.6" class="led"/>
+<rect x="118.5" y="10.8" width="0.8" height="0.48" class="tin"/>
+<rect x="118.5" y="11.92" width="0.8" height="0.48" class="tin"/>
+<text x="116.8" y="11.6" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt" transform="rotate(90 116.8 11.6)">DONE</text>
+<rect x="118.2" y="17" width="1.4" height="2.4" rx="0.2" class="silk"/>
+<rect x="118.5" y="17.4" width="0.8" height="1.6" class="led"/>
+<rect x="118.5" y="17.4" width="0.8" height="0.48" class="tin"/>
+<rect x="118.5" y="18.52" width="0.8" height="0.48" class="tin"/>
+<text x="116.8" y="18.2" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt" transform="rotate(90 116.8 18.2)">CHG</text>
+<rect x="118.2" y="23.2" width="1.4" height="2.4" rx="0.2" class="silk"/>
+<rect x="118.5" y="23.6" width="0.8" height="1.6" class="led"/>
+<rect x="118.5" y="23.6" width="0.8" height="0.48" class="tin"/>
+<rect x="118.5" y="24.72" width="0.8" height="0.48" class="tin"/>
+<text x="116.8" y="24.4" font-size="1" text-anchor="middle" font-weight="bold" class="silktxt" transform="rotate(90 116.8 24.4)">PWR</text>
+<circle cx="77.3" cy="5" r="3.3" class="silkcirc"/>
+<circle cx="77.3" cy="5" r="2.6" class="buzzer"/>
+<circle cx="77.3" cy="5" r="0.5" class="drill"/>
+<circle cx="90.2" cy="5" r="3.3" class="silkcirc"/>
+</g>
+<g id="silkscreen_text">
+<text x="79" y="10.6" font-size="1.15" text-anchor="middle" font-weight="bold" class="silktxt">800×480 Pixels</text>
+<text x="90.4" y="10.6" font-size="1.15" text-anchor="middle" font-weight="bold" class="silktxt">1024×600 Pixels</text>
+<text x="73" y="14.6" font-size="3.4" text-anchor="middle" font-weight="bold" class="silktxt">ESP32-S3-Touch-LCD-5</text>
+<text x="96.4" y="16.9" font-size="1.3" text-anchor="end" font-weight="bold" class="silktxt">Rev 1.1</text>
+</g>
+<g id="flowmeter_YF-DN50-S">
+<rect x="54.5" y="124.05" width="16" height="41.9" class="steelv"/>
+<line x1="54.9" y1="124.35" x2="56" y2="165.65" class="thread"/>
+<line x1="55.35" y1="124.35" x2="56.45" y2="165.65" class="threadhi"/>
+<line x1="57.209" y1="124.35" x2="58.309" y2="165.65" class="thread"/>
+<line x1="57.659" y1="124.35" x2="58.759" y2="165.65" class="threadhi"/>
+<line x1="59.518" y1="124.35" x2="60.618" y2="165.65" class="thread"/>
+<line x1="59.968" y1="124.35" x2="61.068" y2="165.65" class="threadhi"/>
+<line x1="61.827" y1="124.35" x2="62.927" y2="165.65" class="thread"/>
+<line x1="62.277" y1="124.35" x2="63.377" y2="165.65" class="threadhi"/>
+<line x1="64.136" y1="124.35" x2="65.236" y2="165.65" class="thread"/>
+<line x1="64.586" y1="124.35" x2="65.686" y2="165.65" class="threadhi"/>
+<line x1="66.445" y1="124.35" x2="67.545" y2="165.65" class="thread"/>
+<line x1="66.895" y1="124.35" x2="67.995" y2="165.65" class="threadhi"/>
+<line x1="68.755" y1="124.35" x2="69.855" y2="165.65" class="thread"/>
+<line x1="69.205" y1="124.35" x2="70.305" y2="165.65" class="threadhi"/>
+<rect x="54.5" y="124.65" width="1" height="40.7" class="steelend"/>
+<rect x="102.5" y="124.05" width="16" height="41.9" class="steelv"/>
+<line x1="102.9" y1="124.35" x2="104" y2="165.65" class="thread"/>
+<line x1="103.35" y1="124.35" x2="104.45" y2="165.65" class="threadhi"/>
+<line x1="105.209" y1="124.35" x2="106.309" y2="165.65" class="thread"/>
+<line x1="105.659" y1="124.35" x2="106.759" y2="165.65" class="threadhi"/>
+<line x1="107.518" y1="124.35" x2="108.618" y2="165.65" class="thread"/>
+<line x1="107.968" y1="124.35" x2="109.068" y2="165.65" class="threadhi"/>
+<line x1="109.827" y1="124.35" x2="110.927" y2="165.65" class="thread"/>
+<line x1="110.277" y1="124.35" x2="111.377" y2="165.65" class="threadhi"/>
+<line x1="112.136" y1="124.35" x2="113.236" y2="165.65" class="thread"/>
+<line x1="112.586" y1="124.35" x2="113.686" y2="165.65" class="threadhi"/>
+<line x1="114.445" y1="124.35" x2="115.545" y2="165.65" class="thread"/>
+<line x1="114.895" y1="124.35" x2="115.995" y2="165.65" class="threadhi"/>
+<line x1="116.755" y1="124.35" x2="117.855" y2="165.65" class="thread"/>
+<line x1="117.205" y1="124.35" x2="118.305" y2="165.65" class="threadhi"/>
+<rect x="117.5" y="124.65" width="1" height="40.7" class="steelend"/>
+<rect x="70.5" y="125.05" width="1.2" height="39.9" class="steeldk"/>
+<rect x="101.3" y="125.05" width="1.2" height="39.9" class="steeldk"/>
+<rect x="71.7" y="121.04" width="29.6" height="11.98" class="hexside"/>
+<rect x="71.7" y="133.02" width="29.6" height="23.96" class="hextop"/>
+<rect x="71.7" y="156.98" width="29.6" height="11.98" class="hexside2"/>
+<line x1="72.2" y1="133.92" x2="100.8" y2="133.92" class="brush"/>
+<line x1="72.2" y1="135.625" x2="100.8" y2="135.625" class="brush"/>
+<line x1="72.2" y1="137.329" x2="100.8" y2="137.329" class="brush"/>
+<line x1="72.2" y1="139.034" x2="100.8" y2="139.034" class="brush"/>
+<line x1="72.2" y1="140.738" x2="100.8" y2="140.738" class="brush"/>
+<line x1="72.2" y1="142.443" x2="100.8" y2="142.443" class="brush"/>
+<line x1="72.2" y1="144.148" x2="100.8" y2="144.148" class="brush"/>
+<line x1="72.2" y1="145.852" x2="100.8" y2="145.852" class="brush"/>
+<line x1="72.2" y1="147.557" x2="100.8" y2="147.557" class="brush"/>
+<line x1="72.2" y1="149.262" x2="100.8" y2="149.262" class="brush"/>
+<line x1="72.2" y1="150.966" x2="100.8" y2="150.966" class="brush"/>
+<line x1="72.2" y1="152.671" x2="100.8" y2="152.671" class="brush"/>
+<line x1="72.2" y1="154.375" x2="100.8" y2="154.375" class="brush"/>
+<line x1="72.2" y1="156.08" x2="100.8" y2="156.08" class="brush"/>
+<rect x="75" y="134" width="23" height="22.5" rx="1.2" class="housing"/>
+<rect x="76" y="135.4" width="21" height="18" rx="0.6" class="label"/>
+<path d="M76.9,139.4 L79.7,136.6 L79.7,138 L95.9,138 L95.9,140.8 L79.7,140.8 L79.7,142.2 Z" class="arrow"/>
+<text x="87.9" y="140.05" font-size="1.55" text-anchor="middle" font-weight="bold" class="labtxt">Model:YF-DN50-S</text>
+<text x="77.3" y="144.4" font-size="1.35" text-anchor="start" class="labtxt2">Water pressure:≤1.75Mpa</text>
+<text x="77.3" y="146.7" font-size="1.35" text-anchor="start" class="labtxt2">Voltage range:5-24VDC</text>
+<text x="77.3" y="149" font-size="1.35" text-anchor="start" class="labtxt2">Water Flow Sensor</text>
+<circle cx="78.5" cy="153.6" r="1.3" class="screwhd"/>
+<path d="M77.7,153.6 L79.3,153.6" class="screwx"/>
+<path d="M78.5,152.8 L78.5,154.4" class="screwx"/>
+<circle cx="94.5" cy="153.6" r="1.3" class="screwhd"/>
+<path d="M93.7,153.6 L95.3,153.6" class="screwx"/>
+<path d="M94.5,152.8 L94.5,154.4" class="screwx"/>
+<rect x="83.5" y="131.5" width="6" height="3" rx="0.6" class="housing"/>
+</g>
+<g id="power_wires">
+<path d="M33.25,72.4 L33.25,72.76 L33.25,73.12 L33.25,73.48 L33.25,73.84 L33.25,74.2 L33.25,74.56 L33.25,74.92 L33.25,75.28 L33.25,75.64 L33.25,75.99 L33.245,76.487 L33.231,76.964 L33.208,77.432 L33.176,77.892 L33.135,78.343 L33.086,78.786 L33.028,79.22 L32.962,79.647 L32.888,80.066 L32.806,80.477 L32.717,80.882 L32.62,81.279 L32.516,81.669 L32.404,82.053 L32.286,82.43 L32.16,82.802 L32.028,83.167 L31.889,83.527 L31.744,83.881 L31.592,84.229 L31.434,84.573 L31.269,84.912 L31.099,85.246 L30.922,85.575 L30.74,85.9 L30.552,86.221 L30.359,86.538 L30.159,86.851 L29.955,87.161 L29.745,87.467 L29.53,87.769 L29.31,88.068 L29.085,88.365 L28.855,88.658 L28.62,88.948 L28.381,89.236 L28.137,89.521 L27.889,89.804 L27.637,90.085 L27.38,90.363 L27.12,90.639 L26.856,90.914 L26.589,91.186 L26.318,91.457 L26.043,91.727 L25.765,91.995 L25.485,92.261 L25.201,92.527 L24.915,92.792 L24.626,93.055 L24.335,93.318 L24.042,93.58 L23.747,93.842 L23.449,94.104 L23.15,94.365 L22.85,94.626 L22.547,94.887 L22.244,95.149 L21.94,95.41 L21.635,95.673 L21.329,95.935 L21.022,96.199 L20.715,96.464 L20.408,96.729 L20.101,96.996 L19.794,97.264 L19.487,97.534 L19.181,97.805 L18.875,98.079 L18.571,98.354 L18.267,98.631 L17.964,98.911 L17.663,99.193 L17.363,99.478 L17.065,99.766 L16.769,100.056 L16.475,100.35 L16.184,100.647 L15.895,100.948 L15.608,101.252 L15.325,101.56 L15.044,101.872 L14.767,102.188 L14.493,102.508 L14.223,102.833 L13.957,103.162 L13.695,103.496 L13.437,103.836 L13.184,104.18 L12.936,104.529 L12.692,104.884 L12.454,105.244 L12.221,105.61 L11.994,105.982 L11.773,106.36 L11.558,106.743 L11.349,107.133 L11.147,107.529 L10.952,107.932 L10.764,108.34 L10.583,108.756 L10.41,109.178 L10.244,109.607 L10.086,110.043 L9.937,110.485 L9.796,110.935 L9.663,111.391 L9.539,111.855 L9.424,112.326 L9.318,112.804 L9.222,113.289 L9.135,113.782 L9.058,114.282 L8.99,114.79 L8.933,115.306 L8.885,115.829 L8.848,116.36 L8.822,116.898 L8.805,117.445 L8.8,117.996 L8.8,119.88 L8.8,121.76 L8.8,123.64 L8.8,125.52 L8.8,127.4 L8.8,129.28 L8.8,131.16 L8.8,133.04 L8.8,134.92 L8.8,136.8" class="wout"/>
+<path d="M33.25,72.4 L33.25,72.76 L33.25,73.12 L33.25,73.48 L33.25,73.84 L33.25,74.2 L33.25,74.56 L33.25,74.92 L33.25,75.28 L33.25,75.64 L33.25,75.99 L33.245,76.487 L33.231,76.964 L33.208,77.432 L33.176,77.892 L33.135,78.343 L33.086,78.786 L33.028,79.22 L32.962,79.647 L32.888,80.066 L32.806,80.477 L32.717,80.882 L32.62,81.279 L32.516,81.669 L32.404,82.053 L32.286,82.43 L32.16,82.802 L32.028,83.167 L31.889,83.527 L31.744,83.881 L31.592,84.229 L31.434,84.573 L31.269,84.912 L31.099,85.246 L30.922,85.575 L30.74,85.9 L30.552,86.221 L30.359,86.538 L30.159,86.851 L29.955,87.161 L29.745,87.467 L29.53,87.769 L29.31,88.068 L29.085,88.365 L28.855,88.658 L28.62,88.948 L28.381,89.236 L28.137,89.521 L27.889,89.804 L27.637,90.085 L27.38,90.363 L27.12,90.639 L26.856,90.914 L26.589,91.186 L26.318,91.457 L26.043,91.727 L25.765,91.995 L25.485,92.261 L25.201,92.527 L24.915,92.792 L24.626,93.055 L24.335,93.318 L24.042,93.58 L23.747,93.842 L23.449,94.104 L23.15,94.365 L22.85,94.626 L22.547,94.887 L22.244,95.149 L21.94,95.41 L21.635,95.673 L21.329,95.935 L21.022,96.199 L20.715,96.464 L20.408,96.729 L20.101,96.996 L19.794,97.264 L19.487,97.534 L19.181,97.805 L18.875,98.079 L18.571,98.354 L18.267,98.631 L17.964,98.911 L17.663,99.193 L17.363,99.478 L17.065,99.766 L16.769,100.056 L16.475,100.35 L16.184,100.647 L15.895,100.948 L15.608,101.252 L15.325,101.56 L15.044,101.872 L14.767,102.188 L14.493,102.508 L14.223,102.833 L13.957,103.162 L13.695,103.496 L13.437,103.836 L13.184,104.18 L12.936,104.529 L12.692,104.884 L12.454,105.244 L12.221,105.61 L11.994,105.982 L11.773,106.36 L11.558,106.743 L11.349,107.133 L11.147,107.529 L10.952,107.932 L10.764,108.34 L10.583,108.756 L10.41,109.178 L10.244,109.607 L10.086,110.043 L9.937,110.485 L9.796,110.935 L9.663,111.391 L9.539,111.855 L9.424,112.326 L9.318,112.804 L9.222,113.289 L9.135,113.782 L9.058,114.282 L8.99,114.79 L8.933,115.306 L8.885,115.829 L8.848,116.36 L8.822,116.898 L8.805,117.445 L8.8,117.996 L8.8,119.88 L8.8,121.76 L8.8,123.64 L8.8,125.52 L8.8,127.4 L8.8,129.28 L8.8,131.16 L8.8,133.04 L8.8,134.92 L8.8,136.8" class="wbr"/>
+<rect x="32.8" y="71.6" width="0.9" height="1.2" class="copper"/>
+<path d="M36.75,72.4 L36.75,72.76 L36.75,73.12 L36.75,73.48 L36.75,73.84 L36.75,74.2 L36.75,74.56 L36.75,74.92 L36.75,75.28 L36.75,75.64 L36.75,76.01 L36.745,76.555 L36.728,77.102 L36.702,77.64 L36.665,78.171 L36.617,78.694 L36.56,79.21 L36.492,79.718 L36.415,80.218 L36.328,80.711 L36.232,81.196 L36.126,81.674 L36.011,82.145 L35.887,82.609 L35.754,83.065 L35.613,83.515 L35.464,83.957 L35.306,84.393 L35.14,84.822 L34.967,85.244 L34.786,85.66 L34.598,86.068 L34.403,86.471 L34.201,86.867 L33.992,87.257 L33.777,87.64 L33.556,88.018 L33.329,88.39 L33.096,88.756 L32.858,89.116 L32.614,89.471 L32.366,89.82 L32.113,90.164 L31.855,90.504 L31.593,90.838 L31.327,91.167 L31.057,91.492 L30.783,91.812 L30.506,92.128 L30.225,92.44 L29.942,92.748 L29.655,93.052 L29.366,93.353 L29.075,93.65 L28.781,93.944 L28.485,94.234 L28.187,94.522 L27.887,94.807 L27.586,95.089 L27.283,95.369 L26.979,95.646 L26.675,95.921 L26.369,96.195 L26.063,96.466 L25.756,96.736 L25.449,97.004 L25.142,97.271 L24.835,97.536 L24.528,97.801 L24.221,98.065 L23.915,98.327 L23.61,98.59 L23.306,98.851 L23.003,99.113 L22.7,99.374 L22.4,99.635 L22.101,99.896 L21.803,100.158 L21.508,100.42 L21.215,100.682 L20.924,100.945 L20.635,101.208 L20.349,101.473 L20.065,101.739 L19.785,102.005 L19.507,102.273 L19.232,102.543 L18.961,102.814 L18.694,103.086 L18.43,103.361 L18.17,103.637 L17.913,103.915 L17.661,104.196 L17.413,104.479 L17.169,104.764 L16.93,105.052 L16.695,105.342 L16.465,105.635 L16.24,105.932 L16.02,106.231 L15.805,106.533 L15.595,106.839 L15.391,107.149 L15.191,107.462 L14.998,107.779 L14.81,108.1 L14.628,108.425 L14.451,108.754 L14.281,109.088 L14.116,109.427 L13.958,109.771 L13.806,110.119 L13.661,110.473 L13.522,110.833 L13.39,111.198 L13.264,111.57 L13.146,111.947 L13.034,112.331 L12.93,112.721 L12.833,113.118 L12.744,113.523 L12.662,113.934 L12.588,114.353 L12.522,114.78 L12.464,115.214 L12.415,115.657 L12.374,116.108 L12.342,116.568 L12.319,117.036 L12.305,117.513 L12.3,118.004 L12.3,119.88 L12.3,121.76 L12.3,123.64 L12.3,125.52 L12.3,127.4 L12.3,129.28 L12.3,131.16 L12.3,133.04 L12.3,134.92 L12.3,136.8" class="wout"/>
+<path d="M36.75,72.4 L36.75,72.76 L36.75,73.12 L36.75,73.48 L36.75,73.84 L36.75,74.2 L36.75,74.56 L36.75,74.92 L36.75,75.28 L36.75,75.64 L36.75,76.01 L36.745,76.555 L36.728,77.102 L36.702,77.64 L36.665,78.171 L36.617,78.694 L36.56,79.21 L36.492,79.718 L36.415,80.218 L36.328,80.711 L36.232,81.196 L36.126,81.674 L36.011,82.145 L35.887,82.609 L35.754,83.065 L35.613,83.515 L35.464,83.957 L35.306,84.393 L35.14,84.822 L34.967,85.244 L34.786,85.66 L34.598,86.068 L34.403,86.471 L34.201,86.867 L33.992,87.257 L33.777,87.64 L33.556,88.018 L33.329,88.39 L33.096,88.756 L32.858,89.116 L32.614,89.471 L32.366,89.82 L32.113,90.164 L31.855,90.504 L31.593,90.838 L31.327,91.167 L31.057,91.492 L30.783,91.812 L30.506,92.128 L30.225,92.44 L29.942,92.748 L29.655,93.052 L29.366,93.353 L29.075,93.65 L28.781,93.944 L28.485,94.234 L28.187,94.522 L27.887,94.807 L27.586,95.089 L27.283,95.369 L26.979,95.646 L26.675,95.921 L26.369,96.195 L26.063,96.466 L25.756,96.736 L25.449,97.004 L25.142,97.271 L24.835,97.536 L24.528,97.801 L24.221,98.065 L23.915,98.327 L23.61,98.59 L23.306,98.851 L23.003,99.113 L22.7,99.374 L22.4,99.635 L22.101,99.896 L21.803,100.158 L21.508,100.42 L21.215,100.682 L20.924,100.945 L20.635,101.208 L20.349,101.473 L20.065,101.739 L19.785,102.005 L19.507,102.273 L19.232,102.543 L18.961,102.814 L18.694,103.086 L18.43,103.361 L18.17,103.637 L17.913,103.915 L17.661,104.196 L17.413,104.479 L17.169,104.764 L16.93,105.052 L16.695,105.342 L16.465,105.635 L16.24,105.932 L16.02,106.231 L15.805,106.533 L15.595,106.839 L15.391,107.149 L15.191,107.462 L14.998,107.779 L14.81,108.1 L14.628,108.425 L14.451,108.754 L14.281,109.088 L14.116,109.427 L13.958,109.771 L13.806,110.119 L13.661,110.473 L13.522,110.833 L13.39,111.198 L13.264,111.57 L13.146,111.947 L13.034,112.331 L12.93,112.721 L12.833,113.118 L12.744,113.523 L12.662,113.934 L12.588,114.353 L12.522,114.78 L12.464,115.214 L12.415,115.657 L12.374,116.108 L12.342,116.568 L12.319,117.036 L12.305,117.513 L12.3,118.004 L12.3,119.88 L12.3,121.76 L12.3,123.64 L12.3,125.52 L12.3,127.4 L12.3,129.28 L12.3,131.16 L12.3,133.04 L12.3,134.92 L12.3,136.8" class="wbl"/>
+<rect x="36.3" y="71.6" width="0.9" height="1.2" class="copper"/>
+<path d="M17.3,124 L17.3,136.8" class="wout"/>
+<path d="M17.3,124 L17.3,136.8" class="wfg"/>
+<rect x="16.05" y="120.8" width="2.5" height="3.6" rx="1" class="capend"/>
+<text x="19.3" y="122.4" font-size="1.25" text-anchor="start" class="wnote">niet aangesloten,</text>
+<text x="19.3" y="124.1" font-size="1.25" text-anchor="start" class="wnote">niet nodig</text>
+</g>
+<g id="modbus_wires">
+<path d="M61.25,72.4 L61.25,73.16 L61.25,73.92 L61.25,74.68 L61.25,75.44 L61.25,76.2 L61.25,76.96 L61.25,77.72 L61.25,78.48 L61.25,79.24 L61.25,79.992 L61.244,80.532 L61.227,81.054 L61.199,81.566 L61.159,82.069 L61.109,82.562 L61.049,83.046 L60.978,83.522 L60.898,83.989 L60.807,84.447 L60.707,84.898 L60.597,85.34 L60.479,85.775 L60.351,86.203 L60.214,86.624 L60.069,87.037 L59.915,87.445 L59.753,87.846 L59.582,88.24 L59.403,88.629 L59.217,89.013 L59.022,89.391 L58.82,89.763 L58.61,90.131 L58.393,90.494 L58.168,90.852 L57.937,91.206 L57.698,91.555 L57.452,91.9 L57.2,92.242 L56.941,92.579 L56.676,92.913 L56.404,93.243 L56.126,93.57 L55.842,93.893 L55.553,94.214 L55.257,94.532 L54.957,94.846 L54.651,95.158 L54.339,95.468 L54.023,95.775 L53.702,96.079 L53.377,96.382 L53.047,96.682 L52.713,96.981 L52.375,97.278 L52.033,97.573 L51.687,97.867 L51.338,98.159 L50.986,98.45 L50.631,98.74 L50.273,99.029 L49.912,99.317 L49.55,99.605 L49.184,99.892 L48.817,100.179 L48.448,100.465 L48.078,100.752 L47.706,101.038 L47.333,101.325 L46.959,101.612 L46.584,101.9 L46.209,102.189 L45.833,102.478 L45.458,102.768 L45.082,103.06 L44.707,103.353 L44.332,103.648 L43.958,103.944 L43.585,104.243 L43.213,104.543 L42.842,104.846 L42.473,105.151 L42.106,105.458 L41.74,105.769 L41.377,106.082 L41.017,106.399 L40.659,106.719 L40.304,107.042 L39.952,107.37 L39.603,107.701 L39.258,108.036 L38.916,108.375 L38.579,108.719 L38.246,109.068 L37.917,109.421 L37.593,109.779 L37.275,110.143 L36.961,110.512 L36.653,110.886 L36.351,111.266 L36.054,111.653 L35.764,112.045 L35.481,112.443 L35.204,112.848 L34.935,113.26 L34.673,113.678 L34.418,114.103 L34.172,114.535 L33.933,114.974 L33.704,115.42 L33.483,115.874 L33.271,116.335 L33.069,116.804 L32.876,117.28 L32.693,117.764 L32.52,118.256 L32.358,118.756 L32.206,119.263 L32.065,119.779 L31.936,120.303 L31.817,120.835 L31.711,121.375 L31.616,121.923 L31.533,122.48 L31.463,123.045 L31.405,123.619 L31.359,124.201 L31.326,124.792 L31.307,125.392 L31.3,125.993 L31.3,127.08 L31.3,128.16 L31.3,129.24 L31.3,130.32 L31.3,131.4 L31.3,132.48 L31.3,133.56 L31.3,134.64 L31.3,135.72 L31.3,136.8" class="wout"/>
+<path d="M61.25,72.4 L61.25,73.16 L61.25,73.92 L61.25,74.68 L61.25,75.44 L61.25,76.2 L61.25,76.96 L61.25,77.72 L61.25,78.48 L61.25,79.24 L61.25,79.992 L61.244,80.532 L61.227,81.054 L61.199,81.566 L61.159,82.069 L61.109,82.562 L61.049,83.046 L60.978,83.522 L60.898,83.989 L60.807,84.447 L60.707,84.898 L60.597,85.34 L60.479,85.775 L60.351,86.203 L60.214,86.624 L60.069,87.037 L59.915,87.445 L59.753,87.846 L59.582,88.24 L59.403,88.629 L59.217,89.013 L59.022,89.391 L58.82,89.763 L58.61,90.131 L58.393,90.494 L58.168,90.852 L57.937,91.206 L57.698,91.555 L57.452,91.9 L57.2,92.242 L56.941,92.579 L56.676,92.913 L56.404,93.243 L56.126,93.57 L55.842,93.893 L55.553,94.214 L55.257,94.532 L54.957,94.846 L54.651,95.158 L54.339,95.468 L54.023,95.775 L53.702,96.079 L53.377,96.382 L53.047,96.682 L52.713,96.981 L52.375,97.278 L52.033,97.573 L51.687,97.867 L51.338,98.159 L50.986,98.45 L50.631,98.74 L50.273,99.029 L49.912,99.317 L49.55,99.605 L49.184,99.892 L48.817,100.179 L48.448,100.465 L48.078,100.752 L47.706,101.038 L47.333,101.325 L46.959,101.612 L46.584,101.9 L46.209,102.189 L45.833,102.478 L45.458,102.768 L45.082,103.06 L44.707,103.353 L44.332,103.648 L43.958,103.944 L43.585,104.243 L43.213,104.543 L42.842,104.846 L42.473,105.151 L42.106,105.458 L41.74,105.769 L41.377,106.082 L41.017,106.399 L40.659,106.719 L40.304,107.042 L39.952,107.37 L39.603,107.701 L39.258,108.036 L38.916,108.375 L38.579,108.719 L38.246,109.068 L37.917,109.421 L37.593,109.779 L37.275,110.143 L36.961,110.512 L36.653,110.886 L36.351,111.266 L36.054,111.653 L35.764,112.045 L35.481,112.443 L35.204,112.848 L34.935,113.26 L34.673,113.678 L34.418,114.103 L34.172,114.535 L33.933,114.974 L33.704,115.42 L33.483,115.874 L33.271,116.335 L33.069,116.804 L32.876,117.28 L32.693,117.764 L32.52,118.256 L32.358,118.756 L32.206,119.263 L32.065,119.779 L31.936,120.303 L31.817,120.835 L31.711,121.375 L31.616,121.923 L31.533,122.48 L31.463,123.045 L31.405,123.619 L31.359,124.201 L31.326,124.792 L31.307,125.392 L31.3,125.993 L31.3,127.08 L31.3,128.16 L31.3,129.24 L31.3,130.32 L31.3,131.4 L31.3,132.48 L31.3,133.56 L31.3,134.64 L31.3,135.72 L31.3,136.8" class="wwh"/>
+<rect x="60.8" y="71.6" width="0.9" height="1.2" class="copper"/>
+<path d="M64.75,72.4 L64.75,73.16 L64.75,73.92 L64.75,74.68 L64.75,75.44 L64.75,76.2 L64.75,76.96 L64.75,77.72 L64.75,78.48 L64.75,79.24 L64.75,80.008 L64.743,80.608 L64.724,81.208 L64.691,81.799 L64.645,82.381 L64.587,82.955 L64.517,83.52 L64.434,84.077 L64.339,84.625 L64.233,85.165 L64.114,85.697 L63.985,86.221 L63.844,86.737 L63.692,87.244 L63.53,87.744 L63.357,88.236 L63.174,88.72 L62.981,89.196 L62.779,89.665 L62.567,90.126 L62.346,90.58 L62.117,91.026 L61.878,91.465 L61.632,91.897 L61.377,92.322 L61.115,92.74 L60.846,93.152 L60.569,93.557 L60.286,93.955 L59.996,94.347 L59.699,94.734 L59.397,95.114 L59.089,95.488 L58.775,95.857 L58.457,96.221 L58.133,96.579 L57.804,96.932 L57.471,97.281 L57.134,97.625 L56.792,97.964 L56.447,98.299 L56.098,98.63 L55.746,98.958 L55.391,99.281 L55.033,99.601 L54.673,99.918 L54.31,100.231 L53.944,100.542 L53.577,100.849 L53.208,101.154 L52.837,101.457 L52.465,101.757 L52.092,102.056 L51.718,102.352 L51.343,102.647 L50.968,102.94 L50.592,103.232 L50.217,103.522 L49.841,103.811 L49.466,104.1 L49.091,104.388 L48.717,104.675 L48.344,104.962 L47.972,105.248 L47.602,105.535 L47.233,105.821 L46.866,106.108 L46.5,106.395 L46.138,106.683 L45.777,106.971 L45.419,107.26 L45.064,107.55 L44.712,107.841 L44.363,108.133 L44.017,108.427 L43.675,108.722 L43.337,109.019 L43.003,109.318 L42.673,109.618 L42.348,109.921 L42.027,110.225 L41.711,110.532 L41.399,110.842 L41.093,111.154 L40.793,111.468 L40.497,111.786 L40.208,112.107 L39.924,112.43 L39.646,112.757 L39.374,113.087 L39.109,113.421 L38.85,113.758 L38.598,114.1 L38.352,114.445 L38.113,114.794 L37.882,115.148 L37.657,115.506 L37.44,115.869 L37.23,116.237 L37.028,116.609 L36.833,116.987 L36.647,117.371 L36.468,117.76 L36.297,118.154 L36.135,118.555 L35.981,118.963 L35.836,119.376 L35.699,119.797 L35.571,120.225 L35.453,120.66 L35.343,121.102 L35.243,121.553 L35.152,122.011 L35.072,122.478 L35.001,122.954 L34.941,123.438 L34.891,123.931 L34.851,124.434 L34.823,124.946 L34.806,125.468 L34.8,126.007 L34.8,127.08 L34.8,128.16 L34.8,129.24 L34.8,130.32 L34.8,131.4 L34.8,132.48 L34.8,133.56 L34.8,134.64 L34.8,135.72 L34.8,136.8" class="wout"/>
+<path d="M64.75,72.4 L64.75,73.16 L64.75,73.92 L64.75,74.68 L64.75,75.44 L64.75,76.2 L64.75,76.96 L64.75,77.72 L64.75,78.48 L64.75,79.24 L64.75,80.008 L64.743,80.608 L64.724,81.208 L64.691,81.799 L64.645,82.381 L64.587,82.955 L64.517,83.52 L64.434,84.077 L64.339,84.625 L64.233,85.165 L64.114,85.697 L63.985,86.221 L63.844,86.737 L63.692,87.244 L63.53,87.744 L63.357,88.236 L63.174,88.72 L62.981,89.196 L62.779,89.665 L62.567,90.126 L62.346,90.58 L62.117,91.026 L61.878,91.465 L61.632,91.897 L61.377,92.322 L61.115,92.74 L60.846,93.152 L60.569,93.557 L60.286,93.955 L59.996,94.347 L59.699,94.734 L59.397,95.114 L59.089,95.488 L58.775,95.857 L58.457,96.221 L58.133,96.579 L57.804,96.932 L57.471,97.281 L57.134,97.625 L56.792,97.964 L56.447,98.299 L56.098,98.63 L55.746,98.958 L55.391,99.281 L55.033,99.601 L54.673,99.918 L54.31,100.231 L53.944,100.542 L53.577,100.849 L53.208,101.154 L52.837,101.457 L52.465,101.757 L52.092,102.056 L51.718,102.352 L51.343,102.647 L50.968,102.94 L50.592,103.232 L50.217,103.522 L49.841,103.811 L49.466,104.1 L49.091,104.388 L48.717,104.675 L48.344,104.962 L47.972,105.248 L47.602,105.535 L47.233,105.821 L46.866,106.108 L46.5,106.395 L46.138,106.683 L45.777,106.971 L45.419,107.26 L45.064,107.55 L44.712,107.841 L44.363,108.133 L44.017,108.427 L43.675,108.722 L43.337,109.019 L43.003,109.318 L42.673,109.618 L42.348,109.921 L42.027,110.225 L41.711,110.532 L41.399,110.842 L41.093,111.154 L40.793,111.468 L40.497,111.786 L40.208,112.107 L39.924,112.43 L39.646,112.757 L39.374,113.087 L39.109,113.421 L38.85,113.758 L38.598,114.1 L38.352,114.445 L38.113,114.794 L37.882,115.148 L37.657,115.506 L37.44,115.869 L37.23,116.237 L37.028,116.609 L36.833,116.987 L36.647,117.371 L36.468,117.76 L36.297,118.154 L36.135,118.555 L35.981,118.963 L35.836,119.376 L35.699,119.797 L35.571,120.225 L35.453,120.66 L35.343,121.102 L35.243,121.553 L35.152,122.011 L35.072,122.478 L35.001,122.954 L34.941,123.438 L34.891,123.931 L34.851,124.434 L34.823,124.946 L34.806,125.468 L34.8,126.007 L34.8,127.08 L34.8,128.16 L34.8,129.24 L34.8,130.32 L34.8,131.4 L34.8,132.48 L34.8,133.56 L34.8,134.64 L34.8,135.72 L34.8,136.8" class="wgn"/>
+<rect x="64.3" y="71.6" width="0.9" height="1.2" class="copper"/>
+</g>
+<g id="wiring">
+<path d="M86.5,131.5 L86.5,120" class="sheath"/>
+<rect x="84.2" y="119.4" width="4.6" height="1.6" rx="0.4" class="shrink"/>
+<path d="M54.25,72.4 L54.25,88 C54.25,104 85.5,106 85.5,120" class="wout"/>
+<path d="M54.25,72.4 L54.25,88 C54.25,104 85.5,106 85.5,120" class="wy"/>
+<rect x="53.8" y="71.6" width="0.9" height="1.2" class="copper"/>
+<path d="M75.25,72.4 L75.25,88 C75.25,104 86.5,106 86.5,120" class="wout"/>
+<path d="M75.25,72.4 L75.25,88 C75.25,104 86.5,106 86.5,120" class="wr"/>
+<rect x="74.8" y="71.6" width="0.9" height="1.2" class="copper"/>
+<path d="M78.75,72.4 L78.75,88 C78.75,104 87.5,106 87.5,120" class="wout"/>
+<path d="M78.75,72.4 L78.75,88 C78.75,104 87.5,106 87.5,120" class="wk"/>
+<rect x="78.3" y="71.6" width="0.9" height="1.2" class="copper"/>
+<text x="52.85" y="89.5" font-size="1.6" text-anchor="end" font-weight="bold" class="wlbl">Data</text>
+<text x="73.85" y="89.5" font-size="1.6" text-anchor="end" font-weight="bold" class="wlbl">5V</text>
+<text x="80.15" y="89.5" font-size="1.6" text-anchor="start" font-weight="bold" class="wlbl">GND</text>
+<path d="M55.2,71.8 L55.2,75.6 Q55.2,76.8 56.4,76.8 L66.8,76.8" class="leadout"/>
+<path d="M55.2,71.8 L55.2,75.6 Q55.2,76.8 56.4,76.8 L66.8,76.8" class="lead"/>
+<path d="M74.3,71.8 L74.3,75.6 Q74.3,76.8 73.1,76.8 L73.4,76.8" class="leadout"/>
+<path d="M74.3,71.8 L74.3,75.6 Q74.3,76.8 73.1,76.8 L73.4,76.8" class="lead"/>
+<rect x="66.5" y="75.3" width="7.2" height="3" rx="1.3" class="rbody"/>
+<rect x="67.32" y="75.35" width="0.76" height="2.9" fill="#f2c200"/>
+<rect x="68.57" y="75.35" width="0.76" height="2.9" fill="#6a1fa0"/>
+<rect x="69.82" y="75.35" width="0.76" height="2.9" fill="#d1261f"/>
+<rect x="72.12" y="75.35" width="0.76" height="2.9" fill="#c9a13b"/>
+<rect x="67.4" y="75.75" width="5.4" height="0.45" rx="0.2" fill="#ffffff" opacity="0.45"/>
+<text x="70.1" y="80.7" font-size="1.9" text-anchor="middle" font-weight="bold" class="wlbl">4,7 kΩ</text>
+</g>
+<g id="backlight_mod">
+<path d="M68.4,28.2 C73.9,34.2 69.9,42.2 64.9,44.7 S58.55,49.2 57.75,52.6" class="kout"/>
+<path d="M68.4,28.2 C73.9,34.2 69.9,42.2 64.9,44.7 S58.55,49.2 57.75,52.6" class="kynar"/>
+<circle cx="68.4" cy="28.2" r="1" class="solder"/>
+<circle cx="57.75" cy="52.6" r="1.1" class="solder"/>
+</g>
+<g id="binnendeel_warmtepomp">
+<rect x="0.8" y="136.2" width="42" height="17.6" rx="1.5" class="unit"/>
+<rect x="6.8" y="136.8" width="12.6" height="4.6" rx="0.4" class="ustrip"/>
+<circle cx="8.8" cy="139.2" r="1.15" class="screw"/>
+<path d="M8,139.2 L9.6,139.2" class="slot"/>
+<text x="8.8" y="143.8" font-size="1.3" text-anchor="middle" font-weight="bold" class="unitlbl">+24V</text>
+<circle cx="12.3" cy="139.2" r="1.15" class="screw"/>
+<path d="M11.5,139.2 L13.1,139.2" class="slot"/>
+<text x="12.3" y="143.8" font-size="1.3" text-anchor="middle" font-weight="bold" class="unitlbl">GND</text>
+<circle cx="17.3" cy="139.2" r="1.15" class="screw"/>
+<path d="M16.5,139.2 L18.1,139.2" class="slot"/>
+<text x="17.3" y="143.8" font-size="1.3" text-anchor="middle" font-weight="bold" class="unitlbl">FG</text>
+<rect x="29.4" y="136.8" width="7.3" height="4.6" rx="0.4" class="ustrip"/>
+<circle cx="31.3" cy="139.2" r="1.15" class="screw"/>
+<path d="M30.5,139.2 L32.1,139.2" class="slot"/>
+<text x="31.3" y="143.8" font-size="1.3" text-anchor="middle" font-weight="bold" class="unitlbl">B</text>
+<circle cx="34.8" cy="139.2" r="1.15" class="screw"/>
+<path d="M34,139.2 L35.6,139.2" class="slot"/>
+<text x="34.8" y="143.8" font-size="1.3" text-anchor="middle" font-weight="bold" class="unitlbl">A</text>
+<text x="13.1" y="146.6" font-size="1.35" text-anchor="middle" class="unitlbl2">Voeding 24V DC</text>
+<text x="33.05" y="146.6" font-size="1.35" text-anchor="middle" class="unitlbl2">Modbus RS-485</text>
+<text x="21.8" y="151.2" font-size="1.7" text-anchor="middle" font-weight="bold" class="unittitle">Binnendeel warmtepomp (origineel)</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1NmMzMGEwMC1kYzUwLTQ3NjAtOTkyMS02MDQyNTNiYzdiNjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFwiSOLNta8SwTJ6Q9nWDgUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MzAyOTFhNS0wNDJhLTRiZmYtODQ5Ny1kMWY4Y2I0NTBiZDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonCirASFec41N8UH38Gu5wAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggsG6lOXz4pme6mlWt9uL3Vowwzej1spxMk9XnUzIKVIKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPQePMqFPIZ/6nKn4oIGPG8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCDRLUqde6yAbrTcbYIvr7PZ3/lZerXsoHaBEJ0iWIpyb2RuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAXB+Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU2YzMwYTAwLWRjNTAtNDc2MC05OTIxLTYwNDI1M2JjN2I2Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRlZjFjYWIwLTNkYWUtNDcxMS1iMGY1LTM0MThmZWUyYzYxZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCwbqU5fPimZ7qaVa324vdWjDDN6PWynEyT1edTMgpUgqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggkxYMecuqtM8EDefhJu8P8GpQYJdoWQjtsIBz24pjW/qiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg6LnnFEPcDmalDYqS4HCzlOcyZgz3g7UIA14Klt3KDax0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAAauiuvi0cHqYDvO4ipYbnqmaqB+ge7nUGkluqXhgVSbx/87J+9KRw1cX9msI/Nhh/gJRnLUEvEp2RgLLY7X2Y=</c2pa:manifest></metadata></svg>
