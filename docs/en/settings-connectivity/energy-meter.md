@@ -18,6 +18,8 @@ OpenAmber reads the meter locally every 5 seconds, without a cloud. These meters
 | **Shelly Gen1** | Shelly 3EM, EM, 1PM, Plug S | No password set on the Shelly |
 | **HomeWizard** | kWh meter (1 and 3 phase), P1 meter, Energy Socket | **Local API** turned on in the HomeWizard Energy app |
 
+For Shelly, the search on the display lists energy meters only: the EM models and the PM Mini. Dimmers, relays and plugs are left out. You can still use a relay or plug with power metering (such as Plus 1PM or Plug S) by entering its type and IP address in Home Assistant.
+
 ::: tip Measure the heat pump, not the whole house
 A P1 meter or a meter on the main supply measures the whole house. Only use a meter that measures the heat pump's circuit as power source, otherwise the COP and energy totals are wrong.
 :::

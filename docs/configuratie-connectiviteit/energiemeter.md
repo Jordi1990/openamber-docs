@@ -18,6 +18,8 @@ OpenAmber leest de meter lokaal uit, elke 5 seconden, zonder cloud. Deze meters 
 | **Shelly Gen1** | Shelly 3EM, EM, 1PM, Plug S | Geen wachtwoord ingesteld op de Shelly |
 | **HomeWizard** | kWh-meter (1- en 3-fase), P1-meter, Energy Socket | **Lokale API** aangezet in de HomeWizard Energy-app |
 
+Het zoeken op het display toont van Shelly alleen de energiemeters: de EM-modellen en de PM Mini. Dimmers, relais en stekkers staan er niet tussen. Een relais of stekker met vermogensmeting (zoals Plus 1PM of Plug S) kun je wel gebruiken door het type en IP-adres in Home Assistant in te vullen.
+
 ::: tip Meet de warmtepomp, niet het hele huis
 Een P1-meter of een meter op de hoofdaansluiting meet het hele huis. Gebruik als vermogensbron alleen een meter die de groep van de warmtepomp meet, anders worden COP en energietellers fout.
 :::

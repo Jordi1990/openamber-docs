@@ -18,6 +18,8 @@ OpenAmber liest den Zähler lokal alle 5 Sekunden aus, ohne Cloud. Diese Zähler
 | **Shelly Gen1** | Shelly 3EM, EM, 1PM, Plug S | Kein Passwort auf dem Shelly |
 | **HomeWizard** | kWh-Zähler (1- und 3-phasig), P1-Zähler, Energy Socket | **Lokale API** in der HomeWizard-Energy-App eingeschaltet |
 
+Von Shelly zeigt die Suche am Display nur Energiezähler: die EM-Modelle und den PM Mini. Dimmer, Relais und Steckdosen erscheinen nicht. Ein Relais oder eine Steckdose mit Leistungsmessung (z. B. Plus 1PM oder Plug S) kannst du trotzdem verwenden, indem du Typ und IP-Adresse in Home Assistant einträgst.
+
 ::: tip Die Wärmepumpe messen, nicht das ganze Haus
 Ein P1-Zähler oder ein Zähler am Hausanschluss misst das ganze Haus. Verwende als Leistungsquelle nur einen Zähler, der den Stromkreis der Wärmepumpe misst, sonst sind COP und Energiezähler falsch.
 :::
