@@ -239,6 +239,10 @@ Tipps:
 
 ## Beispiel 4: Kühlen nach Taupunkt
 
+::: tip In OpenAmber eingebaut
+OpenAmber kann das selbst, siehe [Kühlen › Taupunkt](./einstellungen-kuehlen/taupunkt.html). Nutze dieses Beispiel nur, wenn du den Sollwert selbst in Home Assistant berechnen willst.
+:::
+
 Ziel:
 
 1. Das Kondensationsrisiko begrenzen.

@@ -239,6 +239,10 @@ Tips:
 
 ## Example 4: Cooling based on the dew point
 
+::: tip Built into OpenAmber
+OpenAmber can do this itself, see [Cooling › Dew point](./settings-cooling/dew-point.html). Use this example only if you want to calculate the setpoint in Home Assistant yourself.
+:::
+
 Goal:
 
 1. Limit the risk of condensation.

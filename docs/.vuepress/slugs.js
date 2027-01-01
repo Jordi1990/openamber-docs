@@ -31,6 +31,7 @@ export const pageSlugs = [
   ['configuratie-verwarmen/noodbedrijf', 'settings-heating/emergency-mode', 'einstellungen-heizen/notbetrieb'],
   ['configuratie-koelen/algemeen', 'settings-cooling/general', 'einstellungen-kuehlen/allgemein'],
   ['configuratie-koelen/setpoint', 'settings-cooling/setpoint', 'einstellungen-kuehlen/sollwert'],
+  ['configuratie-koelen/dauwpunt', 'settings-cooling/dew-point', 'einstellungen-kuehlen/taupunkt'],
   ['configuratie-tapwater/algemeen', 'settings-hot-water/general', 'einstellungen-warmwasser/allgemein'],
   ['configuratie-tapwater/schema', 'settings-hot-water/schedule', 'einstellungen-warmwasser/zeitplan'],
   ['configuratie-tapwater/legionella', 'settings-hot-water/legionella', 'einstellungen-warmwasser/legionellen'],

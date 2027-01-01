@@ -235,6 +235,10 @@ Tips:
 
 ## Voorbeeld 4: Koelen op basis van dauwpunt
 
+::: tip Ingebouwd in OpenAmber
+OpenAmber kan dit zelf, zie [Koelen › Dauwpunt](./configuratie-koelen/dauwpunt.html). Gebruik dit voorbeeld alleen als je het setpoint zelf in Home Assistant wilt berekenen.
+:::
+
 Doel:
 
 1. Condensatierisico beperken.

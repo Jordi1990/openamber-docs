@@ -144,7 +144,7 @@ export default defineUserConfig({
                   text: 'Koelen',
                   link: '/configuratie-koelen.html',
                   collapsible: true,
-                  children: ['/configuratie-koelen/algemeen.html', '/configuratie-koelen/setpoint.html'],
+                  children: ['/configuratie-koelen/algemeen.html', '/configuratie-koelen/setpoint.html', '/configuratie-koelen/dauwpunt.html'],
                 },
                 {
                   text: 'Tapwater',
@@ -282,7 +282,7 @@ export default defineUserConfig({
                 text: 'Cooling',
                 link: '/en/settings-cooling.html',
                 collapsible: true,
-                children: ['/en/settings-cooling/general.html', '/en/settings-cooling/setpoint.html'],
+                children: ['/en/settings-cooling/general.html', '/en/settings-cooling/setpoint.html', '/en/settings-cooling/dew-point.html'],
               },
               {
                 text: 'Hot water',
@@ -419,7 +419,7 @@ export default defineUserConfig({
                 text: 'Kühlen',
                 link: '/de/einstellungen-kuehlen.html',
                 collapsible: true,
-                children: ['/de/einstellungen-kuehlen/allgemein.html', '/de/einstellungen-kuehlen/sollwert.html'],
+                children: ['/de/einstellungen-kuehlen/allgemein.html', '/de/einstellungen-kuehlen/sollwert.html', '/de/einstellungen-kuehlen/taupunkt.html'],
               },
               {
                 text: 'Warmwasser',

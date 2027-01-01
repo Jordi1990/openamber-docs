@@ -20,7 +20,7 @@ OpenAmber ist für die **Itho Daalderop Amber 65, 95 und 120** gemacht. Auch die
 | **Effizienz und Komfort** | Der Verdichter moduliert mit einem PID-Regler auf die Vorlauftemperatur und kann weiter herunter modulieren (bis 20 Hz) als die originale Software. In Frühjahr und Herbst läuft die Wärmepumpe dadurch länger durch, statt ständig ein- und auszuschalten. Siehe [Leistung und Effizienz](./leistung-und-effizienz.html). |
 | **Heizen** | Witterungsgeführte Heizkurve oder ein externer Sollwert, zwei Zonen mit eigener Heizkurve und optionalen Mischventilen sowie eine maximale Vorlauftemperatur pro Zone als Schutz. |
 | **Warmwasser** | Wochenplan (zum Beispiel Laden mit Solarstrom), Winterleistung und Legionellenschutz. |
-| **Kühlen** | Kühlen auf einen internen oder externen Sollwert, mit Taupunktregelung aus Home Assistant. |
+| **Kühlen** | Kühlen auf einen internen oder externen Sollwert, mit Taupunktschutz über einen Feuchtesensor. |
 | **Abtauen** | Ein eigener Abtau-Algorithmus, der entscheidet, wann die Außeneinheit abtaut. Mit einem optionalen Außen-Feuchtesensor berechnet er, wie viel Eis auf dem Verdampfer wächst. Siehe [Abtauen](./abtauen.html). |
 | **Energiemanagement** | SG Ready (Kontakte oder Software) und EEBUS, sodass ein Energiemanagementsystem die Wärmepumpe bei Solarüberschuss oder günstigem Strom Wärme puffern lassen und sie drosseln kann, wenn das Netz voll ist. Siehe [Energiemanagement](./einstellungen-energiemanagement.html). |
 | **Home Assistant** | Alle Einstellungen und Messwerte sind direkt über die ESPHome-Integration verfügbar. Du kannst alles verfolgen und automatisieren. Home Assistant ist optional. |

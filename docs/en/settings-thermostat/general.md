@@ -25,6 +25,7 @@ On display builds OpenAmber can use Bluetooth LE temperature and humidity sensor
 | **Bluetooth** | On / Off | Off | `Bluetooth` | Turns on the Bluetooth receiver under [Connectivity › Bluetooth](../settings-connectivity/bluetooth.html). You manage pairing and found sensors on the same page. |
 | **Room temperature source** | Tr / BLE 1 / BLE 2 / BLE 3 / External | Tr | `Ruimtetemperatuur bron` | Which sensor supplies the room temperature for the internal thermostat: the display's wired Tr sensor, one of the three paired BLE sensors, or `External`: a value that Home Assistant provides (see below). In Home Assistant the option is called `Extern`. |
 | **Room temperature external** | -40 to 80 °C (step 0.1) | empty | `Ruimtetemperatuur extern` | The value for the `External` source. Fill it from Home Assistant with an automation. It is not saved: after a restart it is empty until Home Assistant sends a new value. |
+| **Room humidity external** | 0 to 100 % (step 1) | empty | `Luchtvochtigheid ruimte extern` | The humidity for the `External` source, needed for the [dew point protection while cooling](../settings-cooling/dew-point.html). Like the temperature it is not saved. |
 | **BLE sensor MAC** | MAC address | empty | – (display only) | The MAC address of the sensor in pairing slot 1 to 3. Sensors that have not sent anything for longer than the timeout are marked unreliable. |
 
 ### Room temperature from Home Assistant
@@ -51,3 +52,26 @@ automation:
 ```
 
 Replace `sensor.living_room_temperature` with your own sensor. After a restart of OpenAmber the value is empty until the sensor changes again; without a value the internal thermostat does not control.
+
+### Humidity from Home Assistant
+
+For the [dew point protection while cooling](../settings-cooling/dew-point.html), also send the humidity of the same room with the `External` source, on every change and every few minutes. OpenAmber does not check how old the value is: if your sensor fails, the last value stays in use.
+
+```yaml
+automation:
+  - alias: "OpenAmber: forward room humidity"
+    trigger:
+      - platform: state
+        entity_id: sensor.living_room_humidity
+      - platform: time_pattern
+        minutes: "/5"
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.living_room_humidity') | is_number }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.openamber_luchtvochtigheid_ruimte_extern
+        data:
+          value: "{{ states('sensor.living_room_humidity') | float }}"
+```

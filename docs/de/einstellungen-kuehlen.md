@@ -18,6 +18,7 @@ Tippe am Display auf eine Kachel, um ihre Einstellungen zu öffnen. Jede Kachel 
 
 - [Allgemein](./einstellungen-kuehlen/allgemein.html)
 - [Sollwert](./einstellungen-kuehlen/sollwert.html)
+- [Taupunkt](./einstellungen-kuehlen/taupunkt.html)
 
 ---
 
@@ -26,7 +27,7 @@ Tippe am Display auf eine Kachel, um ihre Einstellungen zu öffnen. Jede Kachel 
 Halte beim Einregeln der Kühlfunktion diese Reihenfolge ein:
 
 1. Wähle den passenden Kühlmodus (*Kühlmodus*): interner Sollwert oder extern und taupunktgeführt.
-2. Stelle den Kühlsollwert sicher ein (mindestens 18 °C bei Fußbodenheizung).
+2. Stelle den Kühlsollwert sicher ein (mindestens 18 °C bei Fußbodenheizung) und schalte mit einem Feuchtesensor den [Taupunktschutz](./einstellungen-kuehlen/taupunkt.html) ein.
 3. Stimme Start- und Stoppdelta aufeinander ab, um Takten zu vermeiden.
 4. Begrenze die Kompressorleistung, um schnelle Temperaturschwankungen zu dämpfen.
 5. Passe bei starken Schwankungen den Kühl-PID im erweiterten Menü an.
