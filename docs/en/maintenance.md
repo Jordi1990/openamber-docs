@@ -115,6 +115,8 @@ automation:
           value: "{{ states('sensor.backup_heater_power') | float | abs | round(0) }}"
 ```
 
+Replace `sensor.backup_heater_power` with your own sensor, in W. Do not change the energy meter during a calibration: measurements of another meter then do not count.
+
 :::: details The formula behind flow calibration
 
 The backup heater turns a known power into heat, and all of that heat goes into the water flowing past the element. The more water passes per minute, the less it warms up. That gives the flow:

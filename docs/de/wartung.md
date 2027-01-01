@@ -115,6 +115,8 @@ automation:
           value: "{{ states('sensor.heizstab_leistung') | float | abs | round(0) }}"
 ```
 
+Ersetze `sensor.heizstab_leistung` durch deinen eigenen Sensor, in W. Wechsle den Energiezähler nicht während einer Kalibrierung: Messungen eines anderen Zählers zählen dann nicht.
+
 :::: details Die Formel hinter der Durchflusskalibrierung
 
 Der Heizstab wandelt eine bekannte Leistung in Wärme um, und diese Wärme geht vollständig in das Wasser, das am Heizstab vorbeiströmt. Je mehr Wasser pro Minute vorbeikommt, desto weniger erwärmt es sich. Daraus folgt der Durchfluss:

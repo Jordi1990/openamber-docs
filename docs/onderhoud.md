@@ -115,6 +115,8 @@ automation:
           value: "{{ states('sensor.backup_element_vermogen') | float | abs | round(0) }}"
 ```
 
+Vervang `sensor.backup_element_vermogen` door je eigen sensor, in W. Verander de energiemeter niet tijdens een kalibratie: metingen van een andere meter tellen dan niet mee.
+
 :::: details De formule achter de flowkalibratie
 
 Het backup-element zet een bekend vermogen om in warmte, en al die warmte gaat in het water dat langs het element stroomt. Hoe meer water er per minuut langskomt, hoe minder het opwarmt. Daaruit volgt het debiet:
