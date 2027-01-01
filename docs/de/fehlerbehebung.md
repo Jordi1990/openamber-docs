@@ -10,7 +10,7 @@ Aktive Störungen und Warnungen stehen am Display unter **Service > Störungen**
 
 ### Eine Störung zurücksetzen
 
-Eine TO-Störung stoppt die Regelung und bleibt stehen, bis du sie zurücksetzt, auch wenn die Ursache weg ist. Behebe zuerst die Ursache und setze die Störung dann mit der Taste **Timeout-Fehler zurücksetzen** bei den Störungen am Display zurück oder mit dem Schalter *Reset systeem timeout fouten* in Home Assistant.
+Eine TO-Störung stoppt die Regelung und bleibt stehen, bis du sie zurücksetzt, auch wenn die Ursache weg ist. TO03 ist die Ausnahme: Das ist eine Warnung, die von selbst verschwindet. Behebe zuerst die Ursache und setze die Störung dann mit der Taste **Timeout-Fehler zurücksetzen** bei den Störungen am Display zurück oder mit dem Schalter *Reset systeem timeout fouten* in Home Assistant.
 
 ## Fehlercodes von OpenAmber
 
@@ -18,7 +18,7 @@ Eine TO-Störung stoppt die Regelung und bleibt stehen, bis du sie zurücksetzt,
 | :-- | :-- | :-- |
 | **TO01** | Zeitüberschreitung Pumpenstart | Die Pumpe ist nicht in der erwarteten Zeit angelaufen. Prüfe Pumpenansteuerung, Relais, Betriebszustand und den Durchfluss (Strömungsschalter), denn diese Zeitüberschreitung beruht auf der Durchflusserkennung. |
 | **TO02** | Zeitüberschreitung Kompressorstart | Der Kompressor ist nicht in der erwarteten Zeit angelaufen. Prüfe Freigaben, Schutzeinrichtungen und Startbedingungen. |
-| **TO03** | Zeitüberschreitung Pumpenstopp | Die Pumpe hat nicht in der erwarteten Zeit gestoppt. Prüfe Relaisstatus, Steuerlogik und den Durchfluss (Strömungsschalter), denn diese Zeitüberschreitung beruht auf der Durchflusserkennung. |
+| **TO03** | Strömungsschalter fällt langsam ab (Warnung) | Der Strömungsschalter meldete 2 Minuten nach dem Pumpenstopp noch Durchfluss. Dies ist eine Warnung, kein Fehler: Die Pumpe ist gestoppt und die Wärmepumpe startet normal wieder. Die Meldung verschwindet von selbst, sobald der Strömungsschalter abfällt. Tritt dies oft auf, prüfe den Strömungsschalter auf Schmutz oder Magnetit. |
 | **TO04** | Statusfehler 3-Wege-Ventil | Das 3-Wege-Ventil steht nicht in der erwarteten Stellung (Relaisrückmeldung fehlt oder Temperaturabweichung überschritten). Prüfe Ventilansteuerung, Verdrahtung und Ventilmotor. |
 | **TO05** | Zeitüberschreitung Modbus-Verbindung | Die Modbus-Kommunikation mit der Innen- oder Außeneinheit ließ sich nicht in der erwarteten Zeit wiederherstellen. Prüfe Verkabelung, Stromversorgung und Modbus-Einstellungen. |
 | **TO06** | Inneneinheit Failsafe / Neustart | Die Inneneinheit ist im Failsafe oder wurde neu gestartet. Ein oder mehrere Ausgangsregister (1099-1113) weichen vom erwarteten Zustand ab. Die Regelung ist gestoppt. |
