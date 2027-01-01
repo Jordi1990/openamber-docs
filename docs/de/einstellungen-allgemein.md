@@ -10,7 +10,7 @@ Die allgemeinen Einstellungen steuern den Systemaufbau der Wärmepumpe, etwa ob 
 Alle folgenden Einstellungen lassen sich am Touchscreen und in Home Assistant ändern. Änderungen wirken sofort und werden gespeichert.
 :::
 
-Am Display findest du diese Einstellungen unter **Einstellungen > Allgemein**, verteilt auf die Kacheln System, Anzeige, Analytics, Mischer, Fühlerabgleich, Flüstermodus und Optionen.
+Am Display findest du diese Einstellungen unter **Einstellungen > Allgemein**, verteilt auf die Kacheln System, Anzeige, Analytics, Mischer, Fühlerabgleich, Flüstermodus, Optionen und Messquellen.
 
 ![Einstellungen › Allgemein](/images/instellingen/de/general.jpg)
 
@@ -24,4 +24,5 @@ Tippe am Display auf eine Kachel, um ihre Einstellungen zu öffnen. Jede Kachel 
 - [Fühlerabgleich](./einstellungen-allgemein/fuehlerabgleich.html)
 - [Flüstermodus](./einstellungen-allgemein/fluestermodus.html)
 - [Optionen](./einstellungen-allgemein/optionen.html)
+- [Messquellen](./einstellungen-allgemein/messquellen.html)
 - [Analytics](./einstellungen-allgemein/analytics.html)
