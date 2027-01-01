@@ -53,8 +53,8 @@ For heating you can control the supply temperature from Home Assistant in two wa
 | **Suited for** | Your own heating curve or control in Home Assistant. | Night setback, or buffering heat when power is cheap or there is a solar surplus. |
 | **Example** | Example 1 | Examples 2 and 3 |
 
-::: tip The heating curve shift is not a setting
-*Stooklijn verschuiving zone 1* and *Stooklijn verschuiving zone 2* are not on the display. They are meant to be written from Home Assistant and are not stored: after a restart of OpenAmber they are back at 0. So let your automation write the value again as soon as OpenAmber is reachable again, as in the examples below.
+::: tip The heating curve shift is not stored
+*Stooklijn verschuiving zone 1* and *Stooklijn verschuiving zone 2* are meant to be written from Home Assistant. Zone 1 can also be [adjusted on the home screen](./home-screen.html#adjusting-the-heating-curve). The values are not stored: after a restart of OpenAmber they are back at 0. So let your automation write the value again as soon as OpenAmber is reachable again, as in the examples below.
 :::
 
 How the shift works:

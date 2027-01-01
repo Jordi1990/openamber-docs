@@ -40,6 +40,21 @@ Behind the mode is the efficiency of the past hour (COP, or EER while cooling). 
 
 On the right of the bar is the outdoor temperature, followed by the humidity when a source for it is set.
 
+## Adjusting the heating curve
+
+To heat a little warmer or cooler for a while, tap the button at the top right of the heating card. Use − and + to choose how many degrees the heating curve goes up or down (−10 to +10) and tap **Apply**. **Back to normal** sets the adjustment back to 0.
+
+<div class="screen-grid">
+
+![Heating curve 3 degrees higher](/images/instellingen/en/home_curve.jpg)
+![Dialog for adjusting the heating curve](/images/instellingen/en/home_curve_dialog.jpg)
+
+</div>
+
+While an adjustment is active, it is shown in a badge next to the target, orange when higher and blue when lower. The adjustment stays until you set it back or OpenAmber restarts. It does not start the heat pump: without a heat demand you only notice it at the next demand.
+
+This is the same value as *Stooklijn verschuiving zone 1* in [Home Assistant](./home-assistant.html). An automation that writes this value therefore overwrites what you choose on the display, and the other way around. Zone 2 can only be adjusted in Home Assistant. The button is not there while cooling, or when the **Heating mode** is set to **External setpoint**.
+
 ## Boost
 
 **Boost** on the hot water card heats the tank right away. While the boost runs you see how long it can still take, and you end it with **Stop boost**. In Home Assistant, use **Tapwaterboost**. You cannot start a boost during a fault or while the heat pump is stopped.

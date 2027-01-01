@@ -53,8 +53,8 @@ Zum Heizen kannst du die Vorlauftemperatur auf zwei Arten aus Home Assistant ste
 | **Geeignet für** | Eine eigene Heizkurve oder Regelung in Home Assistant. | Nachtabsenkung oder Wärme puffern bei günstigem Strom oder Solarüberschuss. |
 | **Beispiel** | Beispiel 1 | Beispiele 2 und 3 |
 
-::: tip Die Heizkurven-Verschiebung ist keine Einstellung
-*Stooklijn verschuiving zone 1* und *Stooklijn verschuiving zone 2* gibt es nicht am Display. Sie sind dafür gedacht, aus Home Assistant geschrieben zu werden, und werden nicht gespeichert: Nach einem Neustart von OpenAmber stehen sie wieder auf 0. Lass deine Automatisierung den Wert deshalb neu schreiben, sobald OpenAmber wieder erreichbar ist, wie in den Beispielen unten.
+::: tip Die Heizkurven-Verschiebung wird nicht gespeichert
+*Stooklijn verschuiving zone 1* und *Stooklijn verschuiving zone 2* sind dafür gedacht, aus Home Assistant geschrieben zu werden. Zone 1 kannst du auch [auf dem Startbildschirm anpassen](./startbildschirm.html#heizkurve-anpassen). Die Werte werden nicht gespeichert: Nach einem Neustart von OpenAmber stehen sie wieder auf 0. Lass deine Automatisierung den Wert deshalb neu schreiben, sobald OpenAmber wieder erreichbar ist, wie in den Beispielen unten.
 :::
 
 So funktioniert die Verschiebung:
