@@ -13,7 +13,7 @@ Unter Messquellen wählst du, woher OpenAmber den Stromverbrauch der Wärmepumpe
 | Einstellung | Optionen / Bereich | Standard | Home-Assistant-Entität | Beschreibung |
 | :-- | :-- | :-- | :-- | :-- |
 | **Leistungsquelle** | Geschätzt / *gekoppelter Energiezähler* / Extern | Geschätzt | `Vermogensbron` | Woher der Stromverbrauch (**Stroomverbruik**) kommt, den OpenAmber für COP, Energiezähler, Analytics und EEBUS verwendet. Siehe [Leistungsquelle wählen](#leistungsquelle-wahlen) unten. |
-| **Kanal Energiezähler** | Summe / L1 / Kanal 1 / L2 / Kanal 2 / L3 / Kanal 3 | Summe | `Energiemeter kanaal` | Nur sichtbar mit einem gekoppelten [Energiezähler](../einstellungen-verbindung/energiezaehler.html). Welcher Wert des Zählers die Wärmepumpe ist. `Summe` addiert alle Phasen oder Kanäle. Wähle eine Phase oder einen Kanal, wenn der Zähler auch andere Stromkreise misst. |
+| **Kanal Energiezähler** | Summe / L1 / Kanal 1 / L2 / Kanal 2 / L3 / Kanal 3 | Summe | `Energiemeter kanaal` | Am Display nur sichtbar, wenn ein gekoppelter [Energiezähler](../einstellungen-verbindung/energiezaehler.html) die Leistungsquelle ist. Welcher Wert des Zählers die Wärmepumpe ist. `Summe` addiert alle Phasen oder Kanäle. Wähle eine Phase oder einen Kanal, wenn der Zähler auch andere Stromkreise misst. |
 
 ## Leistungsquelle wählen
 

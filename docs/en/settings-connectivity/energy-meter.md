@@ -29,7 +29,7 @@ A P1 meter or a meter on the main supply measures the whole house. Only use a me
 | **Paired meter** | – | – | `Energiemeter type`, `Energiemeter adres` | The paired meter with its type, IP address and last reading. **Unpair** removes the meter; if it was the power source, that goes back to `Estimated`. You can also set a meter from Home Assistant: choose the type and enter the IP address (optionally with `:port`). |
 | **Meters found** | – | – | – | When the page opens and with **Search**, OpenAmber looks for meters on your network for 10 seconds (mDNS) and shows up to three (two when a meter is already paired), so the page needs no scrolling. Tap **Pair** next to a meter found. A new meter replaces the previous one. |
 
-You choose the meter's channel (total or one phase) under [General › Measurement sources](../settings-general/measurement-sources.html), at **Energy meter channel**.
+You choose the meter's channel (total or one phase) under [General › Measurement sources](../settings-general/measurement-sources.html), at **Energy meter channel**. This setting appears once the meter is the power source.
 
 ::: tip Without a display
 On a board without a display (Leejow) the energy meter works too: set `Energiemeter type` and `Energiemeter adres` in Home Assistant and choose the meter with `Vermogensbron`. Searching only works on the display.

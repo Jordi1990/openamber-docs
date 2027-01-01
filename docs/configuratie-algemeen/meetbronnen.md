@@ -13,7 +13,7 @@ Onder Meetbronnen kies je waar OpenAmber het stroomverbruik van de warmtepomp va
 | Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
 | **Vermogensbron** | Geschat / *gekoppelde energiemeter* / Extern | Geschat | `Vermogensbron` | Waar het **Stroomverbruik** vandaan komt dat OpenAmber gebruikt voor de COP, de energietellers, analytics en EEBUS. Zie [Vermogensbron kiezen](#vermogensbron-kiezen) hieronder. |
-| **Kanaal energiemeter** | Totaal / L1 / kanaal 1 / L2 / kanaal 2 / L3 / kanaal 3 | Totaal | `Energiemeter kanaal` | Alleen zichtbaar met een gekoppelde [energiemeter](../configuratie-connectiviteit/energiemeter.html). Welke waarde van de meter de warmtepomp is. `Totaal` telt alle fasen of kanalen op. Kies een fase of kanaal als de meter ook andere groepen meet. |
+| **Kanaal energiemeter** | Totaal / L1 / kanaal 1 / L2 / kanaal 2 / L3 / kanaal 3 | Totaal | `Energiemeter kanaal` | Op het display alleen zichtbaar als een gekoppelde [energiemeter](../configuratie-connectiviteit/energiemeter.html) de vermogensbron is. Welke waarde van de meter de warmtepomp is. `Totaal` telt alle fasen of kanalen op. Kies een fase of kanaal als de meter ook andere groepen meet. |
 
 ## Vermogensbron kiezen
 
