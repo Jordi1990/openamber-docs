@@ -58,7 +58,14 @@ The heating circuit (heating/cooling) is deaerated first. If a hot water tank is
 
 Without a flow sensor OpenAmber can still determine the flow. Flow calibration measures the flow at a number of pump levels, using the internal backup heater as a known heat source. The result is a pump curve that you can then choose as [Flow source](./settings-general/options.html#choosing-the-flow-source) (`Pump curve (flow calibration)`).
 
-Start the calibration on the display under **Service > Maintenance > Flow calibration > Start**. The display shows the remaining time and, when done, the **Last result**.
+Start the calibration on the display under **Service > Maintenance > Flow calibration > Start**. The display shows the remaining time and, when done, the **Last result**. First choose where the [power of the element](#power-of-the-element) comes from.
+
+<div class="screen-grid">
+
+![Flow calibration with an entered power](/images/instellingen/en/service_flow_calibration.jpg)
+![Flow calibration with an energy meter](/images/instellingen/en/service_flow_calibration_meter.jpg)
+
+</div>
 
 How it works:
 
@@ -78,9 +85,7 @@ Count on a little over half an hour. The calibration stops by itself if the supp
 
 ### Pump curve on the display
 
-After a successful calibration the display draws the pump curve on the right of the screen, under **Last result**: the flow in L/min against the pump level (PWM) of pump P0. Above the chart are the minimum pump level that was found and the new *Pomp P0 PID minimum PWM*.
-
-![Service › Maintenance › Flow calibration with pump curve](/images/instellingen/en/service_flowkalibratie.jpg)
+After a successful calibration the display draws the pump curve on the right of the screen, under **Last result**: the flow in L/min against the pump level (PWM) of pump P0. Above the chart are the minimum pump level that was found, the new *Pomp P0 PID minimum PWM* and the element power used for the calculation. The screenshots above show the chart too.
 
 - **Dots:** the measured flow per pump level, with the value in L/min above it. A skipped pump level has no dot.
 - **Dark line:** the flow that the flow source `Pump curve (flow calibration)` uses. It runs straight between two measured pump levels, and above the highest measured level the flow stays the same.
@@ -88,6 +93,40 @@ After a successful calibration the display draws the pump curve on the right of 
 - **Orange dashed line:** the minimum pump level at which the flow switch reported flow.
 
 Without a stored calibration the chart is hidden.
+
+### Power of the element
+
+The calibration calculates the flow from the power of the backup heater. The more accurate that power, the more accurate the flow. You set it on the Flow calibration page or in Home Assistant.
+
+| Setting | Options / range | Default | Home Assistant entity | Description |
+| :-- | :-- | :-- | :-- | :-- |
+| **Power source** | Manual / *paired energy meter* / External | Manual | `Flowkalibratie vermogensbron` | Where the power of the element comes from. The energy meter is only listed when one is [paired](./settings-connectivity/energy-meter.html). Independent of the power source for the COP. |
+| **Element power** | 500 – 6000 W | 2600 W | `Flowkalibratie vermogen element` | With `Manual`: the power the calibration uses. In steps of 50 W on the display and 10 W in Home Assistant. |
+| **Channel of the element** | Total / L1 / channel 1 / L2 / channel 2 / L3 / channel 3 | Total | `Flowkalibratie kanaal energiemeter` | With an energy meter: the phase or channel the backup heater is on. The line below it shows what that channel measures now. |
+| **Element power** (external) | 0 – 30000 W | – | `Flowkalibratie vermogen extern` | With `External`: the measured power, filled from Home Assistant. |
+
+With an energy meter or `External`, OpenAmber measures the power per pump level with the element off and with the element on. The difference is the power of the element, so the pump and other devices that are on all the time do not count. With `External`, therefore send the measurement during the whole calibration, also while the element is off.
+
+If the measured power rises by less than 500 W when the element turns on, for example because of a wrong channel, OpenAmber uses the manual power and says so under **Last result**. That also shows the power used for the calculation.
+
+```yaml
+automation:
+  - alias: "OpenAmber: forward backup heater power"
+    trigger:
+      - platform: state
+        entity_id: sensor.backup_heater_power
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.backup_heater_power') | is_number }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.openamber_flowkalibratie_vermogen_extern
+        data:
+          value: "{{ states('sensor.backup_heater_power') | float | abs | round(0) }}"
+```
+
+Replace `sensor.backup_heater_power` with your own sensor, in W. Do not change the energy meter during a calibration: measurements of another meter then do not count.
 
 :::: details The formula behind flow calibration
 
@@ -102,13 +141,13 @@ Q = ─────────────────────
 | Symbol | Meaning | Value |
 | :-- | :-- | :-- |
 | **Q** | Flow | in l/min |
-| **P** | Power of the backup heater | 2600 W (fixed value in the firmware) |
+| **P** | Power of the backup heater | entered (2600 W by default) or measured |
 | **ρ** | Density of water | 998 kg/m³ |
 | **c** | Specific heat of water | 4190 J/(kg·K) |
 | **ΔT** | Temperature rise from the element | in K |
 | **60000** | Conversion from m³/s to l/min | |
 
-Together, `ρ · c / 60000` give a constant of about **69.7 W per (l/min · K)**. That is the same constant OpenAmber uses for thermal power. The formula then becomes:
+Together, `ρ · c / 60000` give a constant of about **69.7 W per (l/min · K)**. That is the same constant OpenAmber uses for thermal power. With 2600 W the formula then becomes:
 
 ```
 Q = 2600 / (69.7 · ΔT)
@@ -127,7 +166,7 @@ If ΔT is less than 0.3 K, the flow is too high to measure reliably and OpenAmbe
 **Between pump levels:** in operation OpenAmber uses the current pump PWM. Between two measured pump levels it interpolates linearly. Above the highest measured level, the flow of that level applies. Below the lowest measured level, OpenAmber extrapolates along the two lowest levels.
 
 ::: tip Accuracy
-The element power is a fixed value of 2600 W. The real power depends on the mains voltage: at a lower voltage the element delivers less, and the calibration then estimates the flow a little too high. At 220 V instead of 230 V that is about 9 %.
+With `Manual` the calibration uses a fixed power. The real power depends on the mains voltage: at a lower voltage the element delivers less, and the calibration then estimates the flow a little too high. At 220 V instead of 230 V that is about 9 %. With an energy meter or `External`, OpenAmber measures the real power and this does not matter.
 :::
 
 ::::

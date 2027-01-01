@@ -120,7 +120,7 @@ export default defineUserConfig({
                   text: 'Algemeen',
                   link: '/configuratie-algemeen.html',
                   collapsible: true,
-                  children: ['/configuratie-algemeen/systeem.html', '/configuratie-algemeen/display.html', '/configuratie-algemeen/mengventielen.html', '/configuratie-algemeen/sensor-kalibratie.html', '/configuratie-algemeen/stille-modus.html', '/configuratie-algemeen/opties.html', '/configuratie-algemeen/analytics.html'],
+                  children: ['/configuratie-algemeen/systeem.html', '/configuratie-algemeen/display.html', '/configuratie-algemeen/mengventielen.html', '/configuratie-algemeen/sensor-kalibratie.html', '/configuratie-algemeen/stille-modus.html', '/configuratie-algemeen/opties.html', '/configuratie-algemeen/meetbronnen.html', '/configuratie-algemeen/analytics.html'],
                 },
                 {
                   text: 'Thermostaat',
@@ -168,7 +168,7 @@ export default defineUserConfig({
                   text: 'Connectiviteit',
                   link: '/configuratie-connectiviteit.html',
                   collapsible: true,
-                  children: ['/configuratie-connectiviteit/wifi.html', '/configuratie-connectiviteit/bluetooth.html'],
+                  children: ['/configuratie-connectiviteit/wifi.html', '/configuratie-connectiviteit/bluetooth.html', '/configuratie-connectiviteit/energiemeter.html'],
                 },
                 {
                   text: 'Geavanceerd',
@@ -258,7 +258,7 @@ export default defineUserConfig({
                 text: 'General',
                 link: '/en/settings-general.html',
                 collapsible: true,
-                children: ['/en/settings-general/system.html', '/en/settings-general/display.html', '/en/settings-general/mixing-valves.html', '/en/settings-general/sensor-calibration.html', '/en/settings-general/silent-mode.html', '/en/settings-general/options.html', '/en/settings-general/analytics.html'],
+                children: ['/en/settings-general/system.html', '/en/settings-general/display.html', '/en/settings-general/mixing-valves.html', '/en/settings-general/sensor-calibration.html', '/en/settings-general/silent-mode.html', '/en/settings-general/options.html', '/en/settings-general/measurement-sources.html', '/en/settings-general/analytics.html'],
               },
               {
                 text: 'Thermostat',
@@ -306,7 +306,7 @@ export default defineUserConfig({
                 text: 'Connectivity',
                 link: '/en/settings-connectivity.html',
                 collapsible: true,
-                children: ['/en/settings-connectivity/wifi.html', '/en/settings-connectivity/bluetooth.html'],
+                children: ['/en/settings-connectivity/wifi.html', '/en/settings-connectivity/bluetooth.html', '/en/settings-connectivity/energy-meter.html'],
               },
               {
                 text: 'Advanced',
@@ -395,7 +395,7 @@ export default defineUserConfig({
                 text: 'Allgemein',
                 link: '/de/einstellungen-allgemein.html',
                 collapsible: true,
-                children: ['/de/einstellungen-allgemein/system.html', '/de/einstellungen-allgemein/anzeige.html', '/de/einstellungen-allgemein/mischer.html', '/de/einstellungen-allgemein/fuehlerabgleich.html', '/de/einstellungen-allgemein/fluestermodus.html', '/de/einstellungen-allgemein/optionen.html', '/de/einstellungen-allgemein/analytics.html'],
+                children: ['/de/einstellungen-allgemein/system.html', '/de/einstellungen-allgemein/anzeige.html', '/de/einstellungen-allgemein/mischer.html', '/de/einstellungen-allgemein/fuehlerabgleich.html', '/de/einstellungen-allgemein/fluestermodus.html', '/de/einstellungen-allgemein/optionen.html', '/de/einstellungen-allgemein/messquellen.html', '/de/einstellungen-allgemein/analytics.html'],
               },
               {
                 text: 'Thermostat',
@@ -443,7 +443,7 @@ export default defineUserConfig({
                 text: 'Verbindung',
                 link: '/de/einstellungen-verbindung.html',
                 collapsible: true,
-                children: ['/de/einstellungen-verbindung/wlan.html', '/de/einstellungen-verbindung/bluetooth.html'],
+                children: ['/de/einstellungen-verbindung/wlan.html', '/de/einstellungen-verbindung/bluetooth.html', '/de/einstellungen-verbindung/energiezaehler.html'],
               },
               {
                 text: 'Erweitert',

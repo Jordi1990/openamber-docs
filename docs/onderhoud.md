@@ -58,7 +58,14 @@ Eerst wordt het cv-circuit (verwarmen/koelen) ontlucht. Is er een tapwatervat aa
 
 Zonder flowsensor kan OpenAmber het debiet toch bepalen. De flowkalibratie meet het debiet bij een aantal pompstanden met het interne backup-element als bekende warmtebron. Het resultaat is een pompcurve die je daarna als [Debietbron](./configuratie-algemeen/opties.html#debietbron-kiezen) kunt kiezen (`Pompcurve (flowkalibratie)`).
 
-Start de kalibratie op het display via **Service > Onderhoud > Flowkalibratie > Starten**. Het display toont de resterende tijd en na afloop het **Laatste resultaat**.
+Start de kalibratie op het display via **Service > Onderhoud > Flowkalibratie > Starten**. Het display toont de resterende tijd en na afloop het **Laatste resultaat**. Kies vooraf waar het [vermogen van het element](#vermogen-van-het-element) vandaan komt.
+
+<div class="screen-grid">
+
+![Flowkalibratie met handmatig vermogen](/images/instellingen/nl/service_flow_calibration.jpg)
+![Flowkalibratie met een energiemeter](/images/instellingen/nl/service_flow_calibration_meter.jpg)
+
+</div>
 
 Zo werkt het:
 
@@ -78,9 +85,7 @@ Reken op ruim een half uur. De kalibratie stopt vanzelf als de aanvoertemperatuu
 
 ### Pompcurve op het display
 
-Na een geslaagde kalibratie tekent het display rechts op het scherm, onder **Laatste resultaat**, de pompcurve: het debiet in L/min tegen de pompstand (PWM) van pomp P0. Boven de grafiek staan de gevonden minimale pompstand en de nieuwe *Pomp P0 PID minimum PWM*.
-
-![Service › Onderhoud › Flowkalibratie met pompcurve](/images/instellingen/nl/service_flowkalibratie.jpg)
+Na een geslaagde kalibratie tekent het display rechts op het scherm, onder **Laatste resultaat**, de pompcurve: het debiet in L/min tegen de pompstand (PWM) van pomp P0. Boven de grafiek staan de gevonden minimale pompstand, de nieuwe *Pomp P0 PID minimum PWM* en het vermogen van het element waarmee is gerekend. De grafiek staat ook op de schermafbeeldingen hierboven.
 
 - **Punten:** het gemeten debiet per pompstand, met de waarde in L/min erboven. Een overgeslagen pompstand heeft geen punt.
 - **Donkere lijn:** het debiet dat de debietbron `Pompcurve (flowkalibratie)` gebruikt. Tussen twee gemeten pompstanden loopt die recht, boven de hoogste gemeten stand blijft het debiet gelijk.
@@ -88,6 +93,40 @@ Na een geslaagde kalibratie tekent het display rechts op het scherm, onder **Laa
 - **Oranje stippellijn:** de minimale pompstand waarbij de flowschakelaar doorstroming meldde.
 
 Zonder opgeslagen kalibratie is de grafiek verborgen.
+
+### Vermogen van het element
+
+De kalibratie rekent het debiet uit met het vermogen van het backup-element. Hoe beter dat vermogen klopt, hoe beter het debiet klopt. Je stelt het in op de pagina Flowkalibratie of in Home Assistant.
+
+| Instelling | Opties / Bereik | Standaard | Home Assistant-entiteit | Beschrijving |
+| :-- | :-- | :-- | :-- | :-- |
+| **Vermogensbron** | Handmatig / *gekoppelde energiemeter* / Extern | Handmatig | `Flowkalibratie vermogensbron` | Waar het vermogen van het element vandaan komt. De energiemeter staat er alleen tussen als er een [gekoppeld](./configuratie-connectiviteit/energiemeter.html) is. Staat los van de vermogensbron voor de COP. |
+| **Vermogen element** | 500 – 6000 W | 2600 W | `Flowkalibratie vermogen element` | Bij `Handmatig`: het vermogen waarmee de kalibratie rekent. Op het display in stappen van 50 W, in Home Assistant in stappen van 10 W. |
+| **Kanaal van het element** | Totaal / L1 / kanaal 1 / L2 / kanaal 2 / L3 / kanaal 3 | Totaal | `Flowkalibratie kanaal energiemeter` | Bij een energiemeter: de fase of het kanaal waar het backup-element op zit. Eronder staat wat dat kanaal nu meet. |
+| **Vermogen element** (extern) | 0 – 30000 W | – | `Flowkalibratie vermogen extern` | Bij `Extern`: het gemeten vermogen, gevuld vanuit Home Assistant. |
+
+Bij een energiemeter of `Extern` meet OpenAmber per pompstand het vermogen met het element uit en met het element aan. Het verschil is het vermogen van het element. De pomp en andere apparaten die constant aan staan tellen dus niet mee. Stuur bij `Extern` daarom de meting de hele kalibratie door, ook als het element uit is.
+
+Stijgt het gemeten vermogen minder dan 500 W als het element aangaat, bijvoorbeeld door een verkeerd kanaal, dan rekent OpenAmber met het handmatige vermogen en meldt het dat bij het **Laatste resultaat**. Daar staat ook met welk vermogen is gerekend.
+
+```yaml
+automation:
+  - alias: "OpenAmber: vermogen backup-element doorsturen"
+    trigger:
+      - platform: state
+        entity_id: sensor.backup_element_vermogen
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.backup_element_vermogen') | is_number }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.openamber_flowkalibratie_vermogen_extern
+        data:
+          value: "{{ states('sensor.backup_element_vermogen') | float | abs | round(0) }}"
+```
+
+Vervang `sensor.backup_element_vermogen` door je eigen sensor, in W. Verander de energiemeter niet tijdens een kalibratie: metingen van een andere meter tellen dan niet mee.
 
 :::: details De formule achter de flowkalibratie
 
@@ -102,13 +141,13 @@ Q = ─────────────────────
 | Symbool | Betekenis | Waarde |
 | :-- | :-- | :-- |
 | **Q** | Debiet | in l/min |
-| **P** | Vermogen van het backup-element | 2600 W (vaste waarde in de firmware) |
+| **P** | Vermogen van het backup-element | ingevoerd (standaard 2600 W) of gemeten |
 | **ρ** | Dichtheid van water | 998 kg/m³ |
 | **c** | Soortelijke warmte van water | 4190 J/(kg·K) |
 | **ΔT** | Temperatuurstijging door het element | in K |
 | **60000** | Omrekening van m³/s naar l/min | |
 
-Samen geven `ρ · c / 60000` een constante van ongeveer **69,7 W per (l/min · K)**. Dat is dezelfde constante die OpenAmber gebruikt voor het thermisch vermogen. De formule wordt dan:
+Samen geven `ρ · c / 60000` een constante van ongeveer **69,7 W per (l/min · K)**. Dat is dezelfde constante die OpenAmber gebruikt voor het thermisch vermogen. Met 2600 W wordt de formule dan:
 
 ```
 Q = 2600 / (69,7 · ΔT)
@@ -127,7 +166,7 @@ Is ΔT kleiner dan 0,3 K, dan is het debiet te hoog om betrouwbaar te meten en s
 **Tussen de pompstanden:** in bedrijf rekent OpenAmber met de actuele pomp-PWM. Tussen twee gemeten pompstanden wordt lineair geïnterpoleerd. Boven de hoogste gemeten stand geldt het debiet van die stand. Onder de laagste gemeten stand extrapoleert OpenAmber langs de twee laagste standen.
 
 ::: tip Nauwkeurigheid
-Het vermogen van het element is een vaste waarde van 2600 W. Het werkelijke vermogen hangt af van de netspanning: bij een lagere spanning levert het element minder, en dan schat de kalibratie het debiet iets te hoog. Bij 220 V in plaats van 230 V is dat ongeveer 9 %.
+Bij `Handmatig` rekent de kalibratie met een vast vermogen. Het werkelijke vermogen hangt af van de netspanning: bij een lagere spanning levert het element minder, en dan schat de kalibratie het debiet iets te hoog. Bij 220 V in plaats van 230 V is dat ongeveer 9 %. Met een energiemeter of `Extern` meet OpenAmber het werkelijke vermogen en speelt dit niet.
 :::
 
 ::::

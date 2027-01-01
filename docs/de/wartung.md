@@ -58,7 +58,14 @@ Zuerst wird der Heizkreis (Heizen/Kühlen) entlüftet. Ist ein Warmwasserspeiche
 
 Auch ohne Durchflusssensor kann OpenAmber den Durchfluss bestimmen. Die Durchflusskalibrierung misst den Durchfluss bei mehreren Pumpenstufen und nutzt dabei den internen Heizstab als bekannte Wärmequelle. Das Ergebnis ist eine Pumpenkennlinie, die du danach als [Durchflussquelle](./einstellungen-allgemein/optionen.html#durchflussquelle-wahlen) wählen kannst (`Pumpenkennlinie (Durchflusskalibrierung)`).
 
-Starte die Kalibrierung am Display unter **Service > Wartung > Durchflusskalibrierung > Starten**. Das Display zeigt die Restzeit und am Ende das **Letzte Ergebnis**.
+Starte die Kalibrierung am Display unter **Service > Wartung > Durchflusskalibrierung > Starten**. Das Display zeigt die Restzeit und am Ende das **Letzte Ergebnis**. Wähle vorher, woher die [Leistung des Heizstabs](#leistung-des-heizstabs) kommt.
+
+<div class="screen-grid">
+
+![Durchflusskalibrierung mit manueller Leistung](/images/instellingen/de/service_flow_calibration.jpg)
+![Durchflusskalibrierung mit einem Energiezähler](/images/instellingen/de/service_flow_calibration_meter.jpg)
+
+</div>
 
 So funktioniert es:
 
@@ -78,9 +85,7 @@ Rechne mit gut einer halben Stunde. Die Kalibrierung stoppt von selbst, wenn die
 
 ### Pumpenkennlinie am Display
 
-Nach einer erfolgreichen Kalibrierung zeichnet das Display rechts auf dem Bildschirm, unter **Letztes Ergebnis**, die Pumpenkennlinie: den Durchfluss in L/min über der Pumpenstufe (PWM) von Pumpe P0. Über dem Diagramm stehen die gefundene minimale Pumpenstufe und die neue *Pomp P0 PID minimum PWM*.
-
-![Service › Wartung › Durchflusskalibrierung mit Pumpenkennlinie](/images/instellingen/de/service_flowkalibratie.jpg)
+Nach einer erfolgreichen Kalibrierung zeichnet das Display rechts auf dem Bildschirm, unter **Letztes Ergebnis**, die Pumpenkennlinie: den Durchfluss in L/min über der Pumpenstufe (PWM) von Pumpe P0. Über dem Diagramm stehen die gefundene minimale Pumpenstufe, die neue *Pomp P0 PID minimum PWM* und die Leistung des Heizstabs, mit der gerechnet wurde. Das Diagramm ist auch auf den Screenshots oben zu sehen.
 
 - **Punkte:** der gemessene Durchfluss je Pumpenstufe, mit dem Wert in L/min darüber. Eine übersprungene Pumpenstufe hat keinen Punkt.
 - **Dunkle Linie:** der Durchfluss, den die Durchflussquelle `Pumpenkennlinie (Durchflusskalibrierung)` verwendet. Zwischen zwei gemessenen Pumpenstufen verläuft sie gerade, oberhalb der höchsten gemessenen Stufe bleibt der Durchfluss gleich.
@@ -88,6 +93,40 @@ Nach einer erfolgreichen Kalibrierung zeichnet das Display rechts auf dem Bildsc
 - **Orange gestrichelte Linie:** die minimale Pumpenstufe, bei der der Strömungsschalter Durchfluss meldete.
 
 Ohne gespeicherte Kalibrierung ist das Diagramm ausgeblendet.
+
+### Leistung des Heizstabs
+
+Die Kalibrierung berechnet den Durchfluss aus der Leistung des Heizstabs. Je genauer diese Leistung ist, desto genauer ist der Durchfluss. Du stellst sie auf der Seite Durchflusskalibrierung oder in Home Assistant ein.
+
+| Einstellung | Optionen / Bereich | Standard | Home-Assistant-Entität | Beschreibung |
+| :-- | :-- | :-- | :-- | :-- |
+| **Leistungsquelle** | Manuell / *gekoppelter Energiezähler* / Extern | Manuell | `Flowkalibratie vermogensbron` | Woher die Leistung des Heizstabs kommt. Der Energiezähler steht nur in der Liste, wenn einer [gekoppelt](./einstellungen-verbindung/energiezaehler.html) ist. Unabhängig von der Leistungsquelle für den COP. |
+| **Leistung Heizstab** | 500 – 6000 W | 2600 W | `Flowkalibratie vermogen element` | Bei `Manuell`: die Leistung, mit der die Kalibrierung rechnet. Am Display in Schritten von 50 W, in Home Assistant in Schritten von 10 W. |
+| **Kanal des Heizstabs** | Summe / L1 / Kanal 1 / L2 / Kanal 2 / L3 / Kanal 3 | Summe | `Flowkalibratie kanaal energiemeter` | Bei einem Energiezähler: die Phase oder der Kanal, an dem der Heizstab hängt. Darunter steht, was dieser Kanal gerade misst. |
+| **Leistung Heizstab** (extern) | 0 – 30000 W | – | `Flowkalibratie vermogen extern` | Bei `Extern`: die gemessene Leistung, gefüllt aus Home Assistant. |
+
+Bei einem Energiezähler oder `Extern` misst OpenAmber je Pumpenstufe die Leistung mit ausgeschaltetem und mit eingeschaltetem Heizstab. Die Differenz ist die Leistung des Heizstabs. Die Pumpe und andere Geräte, die ständig laufen, zählen also nicht mit. Sende bei `Extern` die Messung deshalb während der ganzen Kalibrierung, auch wenn der Heizstab aus ist.
+
+Steigt die gemessene Leistung beim Einschalten des Heizstabs um weniger als 500 W, zum Beispiel wegen eines falschen Kanals, rechnet OpenAmber mit der manuellen Leistung und meldet das unter **Letztes Ergebnis**. Dort steht auch, mit welcher Leistung gerechnet wurde.
+
+```yaml
+automation:
+  - alias: "OpenAmber: Leistung des Heizstabs weitergeben"
+    trigger:
+      - platform: state
+        entity_id: sensor.heizstab_leistung
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.heizstab_leistung') | is_number }}"
+    action:
+      - service: number.set_value
+        target:
+          entity_id: number.openamber_flowkalibratie_vermogen_extern
+        data:
+          value: "{{ states('sensor.heizstab_leistung') | float | abs | round(0) }}"
+```
+
+Ersetze `sensor.heizstab_leistung` durch deinen eigenen Sensor, in W. Wechsle den Energiezähler nicht während einer Kalibrierung: Messungen eines anderen Zählers zählen dann nicht.
 
 :::: details Die Formel hinter der Durchflusskalibrierung
 
@@ -102,13 +141,13 @@ Q = ─────────────────────
 | Symbol | Bedeutung | Wert |
 | :-- | :-- | :-- |
 | **Q** | Durchfluss | in l/min |
-| **P** | Leistung des Heizstabs | 2600 W (fester Wert in der Firmware) |
+| **P** | Leistung des Heizstabs | eingegeben (Standard 2600 W) oder gemessen |
 | **ρ** | Dichte von Wasser | 998 kg/m³ |
 | **c** | Spezifische Wärmekapazität von Wasser | 4190 J/(kg·K) |
 | **ΔT** | Temperaturanstieg durch den Heizstab | in K |
 | **60000** | Umrechnung von m³/s in l/min | |
 
-Zusammen ergeben `ρ · c / 60000` eine Konstante von etwa **69,7 W pro (l/min · K)**. Das ist dieselbe Konstante, die OpenAmber für die Wärmeleistung verwendet. Die Formel wird damit:
+Zusammen ergeben `ρ · c / 60000` eine Konstante von etwa **69,7 W pro (l/min · K)**. Das ist dieselbe Konstante, die OpenAmber für die Wärmeleistung verwendet. Mit 2600 W wird die Formel damit:
 
 ```
 Q = 2600 / (69,7 · ΔT)
@@ -127,7 +166,7 @@ Ist ΔT kleiner als 0,3 K, ist der Durchfluss zu hoch für eine zuverlässige Me
 **Zwischen den Pumpenstufen:** Im Betrieb rechnet OpenAmber mit der aktuellen Pumpen-PWM. Zwischen zwei gemessenen Pumpenstufen wird linear interpoliert. Über der höchsten gemessenen Stufe gilt deren Durchfluss. Unter der niedrigsten gemessenen Stufe extrapoliert OpenAmber entlang der beiden niedrigsten Stufen.
 
 ::: tip Genauigkeit
-Die Leistung des Heizstabs ist ein fester Wert von 2600 W. Die tatsächliche Leistung hängt von der Netzspannung ab: Bei niedrigerer Spannung liefert der Heizstab weniger, und die Kalibrierung schätzt den Durchfluss dann etwas zu hoch. Bei 220 V statt 230 V sind das etwa 9 %.
+Bei `Manuell` rechnet die Kalibrierung mit einer festen Leistung. Die tatsächliche Leistung hängt von der Netzspannung ab: Bei niedrigerer Spannung liefert der Heizstab weniger, und die Kalibrierung schätzt den Durchfluss dann etwas zu hoch. Bei 220 V statt 230 V sind das etwa 9 %. Mit einem Energiezähler oder `Extern` misst OpenAmber die tatsächliche Leistung, und das spielt keine Rolle.
 :::
 
 ::::
