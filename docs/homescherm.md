@@ -40,18 +40,18 @@ Achter de stand staat het rendement van het afgelopen uur (COP, bij koelen EER).
 
 Rechts in de balk staat de buitentemperatuur. De luchtvochtigheid staat erachter als er een bron voor is ingesteld.
 
-## Stooklijn aanpassen
+## Stooklijncompensatie
 
-Wil je even iets warmer of koeler stoken, tik dan op de knop rechtsboven op de verwarmingskaart. Kies met − en + hoeveel graden de stooklijn omhoog of omlaag gaat (−10 tot +10) en tik op **Toepassen**. Met **Terug naar normaal** zet je de aanpassing weer op 0.
+Wil je even iets warmer of koeler stoken, tik dan op de knop rechtsboven op de verwarmingskaart. Kies met − en + hoeveel graden er bij de stooklijn op of af gaat (−10 tot +10) en tik op **Toepassen**. Met **Terug naar normaal** zet je de compensatie weer op 0. De stooklijn zelf verandert niet; die stel je in bij de instellingen.
 
 <div class="screen-grid">
 
 ![Stooklijn 3 graden hoger](/images/instellingen/nl/home_curve.jpg)
-![Venster om de stooklijn aan te passen](/images/instellingen/nl/home_curve_dialog.jpg)
+![Venster Stooklijncompensatie](/images/instellingen/nl/home_curve_dialog.jpg)
 
 </div>
 
-Zolang er een aanpassing actief is, staat die in een badge naast het doel, oranje als hij hoger is en blauw als hij lager is. De aanpassing blijft staan tot je hem terugzet of OpenAmber herstart. Hij start de warmtepomp niet: zonder warmtevraag merk je er pas iets van bij de volgende vraag.
+Zolang er een compensatie actief is, staat die in een badge naast het doel, oranje als hij hoger is en blauw als hij lager is. De compensatie blijft staan tot je hem terugzet of OpenAmber herstart. De compensatie start de warmtepomp niet: zonder warmtevraag merk je er pas iets van bij de volgende vraag.
 
 Dit is dezelfde waarde als *Stooklijn verschuiving zone 1* in [Home Assistant](./home-assistant.html). Een automatisering die deze waarde schrijft, overschrijft dus wat je op het display kiest, en andersom. Zone 2 pas je alleen in Home Assistant aan. De knop is er niet tijdens koelen en niet als de **Verwarmingsmodus** op **Extern setpoint** staat.
 

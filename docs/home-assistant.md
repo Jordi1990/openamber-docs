@@ -50,7 +50,7 @@ Voor verwarmen kun je de aanvoertemperatuur op twee manieren vanuit Home Assista
 | **Voorbeeld** | Voorbeeld 1 | Voorbeeld 2 en 3 |
 
 ::: tip De stooklijnverschuiving wordt niet opgeslagen
-*Stooklijn verschuiving zone 1* en *Stooklijn verschuiving zone 2* zijn bedoeld om vanuit Home Assistant te schrijven. Zone 1 kun je ook [op het homescherm aanpassen](./homescherm.html#stooklijn-aanpassen). De waarden worden niet opgeslagen: na een herstart van OpenAmber staan ze weer op 0. Laat je automatisering de waarde daarom opnieuw schrijven zodra OpenAmber weer bereikbaar is, zoals in de voorbeelden hieronder.
+*Stooklijn verschuiving zone 1* en *Stooklijn verschuiving zone 2* zijn bedoeld om vanuit Home Assistant te schrijven. Zone 1 kun je ook [op het homescherm aanpassen](./homescherm.html#stooklijncompensatie). De waarden worden niet opgeslagen: na een herstart van OpenAmber staan ze weer op 0. Laat je automatisering de waarde daarom opnieuw schrijven zodra OpenAmber weer bereikbaar is, zoals in de voorbeelden hieronder.
 :::
 
 Zo werkt de verschuiving:

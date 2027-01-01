@@ -40,18 +40,18 @@ Hinter der Betriebsart steht die Effizienz der letzten Stunde (COP, beim Kühlen
 
 Rechts in der Leiste steht die Außentemperatur. Dahinter steht die Luftfeuchtigkeit, wenn eine Quelle dafür eingestellt ist.
 
-## Heizkurve anpassen
+## Heizkurven-Korrektur
 
-Möchtest du vorübergehend etwas wärmer oder kühler heizen, tippe auf die Taste oben rechts auf der Heizungskarte. Wähle mit − und +, um wie viel Grad die Heizkurve steigt oder sinkt (−10 bis +10), und tippe auf **Übernehmen**. Mit **Zurück auf normal** setzt du die Anpassung wieder auf 0.
+Möchtest du vorübergehend etwas wärmer oder kühler heizen, tippe auf die Taste oben rechts auf der Heizungskarte. Wähle mit − und +, wie viel Grad zur Heizkurve dazukommen oder abgezogen werden (−10 bis +10), und tippe auf **Übernehmen**. Mit **Zurück auf normal** setzt du die Korrektur wieder auf 0. Die Heizkurve selbst ändert sich nicht; sie stellst du in den Einstellungen ein.
 
 <div class="screen-grid">
 
 ![Heizkurve 3 Grad höher](/images/instellingen/de/home_curve.jpg)
-![Fenster zum Anpassen der Heizkurve](/images/instellingen/de/home_curve_dialog.jpg)
+![Fenster Heizkurven-Korrektur](/images/instellingen/de/home_curve_dialog.jpg)
 
 </div>
 
-Solange eine Anpassung aktiv ist, steht sie in einem Abzeichen neben dem Sollwert, orange bei einem höheren und blau bei einem niedrigeren Wert. Die Anpassung bleibt, bis du sie zurücksetzt oder OpenAmber neu startet. Sie startet die Wärmepumpe nicht: Ohne Wärmeanforderung merkst du sie erst bei der nächsten Anforderung.
+Solange eine Korrektur aktiv ist, steht sie in einem Abzeichen neben dem Sollwert, orange bei einem höheren und blau bei einem niedrigeren Wert. Die Korrektur bleibt, bis du sie zurücksetzt oder OpenAmber neu startet. Sie startet die Wärmepumpe nicht: Ohne Wärmeanforderung merkst du sie erst bei der nächsten Anforderung.
 
 Das ist derselbe Wert wie *Stooklijn verschuiving zone 1* in [Home Assistant](./home-assistant.html). Eine Automatisierung, die diesen Wert schreibt, überschreibt also deine Wahl am Display und umgekehrt. Zone 2 passt du nur in Home Assistant an. Die Taste fehlt beim Kühlen und wenn der **Heizmodus** auf **Externer Sollwert** steht.
 

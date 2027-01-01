@@ -40,18 +40,18 @@ Behind the mode is the efficiency of the past hour (COP, or EER while cooling). 
 
 On the right of the bar is the outdoor temperature, followed by the humidity when a source for it is set.
 
-## Adjusting the heating curve
+## Heating curve compensation
 
-To heat a little warmer or cooler for a while, tap the button at the top right of the heating card. Use − and + to choose how many degrees the heating curve goes up or down (−10 to +10) and tap **Apply**. **Back to normal** sets the adjustment back to 0.
+To heat a little warmer or cooler for a while, tap the button at the top right of the heating card. Use − and + to choose how many degrees to add to or take off the heating curve (−10 to +10) and tap **Apply**. **Back to normal** sets the compensation back to 0. The heating curve itself does not change; you set it in the settings.
 
 <div class="screen-grid">
 
 ![Heating curve 3 degrees higher](/images/instellingen/en/home_curve.jpg)
-![Dialog for adjusting the heating curve](/images/instellingen/en/home_curve_dialog.jpg)
+![Heating curve compensation dialog](/images/instellingen/en/home_curve_dialog.jpg)
 
 </div>
 
-While an adjustment is active, it is shown in a badge next to the target, orange when higher and blue when lower. The adjustment stays until you set it back or OpenAmber restarts. It does not start the heat pump: without a heat demand you only notice it at the next demand.
+While a compensation is active, it is shown in a badge next to the target, orange when higher and blue when lower. The compensation stays until you set it back or OpenAmber restarts. It does not start the heat pump: without a heat demand you only notice it at the next demand.
 
 This is the same value as *Stooklijn verschuiving zone 1* in [Home Assistant](./home-assistant.html). An automation that writes this value therefore overwrites what you choose on the display, and the other way around. Zone 2 can only be adjusted in Home Assistant. The button is not there while cooling, or when the **Heating mode** is set to **External setpoint**.
 
