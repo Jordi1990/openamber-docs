@@ -20,7 +20,7 @@ OpenAmber is gemaakt voor de **Itho Daalderop Amber 65, 95 en 120**. Ook de **HP
 | **Rendement en comfort** | De compressor moduleert met een PID-regelaar op de aanvoertemperatuur, en kan verder terugmoduleren (tot 20 Hz) dan de originele software. In het voor- en najaar draait de warmtepomp daardoor langer door in plaats van te pendelen. Zie [Vermogen en rendement](./vermogen-en-rendement.html). |
 | **Verwarmen** | Weersafhankelijke stooklijn of een extern setpoint, twee zones met eigen stooklijn en optionele mengventielen, en een maximale aanvoertemperatuur per zone als beveiliging. |
 | **Tapwater** | Weekschema (bijvoorbeeld laden op zonnestroom), wintervermogen en legionellapreventie. |
-| **Koelen** | Koelen op een intern of extern setpoint, met een dauwpuntregeling vanuit Home Assistant. |
+| **Koelen** | Koelen op een intern of extern setpoint, met dauwpuntbeveiliging op basis van een vochtsensor. |
 | **Ontdooien** | Een eigen defrost-algoritme dat beslist wanneer de buitenunit ontdooit. Met een optionele vochtigheidssensor buiten rekent het uit hoeveel ijs er op de verdamper groeit. Zie [Ontdooien (defrost)](./defrost.html). |
 | **Energiemanagement** | SG Ready (via de contacten of software) en EEBUS, zodat een energiemanagementsysteem de warmtepomp kan laten bufferen bij zonne-overschot of goedkope stroom en hem kan afremmen als het net vol is. Zie [Energiebeheer](./configuratie-smartgrid.html). |
 | **Home Assistant** | Alle instellingen en metingen zijn direct beschikbaar via de ESPHome-integratie. Je kunt alles volgen en automatiseren. Home Assistant is niet verplicht. |

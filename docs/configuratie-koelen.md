@@ -18,6 +18,7 @@ Tik op het display op een tegel om de instellingen te openen. Elke tegel heeft h
 
 - [Algemeen](./configuratie-koelen/algemeen.html)
 - [Setpoint](./configuratie-koelen/setpoint.html)
+- [Dauwpunt](./configuratie-koelen/dauwpunt.html)
 
 ---
 
@@ -26,7 +27,7 @@ Tik op het display op een tegel om de instellingen te openen. Elke tegel heeft h
 Volg bij het inregelen van de koelfunctie deze volgorde:
 
 1. Kies de juiste koelmodus (*Koelmodus*): intern setpoint of extern en dauwpuntgestuurd.
-2. Stel het koelsetpoint veilig in (minimaal 18 °C bij vloerverwarming).
+2. Stel het koelsetpoint veilig in (minimaal 18 °C bij vloerverwarming) en zet met een vochtsensor de [dauwpuntbeveiliging](./configuratie-koelen/dauwpunt.html) aan.
 3. Stem start- en stopdelta op elkaar af om pendelen te voorkomen.
 4. Begrens het compressorvermogen om te snelle temperatuurschommelingen te dempen.
 5. Pas eventueel de koel-PID aan in het geavanceerde menu bij overmatige schommelingen.
