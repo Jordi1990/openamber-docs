@@ -1,30 +1,30 @@
-// Haalt het OpenAmber-manifest van openamber.nl op en maakt er een manifest voor
-// ESP Web Tools van. Daar staat altijd de nieuwste release, zonder dat de docs opnieuw
-// gebouwd hoeven te worden.
+// Fetches an OpenAmber manifest from openamber.nl and turns it into a manifest for
+// ESP Web Tools. openamber.nl always has the latest release, so the docs do not need a
+// rebuild for a new version.
 //
-// Hashcontrole: ESP Web Tools controleert de firmware zelf niet. Daarom kijkt
-// bewaakDownloads() mee als ESP Web Tools een .bin downloadt, en keurt het bestand af als
-// de sha256 niet klopt. Dat gebeurt vóór het wissen van het board, dus een afgekeurd
-// bestand laat het board ongemoeid. De verwachte sha256 komt van GitHub, dat van elk
-// release-bestand zelf een hash bijhoudt: een gehackte server kan die niet aanpassen.
-// Is GitHub niet te bereiken, dan laadt de knop niet.
+// Hash check: ESP Web Tools does not verify the firmware itself. guardDownloads() therefore
+// watches when ESP Web Tools downloads a .bin and rejects the file if its sha256 does not
+// match. This happens before the board is erased, so a rejected file leaves the board
+// untouched. The expected sha256 comes from GitHub, which keeps a hash of every release
+// asset itself: a hacked server cannot change it. If GitHub cannot be reached, the
+// installer does not load.
 //
-// WiFi via Improv: na het flashen vraagt ESP Web Tools via de kabel om het netwerk en
-// toont het daarna een link naar het board. Firmware zonder improv_serial reageert niet;
-// dan gaat ESP Web Tools na ongeveer 10 seconden verder zonder WiFi-stap.
+// WiFi via Improv: after flashing, ESP Web Tools asks for the network over the cable and
+// then shows a link to the board. Firmware without improv_serial does not answer; ESP Web
+// Tools then continues without the WiFi step after about 10 seconds.
 
-// De fetch van de browser, vastgelegd voordat bewaakDownloads() hem vervangt.
-const kaleFetch = globalThis.fetch.bind(globalThis)
+// The browser's own fetch, captured before guardDownloads() replaces it.
+const plainFetch = globalThis.fetch.bind(globalThis)
 
 const GITHUB_RELEASES = 'https://api.github.com/repos/Jordi1990/openamber/releases/tags/'
 
-// sha256 per bestandsnaam volgens GitHub, voor één release. Faalt als GitHub niet te
-// bereiken is (bijvoorbeeld de API-limiet van 60 opvragingen per uur).
-const githubHashes = async (versie) => {
-  const res = await fetch(GITHUB_RELEASES + encodeURIComponent(versie), {
+// sha256 per asset name according to GitHub, for one release. Throws if GitHub cannot be
+// reached (for example the API limit of 60 requests per hour).
+const githubHashes = async (version) => {
+  const res = await fetch(GITHUB_RELEASES + encodeURIComponent(version), {
     headers: { Accept: 'application/vnd.github+json' },
   })
-  if (!res.ok) throw new Error(`Release ${versie} niet te controleren op GitHub: HTTP ${res.status}`)
+  if (!res.ok) throw new Error(`Release ${version} cannot be checked on GitHub: HTTP ${res.status}`)
   const { assets } = await res.json()
   return new Map(
     assets
@@ -33,53 +33,53 @@ const githubHashes = async (versie) => {
   )
 }
 
-// Controleert of de factory.bin er is, zonder het hele bestand op te halen. Negeert de
-// server het Range-verzoek, dan komt het hele bestand terug; dat werkt ook.
-// Gebruikt de fetch van de browser zelf, buiten bewaakDownloads() om: die zou deze ene byte
-// tegen de hash van het hele bestand houden en afkeuren.
-const bestaat = async (url) => {
-  const res = await kaleFetch(url, { headers: { Range: 'bytes=0-0' } })
+// Checks that the factory.bin exists without downloading the whole file. If the server
+// ignores the Range request, the whole file comes back; that works too. Uses the browser's
+// own fetch, outside guardDownloads(): that would check this single byte against the hash
+// of the whole file and reject it.
+const exists = async (url) => {
+  const res = await plainFetch(url, { headers: { Range: 'bytes=0-0' } })
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
   await res.body?.cancel()
 }
 
-export const laadManifest = async (manifestUrl) => {
+export const loadManifest = async (manifestUrl) => {
   const { protocol, origin } = new URL(manifestUrl)
-  if (protocol !== 'https:') throw new Error(`Geen https: ${manifestUrl}`)
+  if (protocol !== 'https:') throw new Error(`Not https: ${manifestUrl}`)
   const res = await fetch(manifestUrl, { cache: 'no-cache' })
   if (!res.ok) throw new Error(`${manifestUrl}: HTTP ${res.status}`)
-  const bron = await res.json()
-  const github = await githubHashes(bron.version)
+  const source = await res.json()
+  const github = await githubHashes(source.version)
 
   const hashes = new Map()
-  const builds = bron.builds.map(({ chipFamily, parts }) => ({
+  const builds = source.builds.map(({ chipFamily, parts }) => ({
     chipFamily,
     parts: parts.map(({ path, offset, sha256 }) => {
-      // Absolute paden: vanuit een blob-manifest werken relatieve paden niet.
+      // Absolute paths: relative paths do not work from a blob manifest.
       const url = new URL(path, manifestUrl)
-      // Alleen firmware van dezelfde server als het manifest, zodat een manifest niet naar
-      // een willekeurige andere site kan verwijzen.
-      if (url.origin !== origin) throw new Error(`Firmware van andere server: ${url.href}`)
-      const naam = url.pathname.split('/').pop()
-      const verwacht = github.get(naam)
-      if (!verwacht) throw new Error(`Geen sha256 voor ${naam} in release ${bron.version}`)
-      if (sha256 && sha256 !== verwacht) throw new Error(`${naam}: manifest wijkt af van GitHub`)
-      // ?v= voorkomt dat een browser na een nieuwe release een oude .bin uit de cache pakt.
-      url.searchParams.set('v', bron.version)
-      hashes.set(url.href, verwacht)
+      // Only firmware from the same server as the manifest, so a manifest cannot point to
+      // an arbitrary other site.
+      if (url.origin !== origin) throw new Error(`Firmware from another server: ${url.href}`)
+      const name = url.pathname.split('/').pop()
+      const expected = github.get(name)
+      if (!expected) throw new Error(`No sha256 for ${name} in release ${source.version}`)
+      if (sha256 && sha256 !== expected) throw new Error(`${name}: manifest differs from GitHub`)
+      // ?v= keeps a browser from taking an old .bin from its cache after a new release.
+      url.searchParams.set('v', source.version)
+      hashes.set(url.href, expected)
       return { path: url.href, offset }
     }),
   }))
-  await Promise.all(builds.map(({ parts }) => bestaat(parts[0].path)))
+  await Promise.all(builds.map(({ parts }) => exists(parts[0].path)))
 
   return {
     hashes,
     manifest: {
       name: 'OpenAmber',
-      version: bron.version,
-      // Toont na de installatie de knop om het board aan Home Assistant toe te voegen.
-      home_assistant_domain: bron.home_assistant_domain ?? 'esphome',
-      // Altijd eerst wissen, zonder vraag: deze knop is voor de eerste installatie.
+      version: source.version,
+      // Shows the button to add the board to Home Assistant after installing.
+      home_assistant_domain: source.home_assistant_domain ?? 'esphome',
+      // Always erase first, without asking: this installer is for the first installation.
       new_install_prompt_erase: false,
       builds,
     },
@@ -88,27 +88,27 @@ export const laadManifest = async (manifestUrl) => {
 
 const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('')
 
-// Kijkt mee met fetch(): downloads van de firmware in `hashes` gaan pas door als de
-// sha256 klopt. Andere verzoeken gaan ongewijzigd door. Geeft een functie terug die de
-// oorspronkelijke fetch terugzet.
-export const bewaakDownloads = (hashes) => {
-  const origineel = window.fetch
-  const bewaakt = async (input, init) => {
+// Watches fetch(): downloads of the firmware in `hashes` only go through if the sha256
+// matches; `message` is the error ESP Web Tools shows otherwise. Other requests pass
+// unchanged. Returns a function that restores the original fetch.
+export const guardDownloads = (hashes, message) => {
+  const original = window.fetch
+  const guarded = async (input, init) => {
     const url = input instanceof Request ? input.url : String(input)
-    const verwacht = hashes.get(url)
-    if (!verwacht) return origineel(input, init)
-    const res = await origineel(input, init)
+    const expected = hashes.get(url)
+    if (!expected) return original(input, init)
+    const res = await original(input, init)
     if (!res.ok) return res
     const data = await res.arrayBuffer()
-    const echt = hex(await crypto.subtle.digest('SHA-256', data))
-    if (echt !== verwacht) {
-      console.error(`Firmware afgekeurd: ${url}\nverwacht ${verwacht}\nontvangen ${echt}`)
-      throw new Error('De firmware klopt niet met de officiële release en is niet geïnstalleerd. Je board is niet gewijzigd.')
+    const actual = hex(await crypto.subtle.digest('SHA-256', data))
+    if (actual !== expected) {
+      console.error(`Firmware rejected: ${url}\nexpected ${expected}\nreceived ${actual}`)
+      throw new Error(message)
     }
     return new Response(data, { status: res.status, statusText: res.statusText, headers: res.headers })
   }
-  window.fetch = bewaakt
+  window.fetch = guarded
   return () => {
-    if (window.fetch === bewaakt) window.fetch = origineel
+    if (window.fetch === guarded) window.fetch = original
   }
 }

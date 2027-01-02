@@ -24,7 +24,7 @@ Je hebt een computer met Chrome, Edge of Firefox (versie 151 of nieuwer) nodig e
    - **Add to Home Assistant** voegt het board toe aan Home Assistant.
    - **Logs & Console** toont wat het board doet, handig als er iets niet werkt.
 
-   Vraagt het venster niet om WiFi (de firmware ondersteunt dat pas na versie 1.0.0), of klik je op **Skip**, stel WiFi dan in [op het display of via het netwerk OpenAmber](./eerste-opstart.html#wifi-instellen).
+   Vraagt het venster niet om WiFi, of klik je op **Skip**, stel WiFi dan in [op het display of via het netwerk OpenAmber](./eerste-opstart.html#wifi-instellen).
 
 De WiFi-gegevens gaan via de kabel naar het board en niet via internet.
 
