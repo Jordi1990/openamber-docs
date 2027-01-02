@@ -26,7 +26,7 @@ Werk aan het koudemiddelcircuit, de inverter of de 230V-bedrading laat je over a
 
 ### OpenAmber-meldingen (TO en B)
 
-Deze meldingen bedenkt OpenAmber zelf. Bij een TO-fout stopt de regeling. Er komt pas weer iets in beweging na een reset, met de knop **Reset timeout-fouten** op **Service > Foutmeldingen** of met de schakelaar `Reset systeem timeout fouten` in Home Assistant.
+Deze meldingen bedenkt OpenAmber zelf. Bij een TO-fout stopt de regeling. Er komt pas weer iets in beweging na een reset, met de knop **Reset timeout-fouten** op **Service > Foutmeldingen** of met de schakelaar `Reset systeem timeout fouten` in Home Assistant. TO03 is de uitzondering: dat is een waarschuwing die vanzelf verdwijnt.
 
 ::: details TO01 – Pomp start timeout
 **Soort:** fout · **HA:** `Pomp start timeout`
@@ -46,13 +46,12 @@ De compressor startte niet binnen de verwachte tijd.
 - Controleer de startcondities, zoals de buitentemperatuur (P11) en de voorverwarming (P07).
 :::
 
-::: details TO03 – Pomp stop timeout
-**Soort:** fout · **HA:** `Pomp stop timeout`
+::: details TO03 – Flow switch valt traag af
+**Soort:** waarschuwing · **HA:** `Pomp stop timeout`
 
-De pomp stopte niet binnen de verwachte tijd: de flowdetectie bleef flow zien.
+De flowschakelaar meldde 2 minuten na het stoppen van de pomp nog flow. De pomp is wel gestopt, dus de regeling gaat gewoon door en de warmtepomp kan weer starten. De melding verdwijnt vanzelf zodra de flowschakelaar afvalt; resetten is niet nodig.
 
-- Controleer of het pomprelais echt afvalt.
-- Controleer of de flowschakelaar niet blijft hangen.
+- Komt dit vaak voor, controleer dan de flowschakelaar op vuil of magnetiet.
 :::
 
 ::: details TO04 – 3-weg klep status fout
